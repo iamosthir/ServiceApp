@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — Notifications Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark:#0B3D2E;--primary:#14A76C;--primary-light:#E8F8F0;
+    --accent:#FF8C42;--accent-light:#FFF3E8;
+    --text-primary:#1A1D21;--text-secondary:#6B7280;--text-tertiary:#9CA3AF;
+    --divider:#E5E7EB;--background:#F9FAFB;--surface:#FFFFFF;
+    --success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--star:#FBBF24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#1a1a2e;min-height:100vh;display:flex;justify-content:center;padding:20px 0;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .phone-wrapper{display:flex;flex-direction:column;align-items:center;}
+  .screen-label{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Poppins',sans-serif;}
+  .phone-frame{width:390px;height:844px;border-radius:44px;background:var(--background);overflow:hidden;position:relative;box-shadow:0 25px 80px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.06);flex-shrink:0;display:flex;flex-direction:column;}
+  .status-bar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:15px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+  .screen-header{height:56px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0;}
+  .back-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;border:none;background:transparent;}
+  .screen-title{flex:1;font-size:20px;font-weight:600;color:var(--text-primary);}
+  .screen-body{flex:1;overflow-y:auto;overflow-x:hidden;}
+  .screen-body::-webkit-scrollbar{display:none;}
+  .stagger{opacity:0;transform:translateY(12px);animation:si 500ms cubic-bezier(0.33,1,0.68,1) forwards;}
+  @keyframes si{to{opacity:1;transform:translateY(0);}}
+  .d0{animation-delay:0ms;}.d1{animation-delay:80ms;}.d2{animation-delay:160ms;}.d3{animation-delay:240ms;}.d4{animation-delay:320ms;}.d5{animation-delay:400ms;}.d6{animation-delay:480ms;}.d7{animation-delay:560ms;}.d8{animation-delay:640ms;}.d9{animation-delay:720ms;}.d10{animation-delay:800ms;}
+  .design-notes{background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:12px 0 0;max-width:390px;}
+  .design-notes .note{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;margin-bottom:6px;font-family:'Poppins',sans-serif;}
+  .design-notes .note:last-child{margin-bottom:0;}
+  .note-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0;}
+
+  /* Notification item */
+  .notif-item{display:flex;gap:14px;padding:16px 20px;cursor:pointer;transition:background 150ms ease;position:relative;}
+  .notif-item:hover{background:rgba(232,248,240,0.3);}
+  .notif-item.unread{background:rgba(20,167,108,0.04);}
+  .notif-item.unread::before{content:'';position:absolute;left:20px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:4px;background:var(--primary);}
+  .notif-item.unread{padding-left:36px;}
+  .notif-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .notif-body{flex:1;min-width:0;}
+  .notif-title{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:2px;}
+  .notif-desc{font-size:13px;color:var(--text-secondary);line-height:1.4;}
+  .notif-time{font-size:11px;color:var(--text-tertiary);margin-top:4px;}
+  .notif-divider{height:1px;background:var(--divider);margin:0 20px;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- NOTIFICATIONS SCREEN                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Notifications Screen</div>
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div>
+    </div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Notifications</div>
+      <!-- Mark all read -->
+      <div style="padding:6px 14px;border-radius:12px;background:var(--primary-light);margin-right:10px;cursor:pointer;">
+        <span style="font-size:12px;font-weight:600;color:var(--primary);">Read All</span>
+      </div>
+    </div>
+
+    <div class="screen-body">
+
+      <!-- ── TODAY ── -->
+      <div class="stagger d0" style="padding:8px 20px;font-size:13px;font-weight:600;color:var(--text-tertiary);">Today</div>
+
+      <!-- Notification 1: Order accepted (unread) -->
+      <div class="stagger d1 notif-item unread">
+        <div class="notif-icon" style="background:var(--primary-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">Request Accepted ✅</div>
+          <div class="notif-desc">Hassan Mechanic accepted your service request for Ford F-150 engine repair.</div>
+          <div class="notif-time">10 minutes ago</div>
+        </div>
+      </div>
+      <div class="notif-divider"></div>
+
+      <!-- Notification 2: On the way (unread) -->
+      <div class="stagger d2 notif-item unread">
+        <div class="notif-icon" style="background:var(--accent-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">On The Way 🚗</div>
+          <div class="notif-desc">Hassan is heading to you — ETA 12 minutes.</div>
+          <div class="notif-time">8 minutes ago</div>
+        </div>
+      </div>
+      <div class="notif-divider"></div>
+
+      <!-- Notification 3: New message (unread) -->
+      <div class="stagger d3 notif-item unread">
+        <div class="notif-icon" style="background:rgba(59,130,246,0.1);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">New Message 💬</div>
+          <div class="notif-desc">Hassan: "I'm bringing the diagnostic tool, should be there soon."</div>
+          <div class="notif-time">5 minutes ago</div>
+        </div>
+      </div>
+      <div class="notif-divider"></div>
+
+      <!-- ── YESTERDAY ── -->
+      <div class="stagger d4" style="padding:12px 20px 8px;font-size:13px;font-weight:600;color:var(--text-tertiary);">Yesterday</div>
+
+      <!-- Notification 4: Completed (read) -->
+      <div class="stagger d5 notif-item">
+        <div class="notif-icon" style="background:var(--primary-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">Service Completed ✅</div>
+          <div class="notif-desc">Your AC repair with Omar HVAC has been completed. Rate your experience!</div>
+          <div class="notif-time">Yesterday, 4:30 PM</div>
+        </div>
+      </div>
+      <div class="notif-divider"></div>
+
+      <!-- Notification 5: Arrived (read) -->
+      <div class="stagger d6 notif-item">
+        <div class="notif-icon" style="background:rgba(245,158,11,0.1);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">They're Here! 📍</div>
+          <div class="notif-desc">Omar HVAC has arrived at your location.</div>
+          <div class="notif-time">Yesterday, 2:00 PM</div>
+        </div>
+      </div>
+      <div class="notif-divider"></div>
+
+      <!-- Notification 6: Review prompt (read) -->
+      <div class="stagger d7 notif-item">
+        <div class="notif-icon" style="background:rgba(251,191,36,0.12);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">Rate Your Experience</div>
+          <div class="notif-desc">How was your service with Omar HVAC? Tap to leave a review.</div>
+          <div class="notif-time">Yesterday, 4:35 PM</div>
+        </div>
+      </div>
+      <div class="notif-divider"></div>
+
+      <!-- ── EARLIER THIS WEEK ── -->
+      <div class="stagger d8" style="padding:12px 20px 8px;font-size:13px;font-weight:600;color:var(--text-tertiary);">Earlier This Week</div>
+
+      <!-- Notification 7: Store approved (read) -->
+      <div class="stagger d9 notif-item">
+        <div class="notif-icon" style="background:#F3E8FF;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">Store Approved! 🛍️</div>
+          <div class="notif-desc">Your store "Noor Handicrafts" is now live and visible to customers.</div>
+          <div class="notif-time">Monday, 11:00 AM</div>
+        </div>
+      </div>
+      <div class="notif-divider"></div>
+
+      <!-- Notification 8: Professional approved (read) -->
+      <div class="stagger d10 notif-item">
+        <div class="notif-icon" style="background:var(--primary-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="notif-body">
+          <div class="notif-title">Welcome! 🎉</div>
+          <div class="notif-desc">Your professional account has been approved. You can now receive service requests.</div>
+          <div class="notif-time">Sunday, 9:15 AM</div>
+        </div>
+      </div>
+
+      <div style="height:20px;"></div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Grouped by date: "Today", "Yesterday", "Earlier This Week", "This Month", etc. Section headers: 13px tertiary weight 600</div>
+    <div class="note"><span class="note-dot"></span>Unread items: primary 4% bg tint + 8px green dot on the left (::before). Read items: transparent bg, no dot</div>
+    <div class="note"><span class="note-dot"></span>Icon boxes: 44×44 radius 14, colored by type — accepted/completed=primaryLight, on the way=accentLight, message=info 10%, arrived=warning 10%, review=star 12%, store=#F3E8FF</div>
+    <div class="note"><span class="note-dot"></span>Title includes emoji per notification type. Description is 2-line max. Time: relative for today ("5 min ago"), absolute for older ("Yesterday, 4:30 PM")</div>
+    <div class="note"><span class="note-dot"></span>"Read All" button: primaryLight bg + primary text, calls PUT /api/v1/notifications/read-all. Individual items mark read on tap</div>
+    <div class="note"><span class="note-dot"></span>Tapping routes to relevant screen: order accepted → tracking, message → chat, completed → review, store approved → store detail</div>
+    <div class="note"><span class="note-dot"></span>Notifications arrive via private-user.{userId} Reverb channel + FCM push. Uses Laravel's built-in notifications table</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: date header 0ms, then items stagger 80ms each vertically</div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+
+<h2 class="sr-only">Store detail screen with banner header, logo, product grid and contact buttons</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.ph{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.scr{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.sb{height:50px;flex-shrink:0}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.banner{height:160px;position:relative;display:flex;align-items:center;justify-content:center}
+.banner-bg{position:absolute;inset:0;background:#E8F8F0}
+.banner svg{width:48px;height:48px;color:#14A76C;opacity:0.3;position:relative;z-index:1}
+.banner-overlay{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-start;padding:8px 16px}
+.b-btn{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center}
+.b-btn svg{width:18px;height:18px;color:#1A1D21}
+.b-acts{display:flex;gap:6px}
+.b-btn.fav svg{color:#EF4444;fill:#EF4444}
+
+.store-head{padding:0 20px;margin-top:-30px;position:relative;z-index:5;margin-bottom:16px}
+.sh-row{display:flex;gap:14px;align-items:flex-end}
+.sh-logo{width:64px;height:64px;border-radius:20px;background:#14A76C;border:3px solid #F9FAFB;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;flex-shrink:0}
+.sh-info{flex:1;padding-bottom:4px}
+.sh-name{font-size:20px;font-weight:700;color:#1A1D21}
+.sh-type{font-size:12px;color:#6B7280;display:flex;align-items:center;gap:4px}
+.sh-type svg{width:12px;height:12px;color:#8B5CF6}
+.sh-desc{font-size:13px;color:#6B7280;line-height:1.5;margin:10px 20px 14px}
+.sh-stats{display:flex;gap:1px;background:#E5E7EB;border-radius:14px;overflow:hidden;margin:0 20px 14px}
+.st{flex:1;background:#fff;padding:10px 6px;text-align:center}
+.st:first-child{border-radius:14px 0 0 14px}.st:last-child{border-radius:0 14px 14px 0}
+.st-v{font-size:16px;font-weight:700;color:#1A1D21;display:flex;align-items:center;justify-content:center;gap:3px}
+.st-v svg{width:14px;height:14px;color:#FBBF24}
+.st-l{font-size:10px;color:#6B7280;margin-top:1px}
+.sh-contact{display:flex;gap:8px;margin:0 20px 16px}
+.ct-btn{flex:1;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;border:1.5px solid #E5E7EB;background:#fff;color:#1A1D21;cursor:pointer}
+.ct-btn svg{width:16px;height:16px}
+.ct-btn.wa{border-color:#25D366;color:#25D366}
+.ct-btn.ch{border-color:#14A76C;color:#14A76C}
+
+.sec{margin:0 20px 12px;display:flex;align-items:center;justify-content:space-between}
+.sec-t{font-size:16px;font-weight:600;color:#1A1D21}
+.sec-cnt{font-size:11px;font-weight:600;color:#14A76C;background:#E8F8F0;padding:3px 10px;border-radius:10px}
+.p-search{margin:0 20px 12px;height:42px;border-radius:12px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;padding:0 12px;gap:8px}
+.p-search svg{width:16px;height:16px;color:#9CA3AF}
+.p-search span{font-size:12px;color:#9CA3AF}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 20px 100px}
+.pc{background:#fff;border-radius:16px;border:1px solid #E5E7EB;overflow:hidden}
+.pc-img{height:120px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;position:relative}
+.pc-img svg{width:32px;height:32px;color:#D1D5DB}
+.pc-price{position:absolute;bottom:8px;left:8px;background:#0B3D2E;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
+.pc-body{padding:10px}
+.pc-name{font-size:13px;font-weight:600;color:#1A1D21;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.pc-cat{font-size:11px;color:#6B7280;margin-bottom:6px}
+.pc-foot{display:flex;align-items:center;justify-content:space-between}
+.pc-views{font-size:10px;color:#9CA3AF;display:flex;align-items:center;gap:3px}
+.pc-views svg{width:10px;height:10px}
+.pc-heart{width:28px;height:28px;border-radius:8px;background:#FEF2F2;display:flex;align-items:center;justify-content:center}
+.pc-heart svg{width:14px;height:14px;color:#EF4444}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap"><div class="ph"><div class="notch"></div><div class="scr">
+<div class="sb"></div>
+<div class="scroll">
+<div class="banner"><div class="banner-bg"></div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="14" width="32" height="24" rx="4"/><path d="M8 22h32"/><path d="M18 14v-4a6 6 0 0112 0v4"/></svg>
+<div class="banner-overlay"><div class="b-btn"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 3.5l-5 5 5 5"/></svg></div><div class="b-acts"><div class="b-btn"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="4" cy="9" r="1"/></svg></div><div class="b-btn fav"><svg viewBox="0 0 18 18" fill="currentColor" stroke="currentColor" stroke-width="0.5"><path d="M9 15.5s-6-3.5-6-7.5A3.5 3.5 0 019 5 3.5 3.5 0 0115 8c0 4-6 7.5-6 7.5z"/></svg></div></div></div>
+</div>
+
+<div class="store-head">
+<div class="sh-row">
+<div class="sh-logo">ZH</div>
+<div class="sh-info">
+<div class="sh-name">Zahra's Handcraft</div>
+<div class="sh-type"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1C3.5 1 2 3.5 2 5.5 2 8.5 6 11 6 11s4-2.5 4-5.5C10 3.5 8.5 1 6 1z"/><path d="M4.5 5l1.5 1.5 2.5-2.5"/></svg> Handmade crafts</div>
+</div></div></div>
+
+<div class="sh-desc">Beautiful handmade accessories, crochet bags, custom jewelry, and unique home decor pieces. Each item is lovingly crafted by hand with premium materials.</div>
+
+<div class="sh-stats">
+<div class="st"><div class="st-v"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.9</div><div class="st-l">Rating</div></div>
+<div class="st"><div class="st-v">24</div><div class="st-l">Products</div></div>
+<div class="st"><div class="st-v">312</div><div class="st-l">Sales</div></div>
+<div class="st"><div class="st-v">1yr</div><div class="st-l">Active</div></div>
+</div>
+
+<div class="sh-contact">
+<div class="ct-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 11.2l-2.4-.7-1.4 1.4a9.2 9.2 0 01-4.3-4.3L7.3 6.2l-.7-2.4H4A1 1 0 003 4.8 10.3 10.3 0 0012.4 14.2a1 1 0 001-1V11.2z"/></svg> Call</div>
+<div class="ct-btn wa"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.6A6.4 6.4 0 001.6 8c0 1.13.3 2.18.8 3.1L1.6 14.4l3.4-.9A6.36 6.36 0 008 14.4 6.4 6.4 0 008 1.6z"/></svg> WhatsApp</div>
+<div class="ct-btn ch"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8a6.5 6.5 0 01-.7 2.9 6.5 6.5 0 01-5.8 3.6 6.5 6.5 0 01-2.9-.7L1 15l1.4-4.3A6.5 6.5 0 011.7 7.8a6.5 6.5 0 013.6-5.8A6.5 6.5 0 018.2 1.3h.4A6.5 6.5 0 0114.7 7.6V8z"/></svg> Chat</div>
+</div>
+
+<div class="sec"><div class="sec-t">Products</div><div class="sec-cnt">24</div></div>
+<div class="p-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M14 14l-3-3"/></svg><span>Search in this store...</span></div>
+
+<div class="p-grid">
+<div class="pc"><div class="pc-img" style="background:#F3E8FF"><svg viewBox="0 0 32 32" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity="0.4"><rect x="6" y="8" width="20" height="16" rx="3"/><circle cx="13" cy="15" r="3"/><path d="M6 21l5-5 4 4 3-4 8 5"/></svg><div class="pc-price">$25</div></div><div class="pc-body"><div class="pc-name">Crochet tote bag</div><div class="pc-cat">Bags</div><div class="pc-foot"><div class="pc-views"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5s2-3 4-3 4 3 4 3-2 3-4 3-4-3-4-3z"/><circle cx="5" cy="5" r="1.5"/></svg> 142</div><div class="pc-heart"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 12s-5-3-5-6.5A3 3 0 017 3.5 3 3 0 0112 5.5C12 9 7 12 7 12z"/></svg></div></div></div></div>
+
+<div class="pc"><div class="pc-img" style="background:#FFF3E8"><svg viewBox="0 0 32 32" fill="none" stroke="#FF8C42" stroke-width="1.5" opacity="0.4"><rect x="6" y="8" width="20" height="16" rx="3"/><circle cx="13" cy="15" r="3"/><path d="M6 21l5-5 4 4 3-4 8 5"/></svg><div class="pc-price">$18</div></div><div class="pc-body"><div class="pc-name">Beaded bracelet set</div><div class="pc-cat">Jewelry</div><div class="pc-foot"><div class="pc-views"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5s2-3 4-3 4 3 4 3-2 3-4 3-4-3-4-3z"/><circle cx="5" cy="5" r="1.5"/></svg> 89</div><div class="pc-heart"><svg viewBox="0 0 14 14" fill="currentColor" stroke="none" style="color:#EF4444"><path d="M7 12s-5-3-5-6.5A3 3 0 017 3.5 3 3 0 0112 5.5C12 9 7 12 7 12z"/></svg></div></div></div></div>
+
+<div class="pc"><div class="pc-img" style="background:#E8F8F0"><svg viewBox="0 0 32 32" fill="none" stroke="#14A76C" stroke-width="1.5" opacity="0.4"><rect x="6" y="8" width="20" height="16" rx="3"/><circle cx="13" cy="15" r="3"/><path d="M6 21l5-5 4 4 3-4 8 5"/></svg><div class="pc-price">$35</div></div><div class="pc-body"><div class="pc-name">Macrame wall hanging</div><div class="pc-cat">Home decor</div><div class="pc-foot"><div class="pc-views"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5s2-3 4-3 4 3 4 3-2 3-4 3-4-3-4-3z"/><circle cx="5" cy="5" r="1.5"/></svg> 67</div><div class="pc-heart"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 12s-5-3-5-6.5A3 3 0 017 3.5 3 3 0 0112 5.5C12 9 7 12 7 12z"/></svg></div></div></div></div>
+
+<div class="pc"><div class="pc-img" style="background:#E6F1FB"><svg viewBox="0 0 32 32" fill="none" stroke="#3B82F6" stroke-width="1.5" opacity="0.4"><rect x="6" y="8" width="20" height="16" rx="3"/><circle cx="13" cy="15" r="3"/><path d="M6 21l5-5 4 4 3-4 8 5"/></svg><div class="pc-price">$12</div></div><div class="pc-body"><div class="pc-name">Custom name keychain</div><div class="pc-cat">Accessories</div><div class="pc-foot"><div class="pc-views"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5s2-3 4-3 4 3 4 3-2 3-4 3-4-3-4-3z"/><circle cx="5" cy="5" r="1.5"/></svg> 203</div><div class="pc-heart"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 12s-5-3-5-6.5A3 3 0 017 3.5 3 3 0 0112 5.5C12 9 7 12 7 12z"/></svg></div></div></div></div>
+</div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Store detail screen — specifications</div>
+<div class="note"><span class="note-dot"></span>Banner: 160px height, store cover_image as background. Overlay: back button left + more (3-dot) + favorite right. All 40px frosted-white circles</div>
+<div class="note"><span class="note-dot"></span>Logo: 64x64px radius 20px, 3px scaffold-bg border, overlaps banner by -30px margin-top. Photo or initial fallback</div>
+<div class="note"><span class="note-dot"></span>Name: Poppins 700 20px. Type: 12px gray with category icon (purple for handmade). Description: 13px gray, max 3 lines with "Read more" expand</div>
+<div class="note"><span class="note-dot"></span>Stats row: 4 equal columns — Rating (star), Products (count), Sales (total_products sold), Active (time since created_at). Same pattern as professional detail</div>
+<div class="note"><span class="note-dot"></span>Contact row: Call + WhatsApp + Chat — 3 equal outlined buttons. Same tel:/wa.me/chat patterns as professional screen</div>
+<div class="note"><span class="note-dot"></span>Products section header: "Products" + count badge (green). Search: 42px, scoped to store. Below: 2-column grid of product cards</div>
+<div class="note"><span class="note-dot"></span>Product card: [image 120px + body]. Image: CachedNetworkImage, tinted fallback. Price badge bottom-left: primaryDark bg, white text. Heart button bottom-right of body</div>
+<div class="note"><span class="note-dot"></span>Product card tap → ProductDetailScreen. Grid uses SliverGrid inside CustomScrollView for lazy loading</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/stores/{slug} + GET /api/v1/stores/{storeId}/products?page=1</div>
+</div>

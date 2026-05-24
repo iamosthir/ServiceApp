@@ -1,0 +1,108 @@
+
+<h2 class="sr-only">Subcategory list screen showing Cars category with subcategory chips and professional preview cards</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.status-bar{height:50px;flex-shrink:0}
+.app-bar{padding:0 20px 12px;display:flex;align-items:center;gap:12px}
+.back-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.back-btn svg{width:20px;height:20px;color:#1A1D21}
+.ab-title-area{flex:1}
+.ab-title{font-size:20px;font-weight:600;color:#1A1D21}
+.ab-sub{font-size:12px;color:#6B7280}
+.cat-icon-sm{width:40px;height:40px;border-radius:12px;background:#E8F8F0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cat-icon-sm svg{width:20px;height:20px;color:#14A76C}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:16px}
+.scroll::-webkit-scrollbar{display:none}
+.search{margin:0 20px 14px;height:46px;border-radius:14px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;padding:0 14px;gap:10px}
+.search svg{width:18px;height:18px;color:#9CA3AF;flex-shrink:0}
+.search span{font-size:13px;color:#9CA3AF;flex:1}
+.chips{display:flex;gap:8px;padding:0 20px 14px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:36px;padding:0 16px;border-radius:18px;display:flex;align-items:center;font-size:13px;font-weight:500;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;white-space:nowrap;cursor:pointer}
+.chip.on{background:#0B3D2E;color:#fff;border-color:#0B3D2E}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:10px}
+.section-title{font-size:16px;font-weight:600;color:#1A1D21}
+.count-badge{font-size:11px;font-weight:600;color:#14A76C;background:#E8F8F0;padding:3px 10px;border-radius:10px}
+.sub-list{padding:0 20px}
+.sub-card{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:16px;border:1px solid #E5E7EB;margin-bottom:10px;cursor:pointer}
+.sub-icon{width:44px;height:44px;border-radius:14px;background:#E8F8F0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-icon svg{width:20px;height:20px;color:#14A76C}
+.sub-info{flex:1;min-width:0}
+.sub-name{font-size:14px;font-weight:600;color:#1A1D21;margin-bottom:1px}
+.sub-meta{font-size:11px;color:#6B7280;display:flex;align-items:center;gap:8px}
+.sub-meta-dot{width:3px;height:3px;border-radius:50%;background:#D1D5DB}
+.sub-arrow{width:28px;height:28px;border-radius:8px;background:#F9FAFB;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sub-arrow svg{width:14px;height:14px;color:#9CA3AF}
+.pro-peek{padding:0 20px;margin-top:6px}
+.pro-peek-title{font-size:13px;font-weight:600;color:#1A1D21;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pro-peek-title svg{width:14px;height:14px;color:#14A76C}
+.pro-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.pro-row::-webkit-scrollbar{display:none}
+.pro-mini{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-radius:12px;border:1px solid #E5E7EB}
+.pro-av{width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.pro-av.a1{background:#14A76C}
+.pro-av.a2{background:#3B82F6}
+.pro-av.a3{background:#FF8C42}
+.pro-mini-info{}
+.pro-mini-name{font-size:12px;font-weight:600;color:#1A1D21}
+.pro-mini-rat{font-size:10px;color:#6B7280;display:flex;align-items:center;gap:3px}
+.pro-mini-rat svg{width:10px;height:10px;color:#FBBF24}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap">
+<div class="phone"><div class="notch"></div>
+<div class="screen">
+<div class="status-bar"></div>
+<div class="app-bar">
+<div class="back-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg></div>
+<div class="ab-title-area"><div class="ab-title">Cars</div><div class="ab-sub">12 subcategories</div></div>
+<div class="cat-icon-sm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="16" height="8" rx="2.5"/><path d="M5 7V5.5a4.5 4.5 0 019 0V7"/><circle cx="6" cy="13" r="1.5"/><circle cx="14" cy="13" r="1.5"/></svg></div>
+</div>
+<div class="scroll">
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Search in Cars...</span></div>
+<div class="chips">
+<div class="chip on">All</div>
+<div class="chip">Mechanic</div>
+<div class="chip">Body work</div>
+<div class="chip">Electrical</div>
+<div class="chip">AC repair</div>
+<div class="chip">Tires</div>
+</div>
+<div class="section-head"><div class="section-title">Subcategories</div><div class="count-badge">12</div></div>
+<div class="sub-list">
+<div class="sub-card"><div class="sub-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 7v3l2 2"/></svg></div><div class="sub-info"><div class="sub-name">American car mechanic</div><div class="sub-meta"><span>24 professionals</span><span class="sub-meta-dot"></span><span>Nearest: 0.8 km</span></div></div><div class="sub-arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2.5l4.5 4.5-4.5 4.5"/></svg></div></div>
+<div class="sub-card"><div class="sub-icon" style="background:#FFF3E8"><svg style="color:#FF8C42" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 7v3l2 2"/></svg></div><div class="sub-info"><div class="sub-name">Korean car mechanic</div><div class="sub-meta"><span>18 professionals</span><span class="sub-meta-dot"></span><span>Nearest: 1.2 km</span></div></div><div class="sub-arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2.5l4.5 4.5-4.5 4.5"/></svg></div></div>
+<div class="sub-card"><div class="sub-icon" style="background:#E6F1FB"><svg style="color:#3B82F6" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 7v3l2 2"/></svg></div><div class="sub-info"><div class="sub-name">Japanese car mechanic</div><div class="sub-meta"><span>31 professionals</span><span class="sub-meta-dot"></span><span>Nearest: 0.5 km</span></div></div><div class="sub-arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2.5l4.5 4.5-4.5 4.5"/></svg></div></div>
+<div class="sub-card"><div class="sub-icon" style="background:#FEF2F2"><svg style="color:#EF4444" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 13h12M6 9l4-5 4 5"/></svg></div><div class="sub-info"><div class="sub-name">Body work / panel beating</div><div class="sub-meta"><span>15 professionals</span><span class="sub-meta-dot"></span><span>Nearest: 2.1 km</span></div></div><div class="sub-arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2.5l4.5 4.5-4.5 4.5"/></svg></div></div>
+<div class="sub-card"><div class="sub-icon" style="background:#F3E8FF"><svg style="color:#8B5CF6" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h14M10 3v14"/></svg></div><div class="sub-info"><div class="sub-name">Auto electrical</div><div class="sub-meta"><span>9 professionals</span><span class="sub-meta-dot"></span><span>Nearest: 3.4 km</span></div></div><div class="sub-arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2.5l4.5 4.5-4.5 4.5"/></svg></div></div>
+</div>
+<div class="pro-peek">
+<div class="pro-peek-title"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1c-2.5 0-4.5 1.8-4.5 4.5C2.5 8.5 7 13 7 13s4.5-4.5 4.5-7.5C11.5 2.8 9.5 1 7 1z"/><circle cx="7" cy="5.5" r="1.5"/></svg> Top rated near you</div>
+<div class="pro-row">
+<div class="pro-mini"><div class="pro-av a1">MK</div><div class="pro-mini-info"><div class="pro-mini-name">Mohammed K.</div><div class="pro-mini-rat"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 0.5l1.2 2.5 2.8.4-2 2 .5 2.8L5 7l-2.5 1.2.5-2.8-2-2 2.8-.4z"/></svg> 4.8 - 0.8 km</div></div></div>
+<div class="pro-mini"><div class="pro-av a2">AH</div><div class="pro-mini-info"><div class="pro-mini-name">Ali H.</div><div class="pro-mini-rat"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 0.5l1.2 2.5 2.8.4-2 2 .5 2.8L5 7l-2.5 1.2.5-2.8-2-2 2.8-.4z"/></svg> 4.6 - 1.3 km</div></div></div>
+<div class="pro-mini"><div class="pro-av a3">SK</div><div class="pro-mini-info"><div class="pro-mini-name">Samir K.</div><div class="pro-mini-rat"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 0.5l1.2 2.5 2.8.4-2 2 .5 2.8L5 7l-2.5 1.2.5-2.8-2-2 2.8-.4z"/></svg> 4.9 - 2.0 km</div></div></div>
+</div>
+</div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Subcategory list screen — specifications</div>
+<div class="note"><span class="note-dot"></span>App bar: back button (44x44, border) + category name (600 20px) + subtitle (12px gray count) + category icon (40px, tinted)</div>
+<div class="note"><span class="note-dot"></span>Search: scoped to this category — "Search in Cars..."</div>
+<div class="note"><span class="note-dot"></span>Filter chips: horizontal scroll, "All" default active (primaryDark bg). Others: outlined gray. Tapping a chip filters the subcategory list</div>
+<div class="note"><span class="note-dot"></span>Subcategory cards: [44px icon, name + meta row, 28px chevron]. Meta: "{count} professionals + nearest distance"</div>
+<div class="note"><span class="note-dot"></span>Each subcategory icon gets a unique color from categoryPalette rotating through children</div>
+<div class="note"><span class="note-dot"></span>Card tap: navigates to ProfessionalsListScreen filtered by subcategory_id</div>
+<div class="note"><span class="note-dot"></span>"Top rated near you" peek: horizontal scroll of compact pro cards (avatar 32px + name + rating/distance). Only shown when user has GPS. Tap card → ProfessionalDetailScreen</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/categories/{slug}/subcategories, professional preview: GET /api/v1/professionals/nearby?category_id=X&limit=5</div>
+<div class="note"><span class="note-dot"></span>AnimatedEntrance stagger: app bar 0ms, search 80ms, chips 160ms, section header 240ms, cards start at 320ms (vertical index * 50ms)</div>
+</div>

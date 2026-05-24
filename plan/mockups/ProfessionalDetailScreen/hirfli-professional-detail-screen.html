@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — Professional Detail Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark: #0B3D2E;
+    --primary: #14A76C;
+    --primary-light: #E8F8F0;
+    --accent: #FF8C42;
+    --accent-light: #FFF3E8;
+    --text-primary: #1A1D21;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --divider: #E5E7EB;
+    --background: #F9FAFB;
+    --surface: #FFFFFF;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --error: #EF4444;
+    --info: #3B82F6;
+    --star: #FBBF24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .phone-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .screen-label {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .phone-frame {
+    width: 390px;
+    height: 844px;
+    border-radius: 44px;
+    background: var(--background);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 28px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+  }
+
+  /* Stagger Animations */
+  .stagger { opacity: 0; transform: translateY(12px); animation: staggerIn 500ms cubic-bezier(0.33,1,0.68,1) forwards; }
+  .stagger-h { opacity: 0; transform: translateX(15%); animation: staggerInH 400ms cubic-bezier(0.33,1,0.68,1) forwards; }
+  @keyframes staggerIn { to { opacity: 1; transform: translateY(0); } }
+  @keyframes staggerInH { to { opacity: 1; transform: translateX(0); } }
+  .d0 { animation-delay: 0ms; }
+  .d1 { animation-delay: 80ms; }
+  .d2 { animation-delay: 160ms; }
+  .d3 { animation-delay: 240ms; }
+  .d4 { animation-delay: 320ms; }
+  .d5 { animation-delay: 400ms; }
+  .d6 { animation-delay: 480ms; }
+  .d7 { animation-delay: 560ms; }
+
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .screen-body::-webkit-scrollbar { display: none; }
+
+  .card {
+    background: var(--surface);
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .card-20 {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  /* Design Notes */
+  .design-notes {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0 0;
+    max-width: 390px;
+  }
+  .design-notes .note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+    margin-bottom: 6px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .design-notes .note:last-child { margin-bottom: 0; }
+  .note-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* Fixed Bottom Bar */
+  .fixed-bottom {
+    flex-shrink: 0;
+    padding: 12px 20px 28px;
+    background: var(--surface);
+    border-top: 1px solid var(--divider);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PROFESSIONAL DETAIL SCREEN                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Professional Detail Screen</div>
+  <div class="phone-frame">
+
+    <!-- Scrollable Body -->
+    <div class="screen-body">
+
+      <!-- ── PROFILE HEADER (hero area) ── -->
+      <div class="stagger d0" style="position:relative;">
+        <!-- Cover / Background gradient -->
+        <div style="height:220px;background:linear-gradient(145deg,var(--primary-dark) 0%,var(--primary) 60%,#2DD4A0 100%);position:relative;overflow:hidden;">
+          <!-- Decorative circles -->
+          <div style="position:absolute;top:-40px;right:-30px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.06);"></div>
+          <div style="position:absolute;bottom:-50px;left:-20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.04);"></div>
+          <div style="position:absolute;top:20px;left:40%;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.03);"></div>
+
+          <!-- Status bar overlay -->
+          <div class="status-bar">
+            <span>9:41</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="#fff" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="#fff" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="#fff" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+              <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="#fff" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="#fff"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="#fff"/></svg>
+            </div>
+          </div>
+
+          <!-- Navigation overlay buttons -->
+          <div style="position:absolute;top:54px;left:0;right:0;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <!-- Back -->
+            <div style="width:44px;height:44px;border-radius:22px;background:rgba(0,0,0,0.2);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+            </div>
+            <!-- Actions -->
+            <div style="display:flex;gap:10px;">
+              <div style="width:44px;height:44px;border-radius:22px;background:rgba(0,0,0,0.2);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              </div>
+              <div style="width:44px;height:44px;border-radius:22px;background:rgba(0,0,0,0.2);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Online badge -->
+          <div style="position:absolute;bottom:70px;left:20px;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;background:rgba(0,0,0,0.25);backdrop-filter:blur(8px);">
+            <div style="width:8px;height:8px;border-radius:4px;background:var(--success);box-shadow:0 0 8px var(--success);"></div>
+            <span style="font-size:12px;color:#fff;font-weight:500;">Available Now</span>
+          </div>
+        </div>
+
+        <!-- Profile info overlapping -->
+        <div style="margin-top:-56px;padding:0 20px;position:relative;z-index:5;">
+          <div class="card" style="padding:20px;">
+            <!-- Avatar + Name row -->
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <!-- Avatar -->
+              <div style="width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,#E0F2FE,#BAE6FD);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:3px solid var(--surface);margin-top:-36px;box-shadow:0 4px 16px rgba(0,0,0,0.12);">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div style="flex:1;padding-top:4px;">
+                <div style="font-size:20px;font-weight:700;color:var(--text-primary);letter-spacing:-0.3px;">Hassan Al-Jabouri</div>
+                <div style="font-size:13px;color:var(--primary);font-weight:600;margin-top:2px;">Auto Mechanic</div>
+                <div style="display:flex;align-items:center;gap:4px;margin-top:4px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span style="font-size:12px;color:var(--text-tertiary);">Baghdad, Al-Mansour</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats row -->
+            <div style="display:flex;margin-top:20px;padding-top:16px;border-top:1px solid var(--divider);">
+              <!-- Rating -->
+              <div style="flex:1;text-align:center;">
+                <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span style="font-size:20px;font-weight:700;color:var(--text-primary);">4.8</span>
+                </div>
+                <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">127 reviews</div>
+              </div>
+              <!-- Divider -->
+              <div style="width:1px;background:var(--divider);"></div>
+              <!-- Orders -->
+              <div style="flex:1;text-align:center;">
+                <div style="font-size:20px;font-weight:700;color:var(--text-primary);">284</div>
+                <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">Orders done</div>
+              </div>
+              <!-- Divider -->
+              <div style="width:1px;background:var(--divider);"></div>
+              <!-- Distance -->
+              <div style="flex:1;text-align:center;">
+                <div style="font-size:20px;font-weight:700;color:var(--text-primary);">2.3</div>
+                <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">km away</div>
+              </div>
+              <!-- Divider -->
+              <div style="width:1px;background:var(--divider);"></div>
+              <!-- Experience -->
+              <div style="flex:1;text-align:center;">
+                <div style="font-size:20px;font-weight:700;color:var(--text-primary);">8</div>
+                <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">yrs exp.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SPECIALIZATION INFO ── -->
+      <div class="stagger d1" style="padding:16px 20px 0;">
+        <div class="card" style="padding:20px;">
+          <div style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:12px;">Specialization</div>
+          <div style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px;">
+            Specialized in American car engines — Ford, Chevrolet, GMC, and Dodge. Expert in engine diagnostics, transmission repair, and full engine overhaul. I also handle AC systems and electrical wiring for American vehicles.
+          </div>
+          <!-- Tags -->
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <div style="padding:6px 14px;border-radius:12px;background:var(--primary-light);font-size:12px;font-weight:600;color:var(--primary);">Engine Repair</div>
+            <div style="padding:6px 14px;border-radius:12px;background:var(--primary-light);font-size:12px;font-weight:600;color:var(--primary);">Transmission</div>
+            <div style="padding:6px 14px;border-radius:12px;background:var(--primary-light);font-size:12px;font-weight:600;color:var(--primary);">American Cars</div>
+            <div style="padding:6px 14px;border-radius:12px;background:var(--primary-light);font-size:12px;font-weight:600;color:var(--primary);">AC Systems</div>
+            <div style="padding:6px 14px;border-radius:12px;background:var(--primary-light);font-size:12px;font-weight:600;color:var(--primary);">Diagnostics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GALLERY GRID ── -->
+      <div class="stagger d2" style="padding:16px 20px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="font-size:16px;font-weight:600;color:var(--text-primary);">Gallery</div>
+          <span style="font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;">View All</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <!-- Image 1 (large, spans 2 rows) -->
+          <div style="grid-row:span 2;border-radius:16px;background:linear-gradient(135deg,#D1FAE5,#A7F3D0);min-height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <!-- Image 2 -->
+          <div style="border-radius:16px;background:linear-gradient(135deg,#DBEAFE,#BFDBFE);min-height:86px;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <!-- Image 3 -->
+          <div style="border-radius:16px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);min-height:86px;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <!-- Image 4 -->
+          <div style="border-radius:16px;background:linear-gradient(135deg,#FCE7F3,#FBCFE8);min-height:86px;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <!-- Image 5 (+more) -->
+          <div style="border-radius:16px;background:linear-gradient(135deg,#E0E7FF,#C7D2FE);min-height:86px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;">
+            <div style="position:absolute;inset:0;background:rgba(0,0,0,0.35);border-radius:16px;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:18px;font-weight:700;color:#fff;">+12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REVIEWS LIST ── -->
+      <div class="stagger d3" style="padding:16px 20px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div style="font-size:16px;font-weight:600;color:var(--text-primary);">Reviews</div>
+          <span style="font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;">See All (127)</span>
+        </div>
+
+        <!-- Review Summary Bar -->
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:14px 16px;background:var(--primary-light);border-radius:16px;">
+          <div style="text-align:center;">
+            <div style="font-size:32px;font-weight:700;color:var(--primary-dark);line-height:1;">4.8</div>
+            <div style="display:flex;gap:2px;margin-top:4px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--divider)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <div style="flex:1;">
+            <!-- Rating bars -->
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+              <span style="font-size:10px;color:var(--text-tertiary);width:12px;">5</span>
+              <div style="flex:1;height:5px;border-radius:3px;background:rgba(20,167,108,0.15);"><div style="height:100%;width:78%;border-radius:3px;background:var(--primary);"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+              <span style="font-size:10px;color:var(--text-tertiary);width:12px;">4</span>
+              <div style="flex:1;height:5px;border-radius:3px;background:rgba(20,167,108,0.15);"><div style="height:100%;width:15%;border-radius:3px;background:var(--primary);"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+              <span style="font-size:10px;color:var(--text-tertiary);width:12px;">3</span>
+              <div style="flex:1;height:5px;border-radius:3px;background:rgba(20,167,108,0.15);"><div style="height:100%;width:5%;border-radius:3px;background:var(--warning);"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
+              <span style="font-size:10px;color:var(--text-tertiary);width:12px;">2</span>
+              <div style="flex:1;height:5px;border-radius:3px;background:rgba(20,167,108,0.15);"><div style="height:100%;width:2%;border-radius:3px;background:var(--error);"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:10px;color:var(--text-tertiary);width:12px;">1</span>
+              <div style="flex:1;height:5px;border-radius:3px;background:rgba(20,167,108,0.15);"><div style="height:100%;width:0%;border-radius:3px;background:var(--error);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 1 -->
+        <div class="card-20" style="padding:16px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:40px;height:40px;border-radius:20px;background:linear-gradient(135deg,var(--accent-light),rgba(255,140,66,0.25));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--accent);">O</div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Omar Fadhil</div>
+              <div style="font-size:11px;color:var(--text-tertiary);">2 days ago</div>
+            </div>
+            <div style="display:flex;gap:2px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Excellent work on my Ford F-150 engine. Diagnosed the problem quickly and fixed it the same day. Very professional and fair pricing.</div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="card-20" style="padding:16px;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div style="width:40px;height:40px;border-radius:20px;background:linear-gradient(135deg,var(--primary-light),rgba(20,167,108,0.25));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--primary);">K</div>
+            <div style="flex:1;">
+              <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Karim Saleh</div>
+              <div style="font-size:11px;color:var(--text-tertiary);">1 week ago</div>
+            </div>
+            <div style="display:flex;gap:2px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="var(--divider)" stroke="var(--divider)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+          </div>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Good mechanic, knows his stuff. Arrived on time and brought all his tools. Only minor issue was communication during the repair.</div>
+        </div>
+      </div>
+
+      <!-- ── MAP PREVIEW ── -->
+      <div class="stagger d4" style="padding:16px 20px 0;">
+        <div style="font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:12px;">Location</div>
+        <div style="border-radius:20px;overflow:hidden;height:160px;background:linear-gradient(135deg,#E0F2FE 0%,#BAE6FD 40%,#7DD3FC 100%);position:relative;">
+          <!-- Fake map grid -->
+          <div style="position:absolute;inset:0;opacity:0.15;">
+            <svg width="100%" height="100%"><line x1="0" y1="40" x2="100%" y2="40" stroke="#0284C7" stroke-width="0.5"/><line x1="0" y1="80" x2="100%" y2="80" stroke="#0284C7" stroke-width="0.5"/><line x1="0" y1="120" x2="100%" y2="120" stroke="#0284C7" stroke-width="0.5"/><line x1="87" y1="0" x2="87" y2="100%" stroke="#0284C7" stroke-width="0.5"/><line x1="175" y1="0" x2="175" y2="100%" stroke="#0284C7" stroke-width="0.5"/><line x1="262" y1="0" x2="262" y2="100%" stroke="#0284C7" stroke-width="0.5"/></svg>
+          </div>
+          <!-- Fake road -->
+          <div style="position:absolute;top:60px;left:0;right:0;height:16px;background:rgba(255,255,255,0.4);transform:rotate(-8deg);"></div>
+          <div style="position:absolute;top:100px;left:40px;right:60px;height:12px;background:rgba(255,255,255,0.3);transform:rotate(5deg);"></div>
+          <!-- Pin -->
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:40px;height:40px;border-radius:20px 20px 20px 4px;background:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(20,167,108,0.4);transform:rotate(-45deg);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" style="transform:rotate(45deg);"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--primary);opacity:0.3;margin-top:4px;"></div>
+            </div>
+          </div>
+          <!-- Open in Maps button -->
+          <div style="position:absolute;bottom:12px;right:12px;padding:8px 14px;border-radius:12px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.12);display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span style="font-size:12px;font-weight:600;color:var(--primary);">Open in Maps</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:10px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span style="font-size:13px;color:var(--text-secondary);">Al-Mansour District, Baghdad — 2.3 km from you</span>
+        </div>
+      </div>
+
+      <!-- ── CONTACT BUTTONS ── -->
+      <div class="stagger d5" style="padding:16px 20px 12px;">
+        <div style="display:flex;gap:10px;">
+          <!-- Call -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer;">
+            <div style="width:44px;height:44px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:var(--text-primary);">Call</span>
+          </div>
+          <!-- WhatsApp -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer;">
+            <div style="width:44px;height:44px;border-radius:14px;background:#DCFCE7;display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:var(--text-primary);">WhatsApp</span>
+          </div>
+          <!-- Chat -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer;">
+            <div style="width:44px;height:44px;border-radius:14px;background:rgba(59,130,246,0.1);display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            </div>
+            <span style="font-size:12px;font-weight:600;color:var(--text-primary);">Chat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacer for fixed bottom -->
+      <div style="height:16px;"></div>
+    </div>
+
+    <!-- ── FIXED BOTTOM: REQUEST SERVICE BUTTON ── -->
+    <div class="fixed-bottom stagger d6">
+      <button style="width:100%;height:56px;border-radius:28px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;letter-spacing:0.5px;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 4px 16px rgba(255,140,66,0.3);display:flex;align-items:center;justify-content:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+        REQUEST SERVICE
+      </button>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Hero: 220px gradient (primaryDark→primary→#2DD4A0), decorative circles rgba(255,255,255,0.03-0.06)</div>
+    <div class="note"><span class="note-dot"></span>Nav buttons: 44×44 radius 22, rgba(0,0,0,0.2) + backdrop blur(10px). Back/Share/Favorite overlay</div>
+    <div class="note"><span class="note-dot"></span>Avatar: 80×80 radius 24, border 3px surface, margin-top -36px overlap. Stats: 4-column with dividers</div>
+    <div class="note"><span class="note-dot"></span>Gallery: CSS grid 3-col, first image spans 2 rows. Last cell = +N overlay with dark scrim</div>
+    <div class="note"><span class="note-dot"></span>Reviews: rating summary bar with horizontal progress bars. Review cards with avatar initials, star row, comment</div>
+    <div class="note"><span class="note-dot"></span>Map: 160px height, radius 20, stylized placeholder. Pin: rotated 45° square with rounded corners. "Open in Maps" button</div>
+    <div class="note"><span class="note-dot"></span>Contact: 3 equal flex buttons with icon boxes (Call=primaryLight, WhatsApp=#DCFCE7, Chat=info 10%)</div>
+    <div class="note"><span class="note-dot"></span>Fixed CTA: accent bg, 56px height, pill shape, plus icon + text. Fixed to bottom with surface bg + divider top border</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance stagger: hero 0ms, specialization 80ms, gallery 160ms, reviews 240ms, map 320ms, contacts 400ms, CTA 480ms</div>
+  </div>
+</div>
+
+</body>
+</html>

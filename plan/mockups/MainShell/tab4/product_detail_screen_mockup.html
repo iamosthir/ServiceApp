@@ -1,0 +1,115 @@
+
+<h2 class="sr-only">Product detail screen with image gallery, price, description, and seller info</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.ph{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.scr{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.sb{height:50px;flex-shrink:0}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.img-area{height:300px;background:#F3E8FF;position:relative;display:flex;align-items:center;justify-content:center}
+.img-area svg{width:64px;height:64px;color:#8B5CF6;opacity:0.3}
+.img-top{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px}
+.ib{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center}
+.ib svg{width:18px;height:18px;color:#1A1D21}
+.ib-acts{display:flex;gap:6px}
+.ib.fav svg{color:#EF4444;fill:#EF4444}
+.img-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.idot{width:6px;height:6px;border-radius:3px;background:rgba(0,0,0,0.2)}
+.idot.on{width:20px;background:#0B3D2E}
+.img-count{position:absolute;bottom:12px;right:16px;background:rgba(0,0,0,0.5);color:#fff;font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px}
+.thumbs{display:flex;gap:8px;padding:12px 20px 0;overflow-x:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumb{width:56px;height:56px;border-radius:12px;background:#E5E7EB;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:2px solid transparent}
+.thumb.on{border-color:#14A76C}
+.thumb svg{width:20px;height:20px;color:#9CA3AF}
+.body{padding:16px 20px 0}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.price{font-size:28px;font-weight:700;color:#0B3D2E}
+.price-badge{height:26px;padding:0 10px;border-radius:8px;background:#E8F8F0;color:#0B3D2E;font-size:11px;font-weight:600;display:flex;align-items:center;gap:4px}
+.price-badge svg{width:12px;height:12px}
+.p-name{font-size:20px;font-weight:700;color:#1A1D21;margin-bottom:4px}
+.p-cat{font-size:13px;color:#6B7280;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.p-cat-dot{width:4px;height:4px;border-radius:2px;background:#D1D5DB}
+.p-meta{display:flex;gap:16px;margin-bottom:16px}
+.pm{display:flex;align-items:center;gap:4px;font-size:12px;color:#6B7280}
+.pm svg{width:14px;height:14px;color:#9CA3AF}
+.pm.green svg{color:#14A76C}
+.divider{height:1px;background:#F3F4F6;margin:0 0 16px}
+.sec-t{font-size:15px;font-weight:600;color:#1A1D21;margin-bottom:8px}
+.desc{font-size:13px;color:#6B7280;line-height:1.7;margin-bottom:16px}
+.seller{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:16px;border:1px solid #E5E7EB;margin-bottom:16px}
+.seller-av{width:44px;height:44px;border-radius:14px;background:#14A76C;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:#fff;flex-shrink:0}
+.seller-info{flex:1}
+.seller-name{font-size:14px;font-weight:600;color:#1A1D21}
+.seller-sub{font-size:11px;color:#6B7280;display:flex;align-items:center;gap:4px}
+.seller-sub svg{width:11px;height:11px;color:#FBBF24}
+.seller-arrow{width:28px;height:28px;border-radius:8px;background:#F9FAFB;display:flex;align-items:center;justify-content:center}
+.seller-arrow svg{width:14px;height:14px;color:#9CA3AF}
+.bot{padding:12px 20px 36px;background:#fff;border-top:1px solid #E5E7EB;display:flex;gap:10px;flex-shrink:0}
+.bot-chat{width:52px;height:52px;border-radius:18px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bot-chat svg{width:22px;height:22px;color:#14A76C}
+.bot-wa{width:52px;height:52px;border-radius:18px;background:#25D366;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bot-wa svg{width:22px;height:22px;color:#fff}
+.bot-call{flex:1;height:52px;border-radius:18px;background:#FF8C42;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;border:none}
+.bot-call svg{width:18px;height:18px}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap"><div class="ph"><div class="notch"></div><div class="scr">
+<div class="sb"></div>
+<div class="scroll">
+<div class="img-area">
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="12" width="48" height="40" rx="6"/><circle cx="24" cy="28" r="6"/><path d="M8 44l12-12 10 10 8-12 18 14"/></svg>
+<div class="img-top"><div class="ib"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 3.5l-5 5 5 5"/></svg></div><div class="ib-acts"><div class="ib"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2l3 3-8.5 8.5H4.5V10.5z"/></svg></div><div class="ib fav"><svg viewBox="0 0 18 18" fill="currentColor" stroke="currentColor"><path d="M9 15s-6-3.5-6-7.5A3.5 3.5 0 019 5 3.5 3.5 0 0115 7.5C15 11.5 9 15 9 15z"/></svg></div></div></div>
+<div class="img-dots"><div class="idot on"></div><div class="idot"></div><div class="idot"></div><div class="idot"></div></div>
+<div class="img-count">1/4</div>
+</div>
+<div class="thumbs">
+<div class="thumb on"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="16" height="12" rx="2"/><circle cx="8" cy="9" r="2"/><path d="M2 14l4-4 3 3 3-4 6 5"/></svg></div>
+<div class="thumb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="16" height="12" rx="2"/></svg></div>
+<div class="thumb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="16" height="12" rx="2"/></svg></div>
+<div class="thumb"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="16" height="12" rx="2"/></svg></div>
+</div>
+<div class="body">
+<div class="price-row"><div class="price">$25</div><div class="price-badge"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1C3.5 1 2 3.5 2 5.5 2 8.5 6 11 6 11s4-2.5 4-5.5C10 3.5 8.5 1 6 1z"/><path d="M4.5 5l1.5 1.5 2.5-2.5"/></svg> Handmade</div></div>
+<div class="p-name">Crochet tote bag</div>
+<div class="p-cat">Bags <span class="p-cat-dot"></span> Zahra's Handcraft</div>
+<div class="p-meta">
+<div class="pm green"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1c-2.5 0-4.5 1.5-4.5 4.5C2.5 8 7 12 7 12s4.5-4 4.5-7.5C11.5 2.5 9.5 1 7 1z"/><circle cx="7" cy="5.5" r="1.5"/></svg> Baghdad</div>
+<div class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7s2.5-4.5 6-4.5S13 7 13 7s-2.5 4.5-6 4.5S1 7 1 7z"/><circle cx="7" cy="7" r="2"/></svg> 142 views</div>
+<div class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5.5"/><path d="M7 4.5v2.5l2 1.5"/></svg> 3 days ago</div>
+</div>
+<div class="divider"></div>
+<div class="sec-t">Description</div>
+<div class="desc">Handcrafted crochet tote bag made with premium cotton yarn. Perfect for everyday use or as a beach bag. Features a sturdy double-strap design and a spacious interior.<br><br>Available in multiple colors. Please contact me to discuss custom color combinations. Each bag takes about 3-4 days to make.</div>
+<div class="divider"></div>
+<div class="sec-t">Seller</div>
+<div class="seller">
+<div class="seller-av">ZH</div>
+<div class="seller-info"><div class="seller-name">Zahra's Handcraft</div><div class="seller-sub"><svg viewBox="0 0 11 11" fill="currentColor"><path d="M5.5 0.5l1.3 2.7 3 .4-2.2 2.1.5 3L5.5 7.3l-2.6 1.4.5-3L1.2 3.6l3-.4z"/></svg> 4.9 rating - 24 products</div></div>
+<div class="seller-arrow"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 2.5l4.5 4.5-4.5 4.5"/></svg></div>
+</div>
+</div>
+</div>
+<div class="bot">
+<div class="bot-chat"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M19 10.5a7.88 7.88 0 01-.8 3.5 8 8 0 01-7.2 4.4 7.88 7.88 0 01-3.5-.8L2 19.5l1.8-5.4a7.88 7.88 0 01-.8-3.5 8 8 0 014.4-7.2A7.88 7.88 0 0110.9 2.6h.5a7.97 7.97 0 017.5 7.5v.4z"/></svg></div>
+<div class="bot-wa"><svg viewBox="0 0 22 22" fill="currentColor"><path d="M11 2.2A8.8 8.8 0 002.2 11c0 1.55.4 3 1.1 4.25L2.2 19.8l4.7-1.2A8.73 8.73 0 0011 19.8 8.8 8.8 0 0011 2.2zm4.4 12.1c-.2.52-1.13 1-1.5 1.05-.38.06-.88.08-1.42-.08a12.9 12.9 0 01-2.57-1 9.2 9.2 0 01-3.77-3.5c-.28-.36-.66-.96-.66-1.82s.52-1.3.72-1.48c.18-.2.38-.26.52-.26h.38c.14 0 .3-.02.46.38.18.42.58 1.48.62 1.58.06.1.08.22.02.36-.1.24-.16.38-.34.58l-.5.52c-.16.16-.32.34-.14.66.2.34.86 1.32 1.82 2.14 1.24 1.04 2.28 1.38 2.6 1.52.34.16.52.14.72-.08.2-.22.82-.94 1.04-1.26.22-.34.44-.28.74-.16.3.1 1.9.9 2.22 1.06.34.18.56.26.64.4.08.14.08.76-.1 1.28z"/></svg></div>
+<div class="bot-call"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.6 12.3l-2.8-.8-1.6 1.6a10.6 10.6 0 01-5.3-5.3l1.6-1.6L6.7 3.4H3.6A1.2 1.2 0 002.4 4.6 12.6 12.6 0 0013.4 15.6a1.2 1.2 0 001.2-1.2V12.3z"/></svg> Contact seller</div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Product detail screen — specifications</div>
+<div class="note"><span class="note-dot"></span>Image gallery: 300px height PageView. Dots indicator centered bottom (6px inactive, 20px pill active). "1/4" counter bottom-right with dark overlay pill. Thumbnail strip below: 56px squares, active = green border</div>
+<div class="note"><span class="note-dot"></span>Price: Poppins 700 28px primaryDark. "Handmade" badge if store is handmade type. If price is null → show "Contact for price" in gray</div>
+<div class="note"><span class="note-dot"></span>Name: 700 20px. Category + store name below (13px gray, separated by dot). Meta: location, view count, posted time</div>
+<div class="note"><span class="note-dot"></span>Description: 13px gray, line-height 1.7, full text (no truncation on detail page). May contain line breaks</div>
+<div class="note"><span class="note-dot"></span>Seller card: tappable row → StoreDetailScreen. [44px avatar, name + rating/product count, chevron]. Same card pattern as professional card</div>
+<div class="note"><span class="note-dot"></span>Bottom bar: chat icon (52px outlined square) + WhatsApp (52px green filled square) + "Contact seller" CTA (flex:1, accent orange). All launch respective contact methods</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/products/{slug}. View count incremented on open</div>
+</div>

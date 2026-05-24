@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — Professional Registration Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark:#0B3D2E;--primary:#14A76C;--primary-light:#E8F8F0;
+    --accent:#FF8C42;--accent-light:#FFF3E8;
+    --text-primary:#1A1D21;--text-secondary:#6B7280;--text-tertiary:#9CA3AF;
+    --divider:#E5E7EB;--background:#F9FAFB;--surface:#FFFFFF;
+    --success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--star:#FBBF24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#1a1a2e;min-height:100vh;display:flex;justify-content:center;padding:20px 0;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .phone-wrapper{display:flex;flex-direction:column;align-items:center;}
+  .screen-label{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Poppins',sans-serif;}
+  .phone-frame{width:390px;height:844px;border-radius:44px;background:var(--background);overflow:hidden;position:relative;box-shadow:0 25px 80px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.06);flex-shrink:0;display:flex;flex-direction:column;}
+  .status-bar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:15px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+  .screen-header{height:56px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0;}
+  .back-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;border:none;background:transparent;}
+  .screen-title{flex:1;font-size:20px;font-weight:600;color:var(--text-primary);}
+  .screen-body{flex:1;overflow-y:auto;overflow-x:hidden;}
+  .screen-body::-webkit-scrollbar{display:none;}
+  .card{background:var(--surface);border-radius:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .stagger{opacity:0;transform:translateY(12px);animation:staggerIn 500ms cubic-bezier(0.33,1,0.68,1) forwards;}
+  @keyframes staggerIn{to{opacity:1;transform:translateY(0);}}
+  .d0{animation-delay:0ms;}.d1{animation-delay:80ms;}.d2{animation-delay:160ms;}.d3{animation-delay:240ms;}.d4{animation-delay:320ms;}.d5{animation-delay:400ms;}.d6{animation-delay:480ms;}.d7{animation-delay:560ms;}.d8{animation-delay:640ms;}.d9{animation-delay:720ms;}
+  .input-group{margin-bottom:16px;}
+  .input-label{font-size:12px;font-weight:500;color:var(--text-secondary);display:block;margin-bottom:6px;}
+  .input-label .required{color:var(--error);margin-left:2px;}
+  .input-field{height:56px;border-radius:16px;border:1.5px solid var(--divider);background:var(--surface);display:flex;align-items:center;padding:0 16px;gap:10px;width:100%;}
+  .input-field input{flex:1;border:none;outline:none;background:transparent;font-size:14px;color:var(--text-primary);font-family:'Poppins',sans-serif;}
+  .input-field input::placeholder{color:var(--text-tertiary);}
+  .fixed-bottom{flex-shrink:0;padding:12px 20px 28px;background:var(--surface);border-top:1px solid var(--divider);}
+  .design-notes{background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:12px 0 0;max-width:390px;}
+  .design-notes .note{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;margin-bottom:6px;font-family:'Poppins',sans-serif;}
+  .design-notes .note:last-child{margin-bottom:0;}
+  .note-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+  <div class="screen-label">Professional Registration</div>
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div>
+    </div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Become a Professional</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="stagger d0" style="padding:0 20px 12px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="flex:1;height:4px;border-radius:2px;background:var(--primary);"></div>
+        <div style="flex:1;height:4px;border-radius:2px;background:var(--primary);"></div>
+        <div style="flex:1;height:4px;border-radius:2px;background:var(--primary);opacity:0.3;"></div>
+        <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);">2/3</span>
+      </div>
+    </div>
+
+    <div class="screen-body" style="padding:4px 20px 20px;">
+
+      <!-- ── Category Picker ── -->
+      <div class="stagger d1 input-group">
+        <label class="input-label">Category<span class="required">*</span></label>
+        <div class="input-field" style="cursor:pointer;border-color:var(--primary);border-width:2px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></svg>
+          <span style="flex:1;font-size:14px;font-weight:500;color:var(--text-primary);">Auto Repair</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <!-- ── Subcategory Picker ── -->
+      <div class="stagger d2 input-group">
+        <label class="input-label">Subcategory<span class="required">*</span></label>
+        <div class="input-field" style="cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+          <span style="flex:1;font-size:14px;font-weight:500;color:var(--text-primary);">American Cars</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <!-- "Or write custom" link -->
+        <div style="margin-top:6px;display:flex;align-items:center;gap:4px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+          <span style="font-size:12px;font-weight:600;color:var(--primary);cursor:pointer;">Category not listed? Write your own</span>
+        </div>
+      </div>
+
+      <!-- ── Full Name ── -->
+      <div class="stagger d3 input-group">
+        <label class="input-label">Full Name<span class="required">*</span></label>
+        <div class="input-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" placeholder="Your display name" value="Hassan Al-Jabouri">
+        </div>
+      </div>
+
+      <!-- ── Phone ── -->
+      <div class="stagger d4 input-group">
+        <label class="input-label">Phone Number<span class="required">*</span></label>
+        <div class="input-field">
+          <div style="display:flex;align-items:center;gap:6px;padding-right:10px;border-right:1px solid var(--divider);">
+            <span style="font-size:16px;">🇮🇶</span>
+            <span style="font-size:13px;font-weight:600;color:var(--text-primary);">+964</span>
+          </div>
+          <input type="tel" placeholder="770 123 4567" value="770 123 4567">
+        </div>
+      </div>
+
+      <!-- ── Experience ── -->
+      <div class="stagger d5 input-group">
+        <label class="input-label">Years of Experience<span class="required">*</span></label>
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;padding:12px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;border:1.5px solid var(--divider);color:var(--text-tertiary);cursor:pointer;">0-2</div>
+          <div style="flex:1;padding:12px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;border:1.5px solid var(--divider);color:var(--text-tertiary);cursor:pointer;">3-5</div>
+          <div style="flex:1;padding:12px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;background:var(--primary);color:#fff;cursor:pointer;">6-10</div>
+          <div style="flex:1;padding:12px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;border:1.5px solid var(--divider);color:var(--text-tertiary);cursor:pointer;">10+</div>
+        </div>
+      </div>
+
+      <!-- ── Specialization ── -->
+      <div class="stagger d6 input-group">
+        <label class="input-label">Specialization</label>
+        <div class="input-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <input type="text" placeholder="e.g. Ford & Chevrolet engines" value="American car engines — Ford, GM">
+        </div>
+      </div>
+
+      <!-- ── Map Picker (Work Location) ── -->
+      <div class="stagger d7 input-group">
+        <label class="input-label">Work Location<span class="required">*</span></label>
+        <div style="border-radius:20px;overflow:hidden;height:150px;background:linear-gradient(135deg,#E0F2FE 0%,#BAE6FD 40%,#7DD3FC 100%);position:relative;margin-bottom:10px;">
+          <div style="position:absolute;inset:0;opacity:0.1;">
+            <svg width="100%" height="100%"><line x1="0" y1="37" x2="100%" y2="37" stroke="#0284C7" stroke-width="0.5"/><line x1="0" y1="75" x2="100%" y2="75" stroke="#0284C7" stroke-width="0.5"/><line x1="0" y1="112" x2="100%" y2="112" stroke="#0284C7" stroke-width="0.5"/><line x1="87" y1="0" x2="87" y2="100%" stroke="#0284C7" stroke-width="0.5"/><line x1="175" y1="0" x2="175" y2="100%" stroke="#0284C7" stroke-width="0.5"/><line x1="262" y1="0" x2="262" y2="100%" stroke="#0284C7" stroke-width="0.5"/></svg>
+          </div>
+          <div style="position:absolute;top:55px;left:0;right:0;height:14px;background:rgba(255,255,255,0.3);transform:rotate(-5deg);"></div>
+          <!-- Draggable pin -->
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);z-index:5;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:40px;height:40px;border-radius:20px 20px 20px 4px;background:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(20,167,108,0.4);transform:rotate(-45deg);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" style="transform:rotate(45deg);"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--primary);opacity:0.3;margin-top:4px;"></div>
+            </div>
+          </div>
+          <!-- Crosshair hint -->
+          <div style="position:absolute;top:50%;left:50%;width:60px;height:60px;border:2px dashed rgba(20,167,108,0.25);border-radius:50%;transform:translate(-50%,-50%);"></div>
+          <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:10px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.12);z-index:6;">
+            <span style="font-size:11px;font-weight:600;color:var(--text-secondary);">Drag to set location</span>
+          </div>
+        </div>
+        <!-- Address -->
+        <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border-radius:14px;border:1.5px solid var(--divider);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span style="flex:1;font-size:13px;color:var(--text-primary);font-weight:500;">Al-Mansour, Baghdad</span>
+          <span style="font-size:12px;font-weight:600;color:var(--primary);cursor:pointer;">Edit</span>
+        </div>
+      </div>
+
+      <!-- ── Bio TextArea ── -->
+      <div class="stagger d8 input-group">
+        <label class="input-label">Bio / About You</label>
+        <div style="border-radius:16px;border:1.5px solid var(--divider);background:var(--surface);padding:16px;">
+          <textarea rows="4" placeholder="Tell customers about your skills, experience, and what makes you different..." style="width:100%;border:none;outline:none;background:transparent;font-size:14px;color:var(--text-primary);font-family:'Poppins',sans-serif;resize:none;line-height:1.6;"></textarea>
+        </div>
+      </div>
+
+      <!-- ── Approval Notice ── -->
+      <div class="stagger d9" style="margin-bottom:16px;">
+        <div style="padding:14px 16px;border-radius:16px;background:var(--accent-light);display:flex;align-items:flex-start;gap:10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span style="font-size:13px;color:#9A5A20;line-height:1.5;">Your application will be reviewed by our team. You'll be notified once approved (usually within 24 hours).</span>
+        </div>
+      </div>
+
+      <div style="height:8px;"></div>
+    </div>
+
+    <!-- ── FIXED BOTTOM: SUBMIT ── -->
+    <div class="fixed-bottom">
+      <button style="width:100%;height:56px;border-radius:28px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;letter-spacing:0.5px;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 4px 16px rgba(255,140,66,0.3);display:flex;align-items:center;justify-content:center;gap:10px;">
+        SUBMIT APPLICATION
+      </button>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Progress bar: 3 segments, 4px height radius 2. Filled=primary, unfilled=primary 30% opacity. "2/3" counter</div>
+    <div class="note"><span class="note-dot"></span>Category/Subcategory: dropdown-style fields with chevron-down. Open bottom sheet with search + scrollable list. Selected state: primary border</div>
+    <div class="note"><span class="note-dot"></span>"Not listed" link: plus icon + primary text, opens a text input to write a custom category. Submitted for admin review</div>
+    <div class="note"><span class="note-dot"></span>Phone: country code prefix (🇮🇶 +964) with divider separator, pre-filled from user's registration phone</div>
+    <div class="note"><span class="note-dot"></span>Experience: 4 range chips flex, active=primary fill. Maps to experience_years field in DB (0-2→1, 3-5→4, 6-10→8, 10+→12)</div>
+    <div class="note"><span class="note-dot"></span>Map: 150px, draggable pin with dashed crosshair circle hint. "Drag to set location" label. Address auto-resolves via reverse geocoding</div>
+    <div class="note"><span class="note-dot"></span>Approval notice: accentLight bg, accent icon, warm brown text. Same pattern used in store/product creation</div>
+    <div class="note"><span class="note-dot"></span>Validation: name required (min 3), phone required, category required, location required. Inline error states below each field</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: progress 0ms, then each field +80ms incremental, notice +80ms, CTA fixed</div>
+  </div>
+</div>
+
+</body>
+</html>

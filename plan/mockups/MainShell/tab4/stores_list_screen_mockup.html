@@ -1,0 +1,143 @@
+
+<h2 class="sr-only">Marketplace stores list screen with filter chips and store cards</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.ph{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.scr{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.sb{height:50px;flex-shrink:0}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:80px}
+.scroll::-webkit-scrollbar{display:none}
+.top{padding:0 20px 14px;display:flex;align-items:center;justify-content:space-between}
+.t1{font-size:24px;font-weight:700;color:#1A1D21}
+.t2{font-size:13px;color:#6B7280}
+.add-btn{height:38px;padding:0 16px;border-radius:12px;background:#FF8C42;color:#fff;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border:none;cursor:pointer;font-family:'Poppins',sans-serif}
+.add-btn svg{width:16px;height:16px}
+.srch{margin:0 20px 12px;height:46px;border-radius:14px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;padding:0 14px;gap:10px}
+.srch svg{width:18px;height:18px;color:#9CA3AF;flex-shrink:0}
+.srch span{font-size:13px;color:#9CA3AF;flex:1}
+.chips{display:flex;gap:8px;padding:0 20px 14px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.ch{flex-shrink:0;height:34px;padding:0 14px;border-radius:17px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;cursor:pointer}
+.ch.on{background:#0B3D2E;color:#fff;border-color:#0B3D2E}
+.ch svg{width:14px;height:14px}
+.stores{padding:0 20px}
+.sc{background:#fff;border-radius:20px;border:1px solid #E5E7EB;overflow:hidden;margin-bottom:14px}
+.sc-banner{height:110px;background:#E5E7EB;position:relative;display:flex;align-items:center;justify-content:center}
+.sc-banner svg{width:36px;height:36px;color:#9CA3AF}
+.sc-type{position:absolute;top:10px;left:10px;height:24px;padding:0 10px;border-radius:8px;font-size:10px;font-weight:600;display:flex;align-items:center;gap:3px}
+.sc-type svg{width:10px;height:10px}
+.sc-type.hand{background:#F3E8FF;color:#6D28D9}
+.sc-type.nonhand{background:#E6F1FB;color:#1D4ED8}
+.sc-type.mix{background:#FFF3E8;color:#B45309}
+.sc-fav{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center}
+.sc-fav svg{width:16px;height:16px;color:#D1D5DB}
+.sc-body{padding:14px;display:flex;gap:12px}
+.sc-logo{width:48px;height:48px;border-radius:14px;border:2px solid #fff;margin-top:-34px;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.sc-logo.l1{background:#14A76C}.sc-logo.l2{background:#3B82F6}.sc-logo.l3{background:#FF8C42}.sc-logo.l4{background:#8B5CF6}
+.sc-info{flex:1;min-width:0}
+.sc-name{font-size:15px;font-weight:600;color:#1A1D21;margin-bottom:2px}
+.sc-desc{font-size:12px;color:#6B7280;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sc-rat{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#1A1D21}
+.sc-rat svg{width:13px;height:13px;color:#FBBF24}
+.sc-cnt{font-size:11px;color:#6B7280;display:flex;align-items:center;gap:3px}
+.sc-cnt svg{width:11px;height:11px;color:#9CA3AF}
+.sc-dot{width:3px;height:3px;border-radius:50%;background:#D1D5DB}
+.sc-loc{font-size:11px;color:#6B7280;display:flex;align-items:center;gap:3px}
+.sc-loc svg{width:11px;height:11px;color:#14A76C}
+.bnav{height:72px;background:#fff;display:flex;align-items:flex-start;padding-top:8px;border-top:1px solid #E5E7EB;flex-shrink:0}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bic{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px}
+.bic.on{background:#E8F8F0}
+.bic svg{width:22px;height:22px}
+.bl{font-size:11px;color:#9CA3AF}.bl.on{color:#14A76C;font-weight:600}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap"><div class="ph"><div class="notch"></div><div class="scr">
+<div class="sb"></div>
+<div class="scroll">
+<div class="top"><div><div class="t1">Marketplace</div><div class="t2">Discover handmade and unique work</div></div><div class="add-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2v12M2 8h12"/></svg> My store</div></div>
+<div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Search stores and products...</span></div>
+<div class="chips">
+<div class="ch on">All stores</div>
+<div class="ch"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1C4 1 2 4.5 2 7c0 3 5 6 5 6s5-3 5-6c0-2.5-2-6-5-6z"/><path d="M5.5 6l1.5 1.5 3-3"/></svg> Handmade</div>
+<div class="ch"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="10" height="8" rx="1.5"/><path d="M5 4V3a2 2 0 014 0v1"/></svg> Products</div>
+<div class="ch"><svg viewBox="0 0 14 14" fill="currentColor" color="#FBBF24"><path d="M7 1l1.7 3.5 3.8.6-2.7 2.7.6 3.8L7 9.7l-3.4 1.9.6-3.8L1.5 5.1l3.8-.6z"/></svg> Top rated</div>
+</div>
+<div class="stores">
+
+<div class="sc">
+<div class="sc-banner" style="background:#E8F8F0"><svg viewBox="0 0 36 36" fill="none" stroke="#14A76C" stroke-width="1.5" opacity="0.5"><rect x="4" y="10" width="28" height="18" rx="3"/><path d="M4 16h28"/><path d="M12 10V7a6 6 0 0112 0v3"/></svg>
+<div class="sc-type hand"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 1C3 1 1.5 3 1.5 5c0 2.5 3.5 4 3.5 4s3.5-1.5 3.5-4C8.5 3 7 1 5 1z"/></svg> Handmade</div>
+<div class="sc-fav"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14s-5.5-3.5-5.5-7A3 3 0 018 4.5 3 3 0 0113.5 7C13.5 10.5 8 14 8 14z"/></svg></div>
+</div>
+<div class="sc-body">
+<div class="sc-logo l1">ZH</div>
+<div class="sc-info">
+<div class="sc-name">Zahra's Handcraft</div>
+<div class="sc-desc">Beautiful handmade accessories, crochet bags, and custom jewelry pieces</div>
+<div class="sc-meta">
+<div class="sc-rat"><svg viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 0.5l1.6 3.3 3.6.5-2.6 2.6.6 3.6L6.5 8.8 3.3 10.5l.6-3.6L1.3 4.3l3.6-.5z"/></svg> 4.9</div>
+<div class="sc-dot"></div>
+<div class="sc-cnt"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="9" height="6.5" rx="1"/><path d="M3.5 3V2a1.5 1.5 0 013 0v1"/></svg> 24 products</div>
+<div class="sc-dot"></div>
+<div class="sc-loc"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 1C3.5 1 2 2.5 2 4.5 2 7 5.5 10 5.5 10S9 7 9 4.5C9 2.5 7.5 1 5.5 1z"/><circle cx="5.5" cy="4.5" r="1"/></svg> Baghdad</div>
+</div></div></div></div>
+
+<div class="sc">
+<div class="sc-banner" style="background:#FFF3E8"><svg viewBox="0 0 36 36" fill="none" stroke="#FF8C42" stroke-width="1.5" opacity="0.5"><path d="M8 12h20l2 4H6l2-4zM6 16v14h24V16"/><path d="M14 22h8"/></svg>
+<div class="sc-type nonhand"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="7" height="5.5" rx="1"/><path d="M3.5 3V2.5a1.5 1.5 0 013 0V3"/></svg> Products</div>
+<div class="sc-fav"><svg viewBox="0 0 16 16" fill="#EF4444" stroke="#EF4444" stroke-width="1"><path d="M8 14s-5.5-3.5-5.5-7A3 3 0 018 4.5 3 3 0 0113.5 7C13.5 10.5 8 14 8 14z"/></svg></div>
+</div>
+<div class="sc-body">
+<div class="sc-logo l3">TW</div>
+<div class="sc-info">
+<div class="sc-name">Tech World</div>
+<div class="sc-desc">Phone accessories, cases, screen protectors and gadgets</div>
+<div class="sc-meta">
+<div class="sc-rat"><svg viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 0.5l1.6 3.3 3.6.5-2.6 2.6.6 3.6L6.5 8.8 3.3 10.5l.6-3.6L1.3 4.3l3.6-.5z"/></svg> 4.5</div>
+<div class="sc-dot"></div>
+<div class="sc-cnt"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="9" height="6.5" rx="1"/><path d="M3.5 3V2a1.5 1.5 0 013 0v1"/></svg> 57 products</div>
+<div class="sc-dot"></div>
+<div class="sc-loc"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 1C3.5 1 2 2.5 2 4.5 2 7 5.5 10 5.5 10S9 7 9 4.5C9 2.5 7.5 1 5.5 1z"/><circle cx="5.5" cy="4.5" r="1"/></svg> Erbil</div>
+</div></div></div></div>
+
+<div class="sc">
+<div class="sc-banner" style="background:#F3E8FF"><svg viewBox="0 0 36 36" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity="0.5"><circle cx="18" cy="18" r="10"/><path d="M14 18l3 3 5-5"/></svg>
+<div class="sc-type mix"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h6M5 2v6"/></svg> Mixed</div>
+</div>
+<div class="sc-body">
+<div class="sc-logo l4">AM</div>
+<div class="sc-info">
+<div class="sc-name">Art by Mariam</div>
+<div class="sc-desc">Custom paintings, wall art, calligraphy and home decor</div>
+<div class="sc-meta">
+<div class="sc-rat"><svg viewBox="0 0 13 13" fill="currentColor"><path d="M6.5 0.5l1.6 3.3 3.6.5-2.6 2.6.6 3.6L6.5 8.8 3.3 10.5l.6-3.6L1.3 4.3l3.6-.5z"/></svg> 4.7</div>
+<div class="sc-dot"></div>
+<div class="sc-cnt"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="9" height="6.5" rx="1"/><path d="M3.5 3V2a1.5 1.5 0 013 0v1"/></svg> 18 products</div>
+</div></div></div></div>
+</div></div>
+<div class="bnav">
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div class="bl">Home</div></div>
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div class="bl">Categories</div></div>
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div><div class="bl">Chat</div></div>
+<div class="bi"><div class="bic on"><svg style="color:#14A76C" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0" stroke="#E8F8F0" stroke-width="1.5" fill="none"/></svg></div><div class="bl on">Market</div></div>
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div class="bl">Settings</div></div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Stores list screen — specifications</div>
+<div class="note"><span class="note-dot"></span>Title: Poppins 700 24px + subtitle. "My store" button top-right: accent bg, 38px height, radius 12. Tap → CreateStoreScreen (if no store) or StoreDetailScreen of own store</div>
+<div class="note"><span class="note-dot"></span>Filter chips: "All stores" (default), "Handmade" (purple tint), "Products" (blue tint), "Top rated" (star icon). Single-select, active = primaryDark</div>
+<div class="note"><span class="note-dot"></span>Store card: [banner 110px + body row]. Banner: store cover_image via CachedNetworkImage, fallback = tinted placeholder. Type badge top-left: "Handmade" (purple), "Products" (blue), "Mixed" (amber). Favorite heart top-right: 30px frosted circle</div>
+<div class="note"><span class="note-dot"></span>Logo: 48x48px radius 14px, overlaps banner by -34px margin-top, 2px white border. Photo or initials fallback</div>
+<div class="note"><span class="note-dot"></span>Meta row: star rating + product count (bag icon) + location (pin icon). Separated by 3px dots</div>
+<div class="note"><span class="note-dot"></span>Card tap → StoreDetailScreen with store slug. Favorite tap → POST /api/v1/favorites with bounce animation</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/stores?approval_status=approved&sort=-avg_rating with type filter param</div>
+</div>

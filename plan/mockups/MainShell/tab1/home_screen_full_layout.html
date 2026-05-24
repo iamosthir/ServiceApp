@@ -1,0 +1,301 @@
+
+<h2 class="sr-only">Full home screen layout with all sections in a scrollable phone mockup</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:20}
+.status-bar{height:50px;flex-shrink:0}
+.scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll-area::-webkit-scrollbar{display:none}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.content{padding-bottom:80px}
+
+.top-bar{padding:4px 20px 12px;display:flex;align-items:center;gap:12px}
+.greeting{flex:1}
+.greeting .hi{font-size:13px;color:#6B7280;font-weight:400}
+.greeting .name{font-size:20px;font-weight:700;color:#1A1D21}
+.top-icon{width:44px;height:44px;border-radius:14px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;justify-content:center;position:relative}
+.top-icon svg{width:20px;height:20px;color:#1A1D21}
+.notif-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:4px;background:#EF4444;border:1.5px solid #fff}
+.avatar-sm{width:44px;height:44px;border-radius:14px;background:#14A76C;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:600}
+
+.search-bar{margin:0 20px 16px;height:50px;border-radius:16px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;padding:0 16px;gap:10px}
+.search-bar svg{width:20px;height:20px;color:#9CA3AF;flex-shrink:0}
+.search-bar span{font-size:14px;color:#9CA3AF;flex:1}
+.filter-btn{width:36px;height:36px;border-radius:10px;background:#0B3D2E;display:flex;align-items:center;justify-content:center}
+.filter-btn svg{width:16px;height:16px;color:#fff}
+
+.banner-area{margin:0 20px 16px;position:relative}
+.banner-card{width:100%;height:160px;border-radius:20px;background:linear-gradient(135deg,#0B3D2E 0%,#14A76C 100%);padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.banner-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:8px;font-size:11px;color:#fff;font-weight:500;width:fit-content}
+.banner-tag svg{width:12px;height:12px}
+.banner-title{font-size:20px;font-weight:700;color:#fff;line-height:1.3;max-width:200px}
+.banner-sub{font-size:12px;color:rgba(255,255,255,0.7)}
+.banner-btn{display:inline-flex;align-items:center;gap:6px;background:#FF8C42;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:600;color:#fff;width:fit-content}
+.banner-btn svg{width:14px;height:14px}
+.banner-decor{position:absolute;right:-10px;bottom:-10px;width:120px;height:120px;border-radius:60px;background:rgba(255,255,255,0.08)}
+.banner-decor2{position:absolute;right:30px;top:-20px;width:80px;height:80px;border-radius:40px;background:rgba(255,255,255,0.05)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dot{width:6px;height:6px;border-radius:3px;background:#D1D5DB}
+.dot.on{width:20px;background:#14A76C}
+
+.section{margin-bottom:20px}
+.section-header{display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:12px}
+.section-title{font-size:18px;font-weight:700;color:#1A1D21}
+.see-all{font-size:13px;font-weight:500;color:#14A76C;display:flex;align-items:center;gap:2px}
+.see-all svg{width:14px;height:14px}
+
+.gov-scroll{display:flex;gap:8px;padding:0 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gov-scroll::-webkit-scrollbar{display:none}
+.gov-chip{flex-shrink:0;height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;white-space:nowrap}
+.gov-chip.active{background:#0B3D2E;color:#fff;border-color:#0B3D2E}
+.gov-chip svg{width:14px;height:14px}
+.gov-chip.gps{border-color:#14A76C;color:#14A76C;background:#E8F8F0}
+
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 20px}
+.cat-item{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cat-icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.cat-icon svg{width:26px;height:26px}
+.cat-icon.c1{background:#E8F8F0}
+.cat-icon.c1 svg{color:#14A76C}
+.cat-icon.c2{background:#FFF3E8}
+.cat-icon.c2 svg{color:#FF8C42}
+.cat-icon.c3{background:#FEF2F2}
+.cat-icon.c3 svg{color:#EF4444}
+.cat-icon.c4{background:#E6F1FB}
+.cat-icon.c4 svg{color:#3B82F6}
+.cat-icon.c5{background:#F3E8FF}
+.cat-icon.c5 svg{color:#8B5CF6}
+.cat-icon.c6{background:#FFF7ED}
+.cat-icon.c6 svg{color:#D97706}
+.cat-icon.c7{background:#ECFDF5}
+.cat-icon.c7 svg{color:#059669}
+.cat-icon.c8{background:#F1F5F9}
+.cat-icon.c8 svg{color:#6B7280}
+.cat-name{font-size:11px;color:#1A1D21;font-weight:500;text-align:center;line-height:1.2}
+
+.pro-scroll{display:flex;gap:12px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.pro-scroll::-webkit-scrollbar{display:none}
+.pro-card{flex-shrink:0;width:180px;background:#fff;border-radius:20px;border:1px solid #E5E7EB;padding:12px;display:flex;flex-direction:column;align-items:center}
+.pro-avatar{width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#fff;margin-bottom:8px}
+.pro-avatar.a1{background:#14A76C}
+.pro-avatar.a2{background:#3B82F6}
+.pro-avatar.a3{background:#FF8C42}
+.pro-name{font-size:14px;font-weight:600;color:#1A1D21;margin-bottom:2px;text-align:center}
+.pro-spec{font-size:11px;color:#6B7280;margin-bottom:8px;text-align:center}
+.pro-meta{display:flex;align-items:center;gap:8px;width:100%;justify-content:center;margin-bottom:8px}
+.pro-rating{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#1A1D21}
+.pro-rating svg{width:14px;height:14px;color:#FBBF24}
+.pro-dist{display:flex;align-items:center;gap:3px;font-size:11px;color:#6B7280}
+.pro-dist svg{width:12px;height:12px;color:#14A76C}
+.pro-orders{font-size:10px;color:#9CA3AF}
+.pro-btn{width:100%;height:34px;border-radius:17px;background:#E8F8F0;color:#14A76C;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px;border:none;font-family:'Poppins',sans-serif}
+.pro-btn svg{width:14px;height:14px}
+
+.skill-scroll{display:flex;gap:12px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.skill-scroll::-webkit-scrollbar{display:none}
+.skill-card{flex-shrink:0;width:220px;background:#fff;border-radius:20px;border:1px solid #E5E7EB;overflow:hidden}
+.skill-img{width:100%;height:100px;background:#E5E7EB;display:flex;align-items:center;justify-content:center;position:relative}
+.skill-img svg{width:40px;height:40px;color:#9CA3AF}
+.skill-badge{position:absolute;top:8px;left:8px;background:#0B3D2E;color:#fff;font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px}
+.skill-body{padding:12px}
+.skill-title{font-size:14px;font-weight:600;color:#1A1D21;margin-bottom:4px}
+.skill-author{font-size:11px;color:#6B7280;margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.skill-author-dot{width:16px;height:16px;border-radius:8px;background:#14A76C;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:8px;font-weight:600}
+.skill-foot{display:flex;align-items:center;gap:8px}
+.skill-rating{display:flex;align-items:center;gap:2px;font-size:11px;font-weight:600;color:#1A1D21}
+.skill-rating svg{width:12px;height:12px;color:#FBBF24}
+.skill-orders{font-size:10px;color:#9CA3AF}
+
+.bnav-fixed{height:72px;background:#fff;display:flex;align-items:flex-start;padding-top:8px;border-top:1px solid #E5E7EB;flex-shrink:0}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bnav-ic{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px}
+.bnav-ic.on{background:#E8F8F0}
+.bnav-ic svg{width:22px;height:22px}
+.bnav-lb{font-size:11px;color:#9CA3AF}
+.bnav-lb.on{color:#14A76C;font-weight:600}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:600px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+
+<div class="wrap">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="status-bar"></div>
+      <div class="scroll-area">
+        <div class="content">
+
+          <div class="top-bar">
+            <div class="greeting">
+              <div class="hi">Good morning</div>
+              <div class="name">Ahmed</div>
+            </div>
+            <div class="top-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+              <div class="notif-dot"></div>
+            </div>
+            <div class="avatar-sm">AH</div>
+          </div>
+
+          <div class="search-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span>Search services, professionals...</span>
+            <div class="filter-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M4 8h8M6 12h4"/></svg></div>
+          </div>
+
+          <div class="banner-area">
+            <div class="banner-card">
+              <div class="banner-decor"></div>
+              <div class="banner-decor2"></div>
+              <div class="banner-tag"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v4M1 6h4M8.5 3.5l-2 2"/></svg> Special offer</div>
+              <div>
+                <div class="banner-title">50% off your first service</div>
+                <div class="banner-sub">Limited time - new users only</div>
+              </div>
+              <div class="banner-btn">Book now <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h8M8 3.5L11 7l-3 3.5"/></svg></div>
+            </div>
+            <div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <div class="section-title">Location</div>
+            </div>
+            <div class="gov-scroll">
+              <div class="gov-chip gps"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="3"/><path d="M7 1v2M7 11v2M1 7h2M11 7h2"/></svg> My location</div>
+              <div class="gov-chip active">Baghdad</div>
+              <div class="gov-chip">Erbil</div>
+              <div class="gov-chip">Basra</div>
+              <div class="gov-chip">Najaf</div>
+              <div class="gov-chip">Sulaymaniyah</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <div class="section-title">Categories</div>
+              <div class="see-all">See all <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3l4 4-4 4"/></svg></div>
+            </div>
+            <div class="cat-grid">
+              <div class="cat-item"><div class="cat-icon c1"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="10" width="20" height="10" rx="3"/><path d="M7 10V8a6 6 0 0112 0v2"/><circle cx="8" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></div><div class="cat-name">Cars</div></div>
+              <div class="cat-item"><div class="cat-icon c2"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22V10l9-6 9 6v12"/><rect x="10" y="15" width="6" height="7"/><path d="M4 22h18"/></svg></div><div class="cat-name">Homes</div></div>
+              <div class="cat-item"><div class="cat-icon c3"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 4c-3 0-5.5 2-5.5 5.5S10 16 13 22c3-6 5.5-9.5 5.5-12.5S16 4 13 4z"/><circle cx="13" cy="9.5" r="2"/></svg></div><div class="cat-name">Health</div></div>
+              <div class="cat-item"><div class="cat-icon c4"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l5-5 3 3 4-4 6 6"/><rect x="3" y="4" width="20" height="18" rx="2"/></svg></div><div class="cat-name">Tech</div></div>
+              <div class="cat-item"><div class="cat-icon c5"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="8" r="4"/><path d="M5 22v-2a8 8 0 0116 0v2"/></svg></div><div class="cat-name">Beauty</div></div>
+              <div class="cat-item"><div class="cat-icon c6"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h10l3 5H5l3-5zM5 9v12a1 1 0 001 1h14a1 1 0 001-1V9"/><path d="M10 13h6"/></svg></div><div class="cat-name">Delivery</div></div>
+              <div class="cat-item"><div class="cat-icon c7"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="20" height="14" rx="2"/><path d="M3 10h20"/><path d="M8 14h4"/></svg></div><div class="cat-name">Education</div></div>
+              <div class="cat-item"><div class="cat-icon c8"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="13" r="9"/><path d="M9 13h8M13 9v8"/></svg></div><div class="cat-name">More</div></div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <div class="section-title">Nearby professionals</div>
+              <div class="see-all">See all <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3l4 4-4 4"/></svg></div>
+            </div>
+            <div class="pro-scroll">
+              <div class="pro-card">
+                <div class="pro-avatar a1">MK</div>
+                <div class="pro-name">Mohammed K.</div>
+                <div class="pro-spec">Japanese car mechanic</div>
+                <div class="pro-meta">
+                  <div class="pro-rating"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.8</div>
+                  <div class="pro-dist"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2c-2 0-3.5 1.5-3.5 3.5C2.5 8 6 11 6 11s3.5-3 3.5-5.5C9.5 3.5 8 2 6 2z"/><circle cx="6" cy="5.5" r="1"/></svg> 1.2 km</div>
+                </div>
+                <div class="pro-orders">128 orders</div>
+                <div class="pro-btn"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v12M1 7h12"/></svg> Request</div>
+              </div>
+              <div class="pro-card">
+                <div class="pro-avatar a2">AH</div>
+                <div class="pro-name">Ali H.</div>
+                <div class="pro-spec">Electrical wiring</div>
+                <div class="pro-meta">
+                  <div class="pro-rating"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.6</div>
+                  <div class="pro-dist"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2c-2 0-3.5 1.5-3.5 3.5C2.5 8 6 11 6 11s3.5-3 3.5-5.5C9.5 3.5 8 2 6 2z"/><circle cx="6" cy="5.5" r="1"/></svg> 2.8 km</div>
+                </div>
+                <div class="pro-orders">95 orders</div>
+                <div class="pro-btn"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v12M1 7h12"/></svg> Request</div>
+              </div>
+              <div class="pro-card">
+                <div class="pro-avatar a3">SK</div>
+                <div class="pro-name">Samir K.</div>
+                <div class="pro-spec">AC repair specialist</div>
+                <div class="pro-meta">
+                  <div class="pro-rating"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.9</div>
+                  <div class="pro-dist"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2c-2 0-3.5 1.5-3.5 3.5C2.5 8 6 11 6 11s3.5-3 3.5-5.5C9.5 3.5 8 2 6 2z"/><circle cx="6" cy="5.5" r="1"/></svg> 3.5 km</div>
+                </div>
+                <div class="pro-orders">210 orders</div>
+                <div class="pro-btn"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v12M1 7h12"/></svg> Request</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <div class="section-title">Featured skills</div>
+              <div class="see-all">See all <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3l4 4-4 4"/></svg></div>
+            </div>
+            <div class="skill-scroll">
+              <div class="skill-card">
+                <div class="skill-img" style="background:#E8F8F0">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="#14A76C" stroke-width="1.5"><rect x="8" y="6" width="24" height="28" rx="3"/><path d="M14 14h12M14 19h8M14 24h10"/></svg>
+                  <div class="skill-badge">Verified</div>
+                </div>
+                <div class="skill-body">
+                  <div class="skill-title">Engine diagnostics</div>
+                  <div class="skill-author"><span class="skill-author-dot">H</span> Hassan M.</div>
+                  <div class="skill-foot">
+                    <div class="skill-rating"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 1l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 8.2 3.2 9.6l.5-3.1L1.5 4.3l3.1-.5z"/></svg> 4.7</div>
+                    <div class="skill-orders">56 orders</div>
+                  </div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-img" style="background:#FFF3E8">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="#FF8C42" stroke-width="1.5"><path d="M10 30V14l10-6 10 6v16"/><rect x="16" y="22" width="8" height="8"/><path d="M10 30h20"/></svg>
+                  <div class="skill-badge">Verified</div>
+                </div>
+                <div class="skill-body">
+                  <div class="skill-title">Interior design</div>
+                  <div class="skill-author"><span class="skill-author-dot" style="background:#FF8C42">F</span> Fatima A.</div>
+                  <div class="skill-foot">
+                    <div class="skill-rating"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 1l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 8.2 3.2 9.6l.5-3.1L1.5 4.3l3.1-.5z"/></svg> 4.9</div>
+                    <div class="skill-orders">83 orders</div>
+                  </div>
+                </div>
+              </div>
+              <div class="skill-card">
+                <div class="skill-img" style="background:#E6F1FB">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="#3B82F6" stroke-width="1.5"><rect x="6" y="10" width="28" height="20" rx="2"/><path d="M6 14h28"/><circle cx="12" cy="23" r="3"/><path d="M18 21h10M18 26h6"/></svg>
+                  <div class="skill-badge">Verified</div>
+                </div>
+                <div class="skill-body">
+                  <div class="skill-title">Network setup</div>
+                  <div class="skill-author"><span class="skill-author-dot" style="background:#3B82F6">O</span> Omar J.</div>
+                  <div class="skill-foot">
+                    <div class="skill-rating"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 1l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 8.2 3.2 9.6l.5-3.1L1.5 4.3l3.1-.5z"/></svg> 4.5</div>
+                    <div class="skill-orders">41 orders</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="bnav-fixed">
+        <div class="bnav-item"><div class="bnav-ic on"><svg style="color:#14A76C" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 12.5l9-9 9 9V21a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4h-4v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-8.5z"/></svg></div><div class="bnav-lb on">Home</div></div>
+        <div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div class="bnav-lb">Categories</div></div>
+        <div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div><div class="bnav-lb">Chat</div></div>
+        <div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div class="bnav-lb">Market</div></div>
+        <div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div class="bnav-lb">Settings</div></div>
+      </div>
+    </div>
+  </div>
+</div>

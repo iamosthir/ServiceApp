@@ -1,0 +1,157 @@
+
+<h2 class="sr-only">Onboarding screen mockup with 3 swipeable pages</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.skip-btn{position:absolute;top:52px;right:20px;font-size:14px;font-weight:500;color:#6B7280;z-index:5;cursor:pointer;padding:8px 12px}
+.slides-area{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;transition:transform 0.5s cubic-bezier(.4,0,.2,1),opacity 0.5s;padding:0 32px}
+.slide.active{transform:translateX(0);opacity:1}
+.slide.left{transform:translateX(-100%);opacity:0}
+.slide.right{transform:translateX(100%);opacity:0}
+.illust-area{width:280px;height:280px;margin-top:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.illust-area.green{background:linear-gradient(135deg,#E8F8F0 0%,#d0f0e0 100%)}
+.illust-area.amber{background:linear-gradient(135deg,#FFF3E8 0%,#ffe8d0 100%)}
+.illust-area.blue{background:linear-gradient(135deg,#E8F1FB 0%,#d0e3f5 100%)}
+.illust-area svg{width:160px;height:160px}
+.text-area{margin-top:40px;text-align:center}
+.text-area h2{font-size:24px;font-weight:700;color:#1A1D21;margin-bottom:12px;line-height:1.3}
+.text-area p{font-size:15px;color:#6B7280;line-height:1.6;max-width:300px;margin:0 auto}
+.bottom-area{padding:24px 20px 48px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:4px;background:#E5E7EB;transition:all 0.3s}
+.dot.active{width:28px;background:#14A76C}
+.cta-row{width:100%;display:flex;gap:12px}
+.btn-next{flex:1;height:56px;border-radius:28px;border:none;background:#FF8C42;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.5px;cursor:pointer;box-shadow:0 4px 16px rgba(255,140,66,0.3);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 0.15s}
+.btn-next:active{transform:scale(0.97)}
+.btn-next.finish{background:#14A76C;box-shadow:0 4px 16px rgba(20,167,108,0.3)}
+.btn-back{width:56px;height:56px;border-radius:28px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.btn-back svg{width:20px;height:20px;color:#6B7280}
+.btn-back.hidden{visibility:hidden}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:12px;letter-spacing:0.5px}
+.tab-switch{display:flex;gap:4px;justify-content:center;margin-bottom:12px}
+.tab-switch button{font-family:'Poppins',sans-serif;font-size:11px;padding:6px 14px;border-radius:20px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer}
+.tab-switch button.active{background:#14A76C;color:#fff;border-color:#14A76C}
+</style>
+
+<div class="tab-switch" id="tabs">
+  <button class="active" onclick="goSlide(0)">Page 1</button>
+  <button onclick="goSlide(1)">Page 2</button>
+  <button onclick="goSlide(2)">Page 3</button>
+</div>
+
+<div class="wrap">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="skip-btn">Skip</div>
+      <div class="slides-area">
+        <div class="slide active" id="s0">
+          <div class="illust-area green">
+            <svg viewBox="0 0 160 160" fill="none">
+              <circle cx="80" cy="75" r="28" fill="#14A76C" opacity="0.2"/>
+              <path d="M80 47c-15.5 0-28 12.5-28 28s12.5 28 28 28 28-12.5 28-28-12.5-28-28-28z" stroke="#14A76C" stroke-width="2.5"/>
+              <path d="M80 62v13h13" stroke="#14A76C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M55 115h50M65 105h30" stroke="#0B3D2E" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+              <circle cx="80" cy="75" r="5" fill="#FF8C42"/>
+              <path d="M80 60l-4 10h8l-4 10" stroke="#FF8C42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="40" y="100" width="80" height="20" rx="10" fill="#14A76C" opacity="0.08"/>
+              <path d="M60 110h40" stroke="#14A76C" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+            </svg>
+          </div>
+          <div class="text-area">
+            <h2>Find professionals<br/>near you instantly</h2>
+            <p>Discover trusted mechanics, electricians, and skilled experts right in your area using GPS.</p>
+          </div>
+        </div>
+        <div class="slide right" id="s1">
+          <div class="illust-area amber">
+            <svg viewBox="0 0 160 160" fill="none">
+              <rect x="45" y="40" width="70" height="90" rx="12" stroke="#FF8C42" stroke-width="2.5" fill="#FF8C42" fill-opacity="0.08"/>
+              <circle cx="80" cy="70" r="14" fill="#FF8C42" opacity="0.2"/>
+              <path d="M74 70l4 4 8-8" stroke="#FF8C42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="58" y="95" width="44" height="4" rx="2" fill="#0B3D2E" opacity="0.15"/>
+              <rect x="65" y="105" width="30" height="4" rx="2" fill="#0B3D2E" opacity="0.1"/>
+              <path d="M80 130l-8 4v-8l8-4 8 4v8l-8 4z" stroke="#FF8C42" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <path d="M42 55l-8-4M118 55l8-4M42 115l-8 4M118 115l8 4" stroke="#FF8C42" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+            </svg>
+          </div>
+          <div class="text-area">
+            <h2>Request service<br/>in one tap</h2>
+            <p>Describe what you need, send the request, and get matched with the right professional fast.</p>
+          </div>
+        </div>
+        <div class="slide right" id="s2">
+          <div class="illust-area blue">
+            <svg viewBox="0 0 160 160" fill="none">
+              <path d="M80 40c-22 0-40 16-40 36 0 22 40 50 40 50s40-28 40-50c0-20-18-36-40-36z" fill="#3B82F6" opacity="0.1" stroke="#3B82F6" stroke-width="2"/>
+              <circle cx="80" cy="76" r="12" fill="#3B82F6" opacity="0.25"/>
+              <circle cx="80" cy="76" r="5" fill="#FF8C42"/>
+              <path d="M56 120l8-6 12 4 12-8 10 6 10-3 10 5" stroke="#14A76C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+              <circle cx="56" cy="120" r="3" fill="#14A76C" opacity="0.4"/>
+              <circle cx="118" cy="122" r="3" fill="#14A76C" opacity="0.4"/>
+              <path d="M90 60l5-8M70 60l-5-8" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+            </svg>
+          </div>
+          <div class="text-area">
+            <h2>Track your<br/>professional live</h2>
+            <p>Watch their location in real-time on the map and know exactly when they'll arrive.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-area">
+        <div class="dots"><div class="dot active" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div></div>
+        <div class="cta-row">
+          <div class="btn-back hidden" id="backBtn" onclick="goSlide(current-1)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg>
+          </div>
+          <div class="btn-next" id="nextBtn" onclick="goSlide(current+1)">
+            <span id="btnText">Next</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="spec-notes">
+  <div class="screen-label">Onboarding — 3 swipeable pages</div>
+  <div class="note"><span class="note-dot"></span>Background: background (#F9FAFB), consistent across all 3 pages</div>
+  <div class="note"><span class="note-dot"></span>Illustrations: 280x280 circle with tinted background, SVG illustration inside (replace with Lottie in production)</div>
+  <div class="note"><span class="note-dot"></span>Title: Poppins 700, 24px, textPrimary — max 2 lines</div>
+  <div class="note"><span class="note-dot"></span>Body: Poppins 400, 15px, textSecondary — max 3 lines, centered</div>
+  <div class="note"><span class="note-dot"></span>Page indicator: 3 dots — inactive: 8x8 circle #E5E7EB, active: 28x8 pill #14A76C, animated width transition 300ms</div>
+  <div class="note"><span class="note-dot"></span>Next button: accent (#FF8C42), pill 56px height, full width, shadow</div>
+  <div class="note"><span class="note-dot"></span>Back button: 56x56 circle, border only, appears on page 2+</div>
+  <div class="note"><span class="note-dot"></span>Page 3: "Next" changes to "Get started" with green (#14A76C) background → navigates to Login</div>
+  <div class="note"><span class="note-dot"></span>Skip: top-right, Poppins 500 14px gray — skips to Login</div>
+  <div class="note"><span class="note-dot"></span>Swipe gesture: horizontal PageView with physics: BouncingScrollPhysics</div>
+  <div class="note"><span class="note-dot"></span>Stored: SharedPreferences 'onboarding_seen' = true — never show again</div>
+</div>
+
+<script>
+var current = 0;
+function goSlide(n) {
+  if(n<0||n>2) return;
+  var slides = [document.getElementById('s0'),document.getElementById('s1'),document.getElementById('s2')];
+  var dots = [document.getElementById('d0'),document.getElementById('d1'),document.getElementById('d2')];
+  var tabs = document.getElementById('tabs').children;
+  slides.forEach(function(s,i){s.className=i<n?'slide left':i>n?'slide right':'slide active'});
+  dots.forEach(function(d,i){d.className=i===n?'dot active':'dot'});
+  Array.from(tabs).forEach(function(t,i){t.className=i===n?'active':''});
+  document.getElementById('backBtn').className=n===0?'btn-back hidden':'btn-back';
+  var btn=document.getElementById('nextBtn');
+  var txt=document.getElementById('btnText');
+  if(n===2){btn.className='btn-next finish';txt.textContent='Get started'}
+  else{btn.className='btn-next';txt.textContent='Next'}
+  current=n;
+}
+</script>

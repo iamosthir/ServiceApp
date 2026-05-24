@@ -1,0 +1,155 @@
+
+<h2 class="sr-only">Conversation list screen showing recent chats with professionals</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.sb{height:50px;flex-shrink:0}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:80px}
+.scroll::-webkit-scrollbar{display:none}
+.top{padding:0 20px 16px;display:flex;align-items:center;justify-content:space-between}
+.top-left .t1{font-size:24px;font-weight:700;color:#1A1D21}
+.top-left .t2{font-size:13px;color:#6B7280}
+.top-right{display:flex;gap:8px}
+.ico-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center}
+.ico-btn svg{width:20px;height:20px;color:#1A1D21}
+.search{margin:0 20px 14px;height:46px;border-radius:14px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;padding:0 14px;gap:10px}
+.search svg{width:18px;height:18px;color:#9CA3AF;flex-shrink:0}
+.search span{font-size:13px;color:#9CA3AF;flex:1}
+.filter-chips{display:flex;gap:8px;padding:0 20px 14px}
+.fc{height:32px;padding:0 14px;border-radius:16px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;cursor:pointer}
+.fc.on{background:#0B3D2E;color:#fff;border-color:#0B3D2E}
+.fc svg{width:12px;height:12px}
+.conv{display:flex;gap:12px;padding:14px 20px;cursor:pointer;position:relative;transition:background 0.15s}
+.conv:active{background:rgba(0,0,0,0.02)}
+.conv+.conv{border-top:1px solid #F3F4F6}
+.conv-av{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#fff;flex-shrink:0;position:relative}
+.conv-av.a1{background:#14A76C}.conv-av.a2{background:#3B82F6}.conv-av.a3{background:#FF8C42}.conv-av.a4{background:#8B5CF6}.conv-av.a5{background:#EF4444}
+.online{position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;border-radius:7px;background:#10B981;border:2.5px solid #F9FAFB}
+.conv-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.conv-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.conv-name{font-size:15px;font-weight:600;color:#1A1D21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.conv-time{font-size:11px;color:#9CA3AF;flex-shrink:0}
+.conv-time.unread{color:#14A76C;font-weight:600}
+.conv-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.conv-preview{font-size:13px;color:#6B7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.conv-preview.unread{color:#1A1D21;font-weight:500}
+.conv-badge{min-width:20px;height:20px;border-radius:10px;background:#14A76C;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px;flex-shrink:0}
+.conv-typing{display:flex;align-items:center;gap:4px}
+.conv-typing span{font-size:12px;color:#14A76C;font-weight:500;font-style:italic}
+.typing-dots{display:flex;gap:3px}
+.td{width:4px;height:4px;border-radius:2px;background:#14A76C;animation:tdot 1.2s infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,100%{opacity:.3}50%{opacity:1}}
+.conv-linked{display:flex;align-items:center;gap:4px;margin-top:3px}
+.conv-linked-tag{font-size:10px;font-weight:500;padding:2px 7px;border-radius:5px;background:#E8F8F0;color:#0B3D2E;display:flex;align-items:center;gap:3px}
+.conv-linked-tag svg{width:10px;height:10px}
+.conv-img-preview{display:flex;align-items:center;gap:4px;color:#6B7280;font-size:13px}
+.conv-img-preview svg{width:14px;height:14px;color:#9CA3AF}
+.empty-area{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;text-align:center}
+.empty-icon{width:80px;height:80px;border-radius:24px;background:#E8F8F0;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.empty-icon svg{width:36px;height:36px;color:#14A76C}
+.bnav{height:72px;background:#fff;display:flex;align-items:flex-start;padding-top:8px;border-top:1px solid #E5E7EB;flex-shrink:0}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bic{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px}
+.bic.on{background:#E8F8F0}
+.bic svg{width:22px;height:22px}
+.bl{font-size:11px;color:#9CA3AF}.bl.on{color:#14A76C;font-weight:600}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap">
+<div class="phone"><div class="notch"></div>
+<div class="screen">
+<div class="sb"></div>
+<div class="scroll">
+<div class="top"><div class="top-left"><div class="t1">Chats</div><div class="t2">5 conversations</div></div><div class="top-right"><div class="ico-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></div></div></div>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Search conversations...</span></div>
+<div class="filter-chips">
+<div class="fc on">All</div>
+<div class="fc"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="5"/><path d="M6 4v2l1.5 1"/></svg> Active orders</div>
+<div class="fc">Unread</div>
+</div>
+
+<div class="conv">
+<div class="conv-av a1">MK<div class="online"></div></div>
+<div class="conv-body">
+<div class="conv-top"><div class="conv-name">Mohammed K.</div><div class="conv-time unread">2 min</div></div>
+<div class="conv-bottom">
+<div class="conv-typing"><span>Typing</span><div class="typing-dots"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>
+<div class="conv-badge">3</div>
+</div>
+<div class="conv-linked"><div class="conv-linked-tag"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="5" r="3.5"/><path d="M5 3.5v1.5l1 1"/></svg> Active order</div></div>
+</div>
+</div>
+
+<div class="conv">
+<div class="conv-av a2">AH</div>
+<div class="conv-body">
+<div class="conv-top"><div class="conv-name">Ali H.</div><div class="conv-time unread">28 min</div></div>
+<div class="conv-bottom">
+<div class="conv-preview unread">I'll be there in about 15 minutes</div>
+<div class="conv-badge">1</div>
+</div>
+<div class="conv-linked"><div class="conv-linked-tag"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="5" r="3.5"/><path d="M5 3.5v1.5l1 1"/></svg> Active order</div></div>
+</div>
+</div>
+
+<div class="conv">
+<div class="conv-av a3">SK</div>
+<div class="conv-body">
+<div class="conv-top"><div class="conv-name">Samir K.</div><div class="conv-time">Yesterday</div></div>
+<div class="conv-bottom">
+<div class="conv-img-preview"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="11" height="9" rx="1.5"/><circle cx="5" cy="6" r="1.5"/><path d="M1.5 9.5l3-3 2.5 2.5 2-2.5 3.5 3.5"/></svg> Photo</div>
+</div>
+</div>
+</div>
+
+<div class="conv">
+<div class="conv-av a4">FN<div class="online"></div></div>
+<div class="conv-body">
+<div class="conv-top"><div class="conv-name">Fatima N.</div><div class="conv-time">Mon</div></div>
+<div class="conv-bottom">
+<div class="conv-preview">Thank you for the great service! Will...</div>
+</div>
+</div>
+</div>
+
+<div class="conv">
+<div class="conv-av a5">RM</div>
+<div class="conv-body">
+<div class="conv-top"><div class="conv-name">Rashid M.</div><div class="conv-time">Apr 8</div></div>
+<div class="conv-bottom">
+<div class="conv-preview">You: Can you check the engine as w...</div>
+</div>
+</div>
+</div>
+
+</div>
+<div class="bnav">
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div class="bl">Home</div></div>
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div class="bl">Categories</div></div>
+<div class="bi"><div class="bic on"><svg style="color:#14A76C" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div><div class="bl on">Chat</div></div>
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div class="bl">Market</div></div>
+<div class="bi"><div class="bic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div class="bl">Settings</div></div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Conversation list screen — specifications</div>
+<div class="note"><span class="note-dot"></span>Title: Poppins 700 24px + count subtitle. "+" icon button top-right to start new conversation (opens professional search)</div>
+<div class="note"><span class="note-dot"></span>Search: same pattern as other screens — 46px, radius 14px, tappable placeholder</div>
+<div class="note"><span class="note-dot"></span>Filter chips: "All" (default active), "Active orders" (with clock icon — filters to conversations linked to non-completed orders), "Unread"</div>
+<div class="note"><span class="note-dot"></span>Conversation row: [52px avatar radius 18px, body column]. Online dot: 14px green circle with 2.5px bg-color border. No card border — separated by 1px #F3F4F6 line</div>
+<div class="note"><span class="note-dot"></span>Name: 15px 600. Time: 11px gray (relative: "2 min", "28 min", "Yesterday", "Mon", "Apr 8"). Unread = green + 600 weight</div>
+<div class="note"><span class="note-dot"></span>Preview: 13px gray, single-line ellipsis. Unread messages = textPrimary + 500 weight. Outgoing prefixed "You: ". Image message shows camera icon + "Photo". Typing state: green italic "Typing" + 3 animated dots</div>
+<div class="note"><span class="note-dot"></span>Unread badge: min 20px pill, primary green bg, white text 10px 700. Hidden when 0</div>
+<div class="note"><span class="note-dot"></span>Linked order tag: tiny pill below preview — "Active order" with clock icon, primaryLight bg. Only shown when conversation has a non-completed service_request_id</div>
+<div class="note"><span class="note-dot"></span>Swipe-to-delete: swipe left reveals red "Delete" action. Confirmation dialog before actual delete. Sets deleted_by_one/two flag</div>
+<div class="note"><span class="note-dot"></span>Real-time: new messages arrive via Reverb WebSocket on private-conversation.{uuid}, update preview + badge + reorder list</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/conversations?sort=-last_message_at with pagination</div>
+</div>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — Review Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark:#0B3D2E;--primary:#14A76C;--primary-light:#E8F8F0;
+    --accent:#FF8C42;--accent-light:#FFF3E8;
+    --text-primary:#1A1D21;--text-secondary:#6B7280;--text-tertiary:#9CA3AF;
+    --divider:#E5E7EB;--background:#F9FAFB;--surface:#FFFFFF;
+    --success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--star:#FBBF24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#1a1a2e;min-height:100vh;display:flex;justify-content:center;padding:20px 0;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .phone-wrapper{display:flex;flex-direction:column;align-items:center;}
+  .screen-label{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Poppins',sans-serif;}
+  .phone-frame{width:390px;height:844px;border-radius:44px;background:var(--background);overflow:hidden;position:relative;box-shadow:0 25px 80px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.06);flex-shrink:0;display:flex;flex-direction:column;}
+  .status-bar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:15px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+  .screen-header{height:56px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0;}
+  .back-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;border:none;background:transparent;}
+  .screen-title{flex:1;font-size:20px;font-weight:600;color:var(--text-primary);}
+  .screen-body{flex:1;overflow-y:auto;overflow-x:hidden;}
+  .screen-body::-webkit-scrollbar{display:none;}
+  .card{background:var(--surface);border-radius:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .stagger{opacity:0;transform:translateY(12px);animation:staggerIn 500ms cubic-bezier(0.33,1,0.68,1) forwards;}
+  @keyframes staggerIn{to{opacity:1;transform:translateY(0);}}
+  .d0{animation-delay:0ms;}.d1{animation-delay:80ms;}.d2{animation-delay:160ms;}.d3{animation-delay:240ms;}.d4{animation-delay:320ms;}.d5{animation-delay:400ms;}.d6{animation-delay:480ms;}
+  .fixed-bottom{flex-shrink:0;padding:12px 20px 28px;background:var(--surface);border-top:1px solid var(--divider);}
+  .design-notes{background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:12px 0 0;max-width:390px;}
+  .design-notes .note{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;margin-bottom:6px;font-family:'Poppins',sans-serif;}
+  .design-notes .note:last-child{margin-bottom:0;}
+  .note-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- REVIEW SCREEN                                              -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Review Screen</div>
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div>
+    </div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Leave a Review</div>
+    </div>
+
+    <div class="screen-body" style="padding:8px 20px 20px;">
+
+      <!-- ── Completed order summary ── -->
+      <div class="stagger d0" style="margin-bottom:24px;">
+        <div style="padding:20px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));text-align:center;">
+          <div style="width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:4px;">Service Completed!</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.7);">Ford F-150 engine problem</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;">ORD-2847 · 75,000 IQD</div>
+        </div>
+      </div>
+
+      <!-- ── Professional to review ── -->
+      <div class="stagger d1" style="margin-bottom:28px;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,#E0F2FE,#BAE6FD);display:flex;align-items:center;justify-content:center;margin-bottom:12px;border:3px solid var(--surface);box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div style="font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:2px;">Hassan Al-Jabouri</div>
+          <div style="font-size:13px;color:var(--text-tertiary);">Auto Mechanic</div>
+        </div>
+      </div>
+
+      <!-- ── Star Rating Input ── -->
+      <div class="stagger d2" style="margin-bottom:28px;">
+        <div style="text-align:center;margin-bottom:16px;">
+          <div style="font-size:15px;font-weight:600;color:var(--text-primary);">How was the service?</div>
+        </div>
+        <!-- Stars (4 selected) -->
+        <div style="display:flex;justify-content:center;gap:12px;margin-bottom:12px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="1.5" style="cursor:pointer;filter:drop-shadow(0 2px 4px rgba(251,191,36,0.4));"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="1.5" style="cursor:pointer;filter:drop-shadow(0 2px 4px rgba(251,191,36,0.4));"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="1.5" style="cursor:pointer;filter:drop-shadow(0 2px 4px rgba(251,191,36,0.4));"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="1.5" style="cursor:pointer;filter:drop-shadow(0 2px 4px rgba(251,191,36,0.4));"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--divider)" stroke-width="1.5" style="cursor:pointer;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <!-- Rating label -->
+        <div style="text-align:center;">
+          <div style="display:inline-block;padding:6px 16px;border-radius:12px;background:rgba(251,191,36,0.12);font-size:14px;font-weight:600;color:#B48A0A;">Great!</div>
+        </div>
+      </div>
+
+      <!-- ── Quick Tags ── -->
+      <div class="stagger d3" style="margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:10px;">What went well?</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <div style="padding:8px 16px;border-radius:20px;background:var(--primary);color:#fff;font-size:13px;font-weight:600;cursor:pointer;">On Time</div>
+          <div style="padding:8px 16px;border-radius:20px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid transparent;">Professional</div>
+          <div style="padding:8px 16px;border-radius:20px;background:var(--primary);color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Fair Price</div>
+          <div style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--divider);color:var(--text-tertiary);font-size:13px;font-weight:600;cursor:pointer;">Good Quality</div>
+          <div style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--divider);color:var(--text-tertiary);font-size:13px;font-weight:600;cursor:pointer;">Friendly</div>
+          <div style="padding:8px 16px;border-radius:20px;border:1.5px solid var(--divider);color:var(--text-tertiary);font-size:13px;font-weight:600;cursor:pointer;">Clean Work</div>
+        </div>
+      </div>
+
+      <!-- ── Comment Input ── -->
+      <div class="stagger d4" style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:500;color:var(--text-secondary);display:block;margin-bottom:6px;">Write a review (optional)</div>
+        <div style="border-radius:16px;border:1.5px solid var(--divider);background:var(--surface);padding:16px;">
+          <textarea rows="4" placeholder="Share your experience with others..." style="width:100%;border:none;outline:none;background:transparent;font-size:14px;color:var(--text-primary);font-family:'Poppins',sans-serif;resize:none;line-height:1.6;">Excellent work on my engine. Diagnosed the problem quickly and fixed it same day. Very fair pricing too.</textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+          <span style="font-size:11px;color:var(--text-tertiary);">89 / 500</span>
+        </div>
+      </div>
+
+      <div style="height:8px;"></div>
+    </div>
+
+    <!-- ── FIXED BOTTOM: SUBMIT ── -->
+    <div class="fixed-bottom stagger d5">
+      <button style="width:100%;height:56px;border-radius:28px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;letter-spacing:0.5px;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 4px 16px rgba(255,140,66,0.3);display:flex;align-items:center;justify-content:center;gap:10px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg>
+        SUBMIT REVIEW
+      </button>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Hero: gradient primary→primaryDark, completed check icon 56×56 in white 15% box, order title + ID + price</div>
+    <div class="note"><span class="note-dot"></span>Professional: centered layout, 80px avatar radius 24 with border + shadow, name 18px bold, category tertiary</div>
+    <div class="note"><span class="note-dot"></span>Stars: 40px input size, filled=gold+drop-shadow, empty=divider stroke. Tap: selected star scales 1.3→1.0 (elasticOut 300ms), stars to left fill with 30ms stagger</div>
+    <div class="note"><span class="note-dot"></span>Rating label: changes dynamically — 1="Poor", 2="Fair", 3="Good", 4="Great!", 5="Excellent!". Gold tinted pill bg</div>
+    <div class="note"><span class="note-dot"></span>Quick tags: toggle chips, selected=primary fill white text, unselected=divider border tertiary text. Tapping adds to comment context</div>
+    <div class="note"><span class="note-dot"></span>Textarea: radius 16, 1.5px divider border, optional. Character counter right-aligned</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: hero 0ms, professional 80ms, stars 160ms, tags 240ms, comment 320ms, CTA 400ms</div>
+  </div>
+</div>
+
+</body>
+</html>

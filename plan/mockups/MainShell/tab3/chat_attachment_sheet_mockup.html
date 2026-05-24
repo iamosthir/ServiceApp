@@ -1,0 +1,82 @@
+
+<h2 class="sr-only">Chat attachment bottom sheet with camera, gallery, location, and document options</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:500px;border-radius:32px 32px 44px 44px;background:rgba(0,0,0,0.45);position:relative;overflow:hidden;border:8px solid #1a1a1a;border-top:none;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Poppins',sans-serif}
+.sheet{background:#fff;border-radius:24px 24px 0 0;padding:0 0 40px}
+.handle-area{display:flex;justify-content:center;padding:10px 0 6px}
+.handle{width:40px;height:4px;border-radius:2px;background:#E5E7EB}
+.sheet-title{font-size:17px;font-weight:600;color:#1A1D21;padding:4px 20px 18px}
+.action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 20px 20px}
+.action-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;cursor:pointer;border-radius:16px;transition:background 0.15s}
+.action-item:active{background:rgba(0,0,0,0.03)}
+.action-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.action-icon svg{width:24px;height:24px}
+.ai-green{background:#E8F8F0}.ai-green svg{color:#14A76C}
+.ai-blue{background:#E6F1FB}.ai-blue svg{color:#3B82F6}
+.ai-amber{background:#FFF3E8}.ai-amber svg{color:#FF8C42}
+.ai-purple{background:#F3E8FF}.ai-purple svg{color:#8B5CF6}
+.ai-red{background:#FEF2F2}.ai-red svg{color:#EF4444}
+.ai-teal{background:#E1F5EE}.ai-teal svg{color:#0F6E56}
+.action-label{font-size:11px;font-weight:500;color:#1A1D21;text-align:center}
+.divider{height:1px;background:#F3F4F6;margin:0 20px 16px}
+.quick-row{padding:0 20px}
+.quick-title{font-size:13px;font-weight:600;color:#1A1D21;margin-bottom:10px}
+.quick-msgs{display:flex;gap:8px;flex-wrap:wrap}
+.quick-pill{height:34px;padding:0 14px;border-radius:17px;background:#F3F4F6;font-size:12px;font-weight:500;color:#6B7280;display:flex;align-items:center;cursor:pointer}
+.quick-pill:active{background:#E5E7EB}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap">
+<div class="phone">
+<div class="sheet">
+<div class="handle-area"><div class="handle"></div></div>
+<div class="sheet-title">Share</div>
+<div class="action-grid">
+<div class="action-item">
+<div class="action-icon ai-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+<div class="action-label">Camera</div>
+</div>
+<div class="action-item">
+<div class="action-icon ai-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="10" r="2.5"/><path d="M3 17l4.5-4.5L11 16l4-5 6 6"/></svg></div>
+<div class="action-label">Gallery</div>
+</div>
+<div class="action-item">
+<div class="action-icon ai-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c-4 0-7.5 3-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5C19.5 5 16 2 12 2z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+<div class="action-label">Location</div>
+</div>
+<div class="action-item">
+<div class="action-icon ai-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+<div class="action-label">Document</div>
+</div>
+</div>
+<div class="divider"></div>
+<div class="quick-row">
+<div class="quick-title">Quick replies</div>
+<div class="quick-msgs">
+<div class="quick-pill">On my way!</div>
+<div class="quick-pill">I'll be 10 min late</div>
+<div class="quick-pill">Can you share your location?</div>
+<div class="quick-pill">How much will it cost?</div>
+<div class="quick-pill">Thank you!</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="spec-notes">
+<div class="screen-label">Attachment bottom sheet — specifications</div>
+<div class="note"><span class="note-dot"></span>Opens on "+" button tap in chat input. Slides up 350ms easeOutCubic over dark overlay</div>
+<div class="note"><span class="note-dot"></span>4 attachment actions in a grid: Camera (green), Gallery (blue), Location (amber), Document (purple). Each: 52px icon box radius 16 + 11px label</div>
+<div class="note"><span class="note-dot"></span>Camera: opens device camera via image_picker. Captured photo sent as type: 'image'</div>
+<div class="note"><span class="note-dot"></span>Gallery: opens photo picker (multi-select). Selected images sent as type: 'image'</div>
+<div class="note"><span class="note-dot"></span>Location: gets current GPS via Geolocator, sends as type: 'location' with lat/lng. Shows map preview in bubble</div>
+<div class="note"><span class="note-dot"></span>Document: opens file picker (PDF, DOC). Sent as attachment (future feature — initially disabled with "Coming soon" toast)</div>
+<div class="note"><span class="note-dot"></span>Quick replies section: horizontal wrap of pill buttons with common phrases. Tapping inserts text directly into input field (not auto-send). These are context-aware — different for customer vs professional role</div>
+<div class="note"><span class="note-dot"></span>Customer quick replies: "On my way!", "I'll be 10 min late", "Can you share your location?", "How much will it cost?", "Thank you!"</div>
+<div class="note"><span class="note-dot"></span>Professional quick replies: "I'm on my way!", "I've arrived", "Please share your location", "The job will take about...", "All done!"</div>
+</div>

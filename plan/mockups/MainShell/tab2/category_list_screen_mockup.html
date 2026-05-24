@@ -1,0 +1,87 @@
+
+<h2 class="sr-only">Category list screen showing all main categories as large cards</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.status-bar{height:50px;flex-shrink:0}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:80px}
+.scroll::-webkit-scrollbar{display:none}
+.top-bar{padding:0 20px 16px;display:flex;align-items:center;justify-content:space-between}
+.top-title{font-size:24px;font-weight:700;color:#1A1D21}
+.top-count{font-size:13px;color:#6B7280;font-weight:400}
+.search{margin:0 20px 16px;height:46px;border-radius:14px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;padding:0 14px;gap:10px}
+.search svg{width:18px;height:18px;color:#9CA3AF;flex-shrink:0}
+.search span{font-size:13px;color:#9CA3AF;flex:1}
+.cat-list{padding:0 20px}
+.cat-card{display:flex;align-items:center;gap:14px;padding:14px;background:#fff;border-radius:18px;border:1px solid #E5E7EB;margin-bottom:10px;cursor:pointer;transition:transform 0.15s}
+.cat-card:active{transform:scale(0.98)}
+.cat-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cat-icon svg{width:24px;height:24px}
+.cat-info{flex:1;min-width:0}
+.cat-name{font-size:15px;font-weight:600;color:#1A1D21;margin-bottom:2px}
+.cat-sub{font-size:12px;color:#6B7280}
+.cat-arrow{width:32px;height:32px;border-radius:10px;background:#F9FAFB;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cat-arrow svg{width:16px;height:16px;color:#9CA3AF}
+.c1{background:#E8F8F0}.c1 svg{color:#14A76C}
+.c2{background:#FFF3E8}.c2 svg{color:#FF8C42}
+.c3{background:#FEF2F2}.c3 svg{color:#EF4444}
+.c4{background:#E6F1FB}.c4 svg{color:#3B82F6}
+.c5{background:#F3E8FF}.c5 svg{color:#8B5CF6}
+.c6{background:#FFF7ED}.c6 svg{color:#D97706}
+.c7{background:#ECFDF5}.c7 svg{color:#059669}
+.c8{background:#FEF2F2}.c8 svg{color:#F43F5E}
+.c9{background:#F0FDF4}.c9 svg{color:#16A34A}
+.bnav{height:72px;background:#fff;display:flex;align-items:flex-start;padding-top:8px;border-top:1px solid #E5E7EB;flex-shrink:0}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bnav-ic{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px}
+.bnav-ic.on{background:#E8F8F0}
+.bnav-ic svg{width:22px;height:22px}
+.bnav-lb{font-size:11px;color:#9CA3AF}
+.bnav-lb.on{color:#14A76C;font-weight:600}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap">
+<div class="phone"><div class="notch"></div>
+<div class="screen">
+<div class="status-bar"></div>
+<div class="scroll">
+<div class="top-bar"><div><div class="top-title">Categories</div><div class="top-count">9 categories</div></div></div>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Search categories...</span></div>
+<div class="cat-list">
+<div class="cat-card"><div class="cat-icon c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="9" width="20" height="10" rx="3"/><path d="M6 9V7a6 6 0 0112 0v2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></div><div class="cat-info"><div class="cat-name">Cars</div><div class="cat-sub">12 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V9l9-6 9 6v12"/><rect x="9" y="14" width="6" height="7"/><path d="M3 21h18"/></svg></div><div class="cat-info"><div class="cat-name">Homes</div><div class="cat-sub">8 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4c-3 0-5.5 2-5.5 5.5S9 16 12 21c3-5 5.5-8.5 5.5-11.5S15 4 12 4z"/><circle cx="12" cy="9.5" r="2"/></svg></div><div class="cat-info"><div class="cat-name">Health</div><div class="cat-sub">6 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="cat-info"><div class="cat-name">Technology</div><div class="cat-sub">10 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M4 21v-2a8 8 0 0116 0v2"/></svg></div><div class="cat-info"><div class="cat-name">Beauty</div><div class="cat-sub">5 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l3 5H4l3-5zM4 8v12a1 1 0 001 1h14a1 1 0 001-1V8"/><path d="M9 12h6"/></svg></div><div class="cat-info"><div class="cat-name">Delivery</div><div class="cat-sub">4 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20"/><path d="M7 13h4"/></svg></div><div class="cat-info"><div class="cat-name">Education</div><div class="cat-sub">7 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h6"/></svg></div><div class="cat-info"><div class="cat-name">Legal</div><div class="cat-sub">3 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+<div class="cat-card"><div class="cat-icon c9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg></div><div class="cat-info"><div class="cat-name">Other services</div><div class="cat-sub">15 subcategories</div></div><div class="cat-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3l5 5-5 5"/></svg></div></div>
+</div>
+</div>
+<div class="bnav">
+<div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div class="bnav-lb">Home</div></div>
+<div class="bnav-item"><div class="bnav-ic on"><svg style="color:#14A76C" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div class="bnav-lb on">Categories</div></div>
+<div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div><div class="bnav-lb">Chat</div></div>
+<div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div class="bnav-lb">Market</div></div>
+<div class="bnav-item"><div class="bnav-ic"><svg style="color:#9CA3AF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div class="bnav-lb">Settings</div></div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Category list screen — specifications</div>
+<div class="note"><span class="note-dot"></span>Title: Poppins 700 24px + subtitle count below (13px gray). No back button — this is a root tab</div>
+<div class="note"><span class="note-dot"></span>Search: 46px height, radius 14px, tappable → navigates to SearchScreen with category filter pre-selected</div>
+<div class="note"><span class="note-dot"></span>Each card: row layout [52px icon box, name + sub count, 32px chevron]. Card radius 18px, white bg, 1px border</div>
+<div class="note"><span class="note-dot"></span>Icon box: 52x52px, radius 16px, tinted background from categoryPalette, icon 24px matching color</div>
+<div class="note"><span class="note-dot"></span>Subcategory count: from API field or count of children. e.g. "12 subcategories"</div>
+<div class="note"><span class="note-dot"></span>Card tap: navigates to SubcategoryListScreen with categorySlug param</div>
+<div class="note"><span class="note-dot"></span>AnimatedEntrance: search at 0ms, then each card staggered with vertical factory (index * 50ms)</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/categories?parent_id=null — returns only top-level categories</div>
+</div>

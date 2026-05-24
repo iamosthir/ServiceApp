@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — My Stores Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark:#0B3D2E;--primary:#14A76C;--primary-light:#E8F8F0;
+    --accent:#FF8C42;--accent-light:#FFF3E8;
+    --text-primary:#1A1D21;--text-secondary:#6B7280;--text-tertiary:#9CA3AF;
+    --divider:#E5E7EB;--background:#F9FAFB;--surface:#FFFFFF;
+    --success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--star:#FBBF24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#1a1a2e;min-height:100vh;display:flex;justify-content:center;padding:20px 0;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .phone-wrapper{display:flex;flex-direction:column;align-items:center;}
+  .screen-label{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Poppins',sans-serif;}
+  .phone-frame{width:390px;height:844px;border-radius:44px;background:var(--background);overflow:hidden;position:relative;box-shadow:0 25px 80px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.06);flex-shrink:0;display:flex;flex-direction:column;}
+  .status-bar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:15px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+  .screen-header{height:56px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0;}
+  .back-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;border:none;background:transparent;}
+  .screen-title{flex:1;font-size:20px;font-weight:600;color:var(--text-primary);}
+  .header-action{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--primary-light);margin-right:10px;border:none;cursor:pointer;}
+  .screen-body{flex:1;overflow-y:auto;overflow-x:hidden;}
+  .screen-body::-webkit-scrollbar{display:none;}
+  .card-20{background:var(--surface);border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .stagger{opacity:0;transform:translateY(12px);animation:si 500ms cubic-bezier(0.33,1,0.68,1) forwards;}
+  @keyframes si{to{opacity:1;transform:translateY(0);}}
+  .d0{animation-delay:0ms;}.d1{animation-delay:80ms;}.d2{animation-delay:160ms;}.d3{animation-delay:240ms;}.d4{animation-delay:320ms;}.d5{animation-delay:400ms;}.d6{animation-delay:480ms;}.d7{animation-delay:560ms;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+  .chip{padding:8px 16px;border-radius:16px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--divider);background:transparent;color:var(--text-secondary);white-space:nowrap;font-family:'Poppins',sans-serif;}
+  .chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .status-badge{padding:5px 12px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;}
+  .design-notes{background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:12px 0 0;max-width:390px;}
+  .design-notes .note{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;margin-bottom:6px;font-family:'Poppins',sans-serif;}
+  .design-notes .note:last-child{margin-bottom:0;}
+  .note-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- MY STORES SCREEN                                           -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">My Stores — Owned by User</div>
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div>
+    </div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">My Stores</div>
+      <button class="header-action">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+      </button>
+    </div>
+
+    <div class="screen-body" style="padding:0 20px 20px;">
+
+      <!-- ── Summary Stats ── -->
+      <div class="stagger d0" style="margin-bottom:16px;">
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;padding:14px 12px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.04);text-align:center;">
+            <div style="font-size:20px;font-weight:700;color:var(--primary);line-height:1;">3</div>
+            <div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;font-weight:500;">TOTAL</div>
+          </div>
+          <div style="flex:1;padding:14px 12px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.04);text-align:center;">
+            <div style="font-size:20px;font-weight:700;color:var(--success);line-height:1;">1</div>
+            <div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;font-weight:500;">ACTIVE</div>
+          </div>
+          <div style="flex:1;padding:14px 12px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.04);text-align:center;">
+            <div style="font-size:20px;font-weight:700;color:var(--warning);line-height:1;">1</div>
+            <div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;font-weight:500;">PENDING</div>
+          </div>
+          <div style="flex:1;padding:14px 12px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.04);text-align:center;">
+            <div style="font-size:20px;font-weight:700;color:var(--error);line-height:1;">1</div>
+            <div style="font-size:10px;color:var(--text-tertiary);margin-top:4px;font-weight:500;">REJECTED</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Filter Tabs ── -->
+      <div class="stagger d1" style="display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;">
+        <div class="chip active">All (3)</div>
+        <div class="chip">Active</div>
+        <div class="chip">Pending</div>
+        <div class="chip">Rejected</div>
+      </div>
+
+      <!-- ═══════════════════════════════════ -->
+      <!-- STORE 1: ACTIVE                   -->
+      <!-- ═══════════════════════════════════ -->
+      <div class="stagger d2 card-20" style="margin-bottom:14px;overflow:hidden;">
+        <!-- Cover -->
+        <div style="height:100px;background:linear-gradient(135deg,#D1FAE5 0%,#6EE7B7 50%,#14A76C 100%);position:relative;">
+          <!-- Status badge overlay -->
+          <div style="position:absolute;top:12px;right:12px;padding:5px 12px;border-radius:12px;background:var(--surface);backdrop-filter:blur(8px);display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+            <div style="width:6px;height:6px;border-radius:3px;background:var(--success);"></div>
+            <span style="font-size:11px;font-weight:600;color:var(--success);">Active</span>
+          </div>
+          <!-- Decorative pattern -->
+          <div style="position:absolute;top:-20px;right:-10px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.1);"></div>
+          <div style="position:absolute;bottom:-30px;left:20px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+        </div>
+        <!-- Content -->
+        <div style="padding:14px 16px 16px;position:relative;">
+          <!-- Logo (overlapping) -->
+          <div style="position:absolute;top:-28px;left:16px;width:56px;height:56px;border-radius:16px;background:var(--surface);border:3px solid var(--surface);box-shadow:0 4px 12px rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <!-- Info (aligned right of logo) -->
+          <div style="padding-left:68px;margin-top:-2px;margin-bottom:12px;">
+            <div style="font-size:16px;font-weight:600;color:var(--text-primary);">Noor Handicrafts</div>
+            <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Handmade · Baghdad</div>
+          </div>
+          <!-- Stats row -->
+          <div style="display:flex;gap:16px;padding:10px 12px;border-radius:12px;background:var(--primary-light);margin-bottom:12px;">
+            <div style="flex:1;text-align:center;">
+              <div style="font-size:15px;font-weight:700;color:var(--primary-dark);">23</div>
+              <div style="font-size:10px;color:var(--primary);font-weight:500;">Products</div>
+            </div>
+            <div style="width:1px;background:rgba(20,167,108,0.2);"></div>
+            <div style="flex:1;text-align:center;">
+              <div style="font-size:15px;font-weight:700;color:var(--primary-dark);display:flex;align-items:center;justify-content:center;gap:4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.6
+              </div>
+              <div style="font-size:10px;color:var(--primary);font-weight:500;">Rating</div>
+            </div>
+            <div style="width:1px;background:rgba(20,167,108,0.2);"></div>
+            <div style="flex:1;text-align:center;">
+              <div style="font-size:15px;font-weight:700;color:var(--primary-dark);">84</div>
+              <div style="font-size:10px;color:var(--primary);font-weight:500;">Sales</div>
+            </div>
+          </div>
+          <!-- Action buttons -->
+          <div style="display:flex;gap:8px;">
+            <button style="flex:1;height:40px;border-radius:12px;border:1.5px solid var(--divider);background:transparent;color:var(--text-primary);font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+            <button style="flex:1;height:40px;border-radius:12px;border:none;background:var(--primary);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(20,167,108,0.25);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              Manage
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════ -->
+      <!-- STORE 2: PENDING                  -->
+      <!-- ═══════════════════════════════════ -->
+      <div class="stagger d3 card-20" style="margin-bottom:14px;overflow:hidden;border:1.5px solid rgba(245,158,11,0.2);">
+        <!-- Cover with lower opacity -->
+        <div style="height:100px;background:linear-gradient(135deg,#FEF3C7 0%,#FDE68A 50%,#F59E0B 100%);position:relative;">
+          <!-- Status badge overlay -->
+          <div style="position:absolute;top:12px;right:12px;padding:5px 12px;border-radius:12px;background:var(--surface);backdrop-filter:blur(8px);display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+            <div style="width:6px;height:6px;border-radius:3px;background:var(--warning);animation:pulse 2s infinite;"></div>
+            <span style="font-size:11px;font-weight:600;color:var(--warning);">Under Review</span>
+          </div>
+          <div style="position:absolute;top:-20px;right:-10px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.1);"></div>
+          <div style="position:absolute;bottom:-30px;left:20px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+        </div>
+        <div style="padding:14px 16px 16px;position:relative;">
+          <div style="position:absolute;top:-28px;left:16px;width:56px;height:56px;border-radius:16px;background:var(--surface);border:3px solid var(--surface);box-shadow:0 4px 12px rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div style="padding-left:68px;margin-top:-2px;margin-bottom:12px;">
+            <div style="font-size:16px;font-weight:600;color:var(--text-primary);">Dates & Sweets Co.</div>
+            <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Products · Basra</div>
+          </div>
+          <!-- Review status info -->
+          <div style="padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.08);display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div style="flex:1;">
+              <div style="font-size:12px;font-weight:600;color:#9A5A20;">Awaiting Admin Review</div>
+              <div style="font-size:11px;color:#9A5A20;opacity:0.8;margin-top:2px;line-height:1.4;">Submitted 8 hours ago · Usually approved within 24 hours</div>
+            </div>
+          </div>
+          <!-- Action button -->
+          <button style="width:100%;height:40px;border-radius:12px;border:1.5px solid var(--divider);background:transparent;color:var(--text-primary);font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Edit Submission
+          </button>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════ -->
+      <!-- STORE 3: REJECTED                 -->
+      <!-- ═══════════════════════════════════ -->
+      <div class="stagger d4 card-20" style="margin-bottom:14px;overflow:hidden;border:1.5px solid rgba(239,68,68,0.2);">
+        <div style="height:100px;background:linear-gradient(135deg,#FEE2E2 0%,#FCA5A5 50%,#EF4444 100%);position:relative;opacity:0.85;">
+          <div style="position:absolute;top:12px;right:12px;padding:5px 12px;border-radius:12px;background:var(--surface);backdrop-filter:blur(8px);display:flex;align-items:center;gap:5px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+            <span style="font-size:11px;font-weight:600;color:var(--error);">Rejected</span>
+          </div>
+          <div style="position:absolute;top:-20px;right:-10px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.1);"></div>
+          <div style="position:absolute;bottom:-30px;left:20px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+        </div>
+        <div style="padding:14px 16px 16px;position:relative;">
+          <div style="position:absolute;top:-28px;left:16px;width:56px;height:56px;border-radius:16px;background:var(--surface);border:3px solid var(--surface);box-shadow:0 4px 12px rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div style="padding-left:68px;margin-top:-2px;margin-bottom:12px;">
+            <div style="font-size:16px;font-weight:600;color:var(--text-primary);">Electronics Hub</div>
+            <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Products · Erbil</div>
+          </div>
+          <!-- Rejection reason -->
+          <div style="padding:12px 14px;border-radius:12px;background:rgba(239,68,68,0.08);margin-bottom:12px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:var(--error);">Rejection Reason</div>
+                <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;line-height:1.5;">Cover image resolution is too low. Please upload a higher quality image (min 1200×800).</div>
+              </div>
+            </div>
+          </div>
+          <!-- Action buttons -->
+          <div style="display:flex;gap:8px;">
+            <button style="flex:1;height:40px;border-radius:12px;border:1.5px solid var(--error);background:transparent;color:var(--error);font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              Delete
+            </button>
+            <button style="flex:2;height:40px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 8px rgba(255,140,66,0.25);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+              Fix & Resubmit
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════ -->
+      <!-- ADD NEW STORE CARD                -->
+      <!-- ═══════════════════════════════════ -->
+      <div class="stagger d5" style="margin-bottom:12px;">
+        <div style="border-radius:20px;border:2px dashed var(--primary);background:var(--primary-light);padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:all 200ms ease;">
+          <div style="width:56px;height:56px;border-radius:18px;background:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(20,167,108,0.35);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:15px;font-weight:600;color:var(--primary-dark);">Create New Store</div>
+            <div style="font-size:12px;color:var(--primary);margin-top:2px;opacity:0.8;">Start selling on Hirfli marketplace</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════ -->
+      <!-- TIPS FOOTER                       -->
+      <!-- ═══════════════════════════════════ -->
+      <div class="stagger d6" style="padding:16px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.04);display:flex;align-items:flex-start;gap:12px;">
+        <div style="width:36px;height:36px;border-radius:12px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="4"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px;">Quick Tip</div>
+          <div style="font-size:11px;color:var(--text-secondary);line-height:1.5;">Stores with high-quality cover images and logos get approved 3× faster.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>No bottom nav. Standard screen header with back button + "My Stores" title + "+" button on right (primaryLight bg, primary stroke) that routes to CreateStoreScreen</div>
+    <div class="note"><span class="note-dot"></span>Summary stats: 4 equal cards showing Total/Active/Pending/Rejected counts. Each uses its status color (primary/success/warning/error). Labels in UPPERCASE 10px letterSpacing</div>
+    <div class="note"><span class="note-dot"></span>Filter chips: All (with count), Active, Pending, Rejected. Horizontal scroll, active=primary fill white text</div>
+    <div class="note"><span class="note-dot"></span>Store cards: 100px gradient cover (green=active, amber=pending, red=rejected with 85% opacity). Decorative circles rgba(255,255,255,0.08-0.10). Status badge overlays top-right with surface bg + backdrop blur</div>
+    <div class="note"><span class="note-dot"></span>Logo: 56×56 radius 16, surface bg, 3px surface border, overlaps cover -28px. Store icon colored to match status</div>
+    <div class="note"><span class="note-dot"></span>ACTIVE card: 3-column stats pill (Products/Rating/Sales) in primaryLight with vertical dividers. Edit (outline) + Manage (primary filled, flex:2) buttons</div>
+    <div class="note"><span class="note-dot"></span>PENDING card: 1.5px warning-tinted border. Info box with clock icon, "Awaiting Admin Review" text, submission time. Single full-width "Edit Submission" outline button. Status dot pulses 2s infinite</div>
+    <div class="note"><span class="note-dot"></span>REJECTED card: 1.5px error-tinted border. Rejection reason box with alert icon, bold error label + reason text. Delete (error outline) + "Fix & Resubmit" (accent filled flex:2 with refresh icon) buttons</div>
+    <div class="note"><span class="note-dot"></span>Add New Store: dashed primary border, primaryLight bg, 56px primary square with plus icon + shadow, centered title + subtitle. Tap navigates to CreateStoreScreen</div>
+    <div class="note"><span class="note-dot"></span>Tips footer: accentLight icon box with lightbulb icon, "Quick Tip" helpful hint. Rotates randomly between useful tips on each screen visit</div>
+    <div class="note"><span class="note-dot"></span>Tapping any card (except buttons) navigates to that store's detail view. Swipe-to-delete on rejected/pending cards for quick removal</div>
+    <div class="note"><span class="note-dot"></span>Empty state (when no stores): large illustration + "No Stores Yet" title + "Start your journey as a seller" subtitle + large accent "Create Your First Store" CTA button</div>
+    <div class="note"><span class="note-dot"></span>Data source: GET /api/v1/stores/my — returns all stores owned by current user regardless of approval_status. Filter tabs filter client-side</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance stagger: stats 0ms, filters 80ms, stores 160/240/320ms, add card 400ms, tips 480ms. Vertical slideIn pattern per ANIMATIONS.md</div>
+  </div>
+</div>
+
+</body>
+</html>

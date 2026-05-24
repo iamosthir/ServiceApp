@@ -1,0 +1,173 @@
+
+<h2 class="sr-only">OTP verification screen with 6-digit code input</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.topbar{padding:48px 20px 0;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.back-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.back-btn svg{width:20px;height:20px;color:#1A1D21}
+.step-indicator{flex:1;display:flex;gap:6px;padding-right:44px}
+.step-bar{flex:1;height:4px;border-radius:2px;background:#E5E7EB;overflow:hidden}
+.step-bar .fill{height:100%;border-radius:2px;background:#14A76C}
+.content{padding:32px 24px;flex:1;display:flex;flex-direction:column;align-items:center}
+.otp-icon{width:88px;height:88px;border-radius:24px;background:#E8F8F0;display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.otp-icon svg{width:40px;height:40px}
+.title{font-size:24px;font-weight:700;color:#1A1D21;text-align:center;margin-bottom:8px}
+.subtitle{font-size:14px;color:#6B7280;text-align:center;line-height:1.6;margin-bottom:8px;max-width:280px}
+.phone-display{font-size:15px;font-weight:600;color:#0B3D2E;margin-bottom:32px;display:flex;align-items:center;gap:6px}
+.edit-btn{font-size:12px;color:#14A76C;font-weight:500;cursor:pointer;text-decoration:underline}
+.otp-boxes{display:flex;gap:10px;margin-bottom:32px}
+.otp-box{width:50px;height:60px;border-radius:16px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#1A1D21;transition:all 0.2s}
+.otp-box.filled{border-color:#14A76C;background:#E8F8F0}
+.otp-box.active{border-color:#14A76C;box-shadow:0 0 0 3px rgba(20,167,108,0.15)}
+.otp-box.error-box{border-color:#EF4444;background:#FEF2F2}
+.timer-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.timer-icon{width:20px;height:20px;color:#6B7280}
+.timer-text{font-size:14px;color:#6B7280}
+.timer-text span{font-weight:600;color:#0B3D2E}
+.resend{font-size:14px;font-weight:500;color:#9CA3AF;margin-bottom:4px}
+.resend.can-resend{color:#14A76C;cursor:pointer;text-decoration:underline}
+.error-msg{font-size:13px;color:#EF4444;margin-top:8px;text-align:center;display:none}
+.error-msg.show{display:block}
+.bottom-fixed{padding:16px 24px 44px;flex-shrink:0}
+.btn-primary{width:100%;height:56px;border-radius:28px;border:none;background:#FF8C42;color:#fff;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px rgba(255,140,66,0.3);cursor:pointer;transition:all 0.2s}
+.btn-primary:active{transform:scale(0.97)}
+.btn-primary.disabled{opacity:0.5;cursor:default}
+.btn-primary.success{background:#14A76C;box-shadow:0 4px 16px rgba(20,167,108,0.3)}
+.tab-switch{display:flex;gap:4px;justify-content:center;margin-bottom:12px}
+.tab-switch button{font-family:'Poppins',sans-serif;font-size:11px;padding:6px 12px;border-radius:20px;border:1px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer}
+.tab-switch button.on{background:#14A76C;color:#fff;border-color:#14A76C}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:12px;letter-spacing:0.5px}
+</style>
+
+<div class="tab-switch">
+  <button class="on" onclick="showState('normal')">Default state</button>
+  <button onclick="showState('error')">Error state</button>
+  <button onclick="showState('success')">Success state</button>
+</div>
+
+<div class="wrap">
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="back-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg></div>
+        <div class="step-indicator">
+          <div class="step-bar"><div class="fill" style="width:100%"></div></div>
+          <div class="step-bar"><div class="fill" style="width:50%" id="stepFill"></div></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="otp-icon" id="otpIcon">
+          <svg viewBox="0 0 40 40" fill="none" id="iconDefault">
+            <rect x="6" y="8" width="28" height="24" rx="4" stroke="#14A76C" stroke-width="2"/>
+            <path d="M6 14l14 8 14-8" stroke="#14A76C" stroke-width="2"/>
+            <circle cx="30" cy="12" r="6" fill="#FF8C42"/>
+            <path d="M28 12h4M30 10v4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg viewBox="0 0 40 40" fill="none" id="iconError" style="display:none">
+            <circle cx="20" cy="20" r="16" stroke="#EF4444" stroke-width="2"/>
+            <path d="M14 14l12 12M26 14l-12 12" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg viewBox="0 0 40 40" fill="none" id="iconSuccess" style="display:none">
+            <circle cx="20" cy="20" r="16" fill="#14A76C" opacity="0.15"/>
+            <circle cx="20" cy="20" r="16" stroke="#14A76C" stroke-width="2"/>
+            <path d="M13 20l5 5 9-9" stroke="#14A76C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="title" id="titleText">Verify your phone</div>
+        <div class="subtitle" id="subtitleText">We've sent a 6-digit code to</div>
+        <div class="phone-display">
+          +964 770 123 4567
+          <span class="edit-btn">Edit</span>
+        </div>
+
+        <div class="otp-boxes" id="otpBoxes">
+          <div class="otp-box filled">4</div>
+          <div class="otp-box filled">7</div>
+          <div class="otp-box filled">2</div>
+          <div class="otp-box active"></div>
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+        </div>
+
+        <div class="timer-row" id="timerRow">
+          <svg class="timer-icon" viewBox="0 0 20 20" fill="none" stroke="#6B7280" stroke-width="1.5"><circle cx="10" cy="11" r="7"/><path d="M10 8v3l2 2"/><path d="M8 2h4"/></svg>
+          <div class="timer-text">Resend code in <span>01:47</span></div>
+        </div>
+        <div class="resend" id="resendBtn">Resend code</div>
+
+        <div class="error-msg" id="errorMsg">Invalid code. Please check and try again.</div>
+      </div>
+
+      <div class="bottom-fixed">
+        <div class="btn-primary disabled" id="verifyBtn">
+          <span id="btnText">Verify</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="btnArrow"><path d="M4 10h12M12 4l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="spec-notes">
+  <div class="screen-label">OTP verification — specifications</div>
+  <div class="note"><span class="note-dot"></span>6 individual input boxes — each 50x60px, radius 16px, auto-advance on digit entry</div>
+  <div class="note"><span class="note-dot"></span>Filled state: green border + mint background (#E8F8F0)</div>
+  <div class="note"><span class="note-dot"></span>Active (cursor) state: green border + green ring shadow</div>
+  <div class="note"><span class="note-dot"></span>Error state: all boxes turn red border + pink bg, error message appears, icon changes to X</div>
+  <div class="note"><span class="note-dot"></span>Success state: icon becomes green checkmark (animated scale+bounce), step 2 fills to 100%</div>
+  <div class="note"><span class="note-dot"></span>Timer: 2-minute countdown from code send, shows mm:ss — resend disabled during countdown</div>
+  <div class="note"><span class="note-dot"></span>Resend: turns green + tappable when timer hits 0:00, triggers new OTP via API</div>
+  <div class="note"><span class="note-dot"></span>"Edit" link: navigates back to change phone number</div>
+  <div class="note"><span class="note-dot"></span>Auto-verify: when 6th digit entered, auto-submit (no need to tap Verify button)</div>
+  <div class="note"><span class="note-dot"></span>Max 5 wrong attempts → "Too many attempts, try again later" + block 15 min</div>
+  <div class="note"><span class="note-dot"></span>Keyboard: numeric-only, auto-opens on screen mount</div>
+  <div class="note"><span class="note-dot"></span>SMS auto-fill: implement SmsAutoFill for Android to read OTP from SMS automatically</div>
+</div>
+
+<script>
+function showState(state){
+  var boxes=document.getElementById('otpBoxes');
+  var err=document.getElementById('errorMsg');
+  var btn=document.getElementById('verifyBtn');
+  var btnText=document.getElementById('btnText');
+  var titleText=document.getElementById('titleText');
+  var subtitleText=document.getElementById('subtitleText');
+  var stepFill=document.getElementById('stepFill');
+  var tabs=document.querySelectorAll('.tab-switch button');
+  var iconD=document.getElementById('iconDefault'),iconE=document.getElementById('iconError'),iconS=document.getElementById('iconSuccess');
+  var otpIcon=document.getElementById('otpIcon');
+  tabs.forEach(function(t){t.className=''});
+  if(state==='normal'){
+    tabs[0].className='on';
+    boxes.innerHTML='<div class="otp-box filled">4</div><div class="otp-box filled">7</div><div class="otp-box filled">2</div><div class="otp-box active"></div><div class="otp-box"></div><div class="otp-box"></div>';
+    err.className='error-msg';btn.className='btn-primary disabled';btnText.textContent='Verify';
+    titleText.textContent='Verify your phone';subtitleText.textContent="We've sent a 6-digit code to";
+    stepFill.style.width='50%';iconD.style.display='';iconE.style.display='none';iconS.style.display='none';
+    otpIcon.style.background='#E8F8F0';
+  } else if(state==='error'){
+    tabs[1].className='on';
+    boxes.innerHTML='<div class="otp-box error-box">4</div><div class="otp-box error-box">7</div><div class="otp-box error-box">2</div><div class="otp-box error-box">9</div><div class="otp-box error-box">1</div><div class="otp-box error-box">5</div>';
+    err.className='error-msg show';btn.className='btn-primary';btnText.textContent='Try again';
+    titleText.textContent='Incorrect code';subtitleText.textContent='The code you entered is invalid';
+    stepFill.style.width='50%';iconD.style.display='none';iconE.style.display='';iconS.style.display='none';
+    otpIcon.style.background='#FEF2F2';
+  } else {
+    tabs[2].className='on';
+    boxes.innerHTML='<div class="otp-box filled">4</div><div class="otp-box filled">7</div><div class="otp-box filled">2</div><div class="otp-box filled">9</div><div class="otp-box filled">1</div><div class="otp-box filled">5</div>';
+    err.className='error-msg';btn.className='btn-primary success';btnText.textContent='Continue';
+    titleText.textContent='Phone verified!';subtitleText.textContent='Your account has been created successfully';
+    stepFill.style.width='100%';iconD.style.display='none';iconE.style.display='none';iconS.style.display='';
+    otpIcon.style.background='#E8F8F0';
+  }
+}
+</script>

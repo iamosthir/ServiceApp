@@ -1,0 +1,1231 @@
+{
+  "@@locale": "en",
+
+  "appName": "بخدمتك",
+  "@appName": {
+    "description": "Application name"
+  },
+
+  "appTagline": "Find trusted professionals nearby",
+  "@appTagline": {
+    "description": "Short tagline under the app name"
+  },
+
+  "appVersionLabel": "v{version}",
+  "@appVersionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "commonContinue": "Continue",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonEdit": "Edit",
+  "commonBack": "Back",
+  "commonNext": "Next",
+  "commonSkip": "Skip",
+  "commonDone": "Done",
+  "commonRetry": "Retry",
+  "commonClose": "Close",
+  "commonSearch": "Search",
+  "commonLoading": "Loading…",
+  "commonError": "Something went wrong",
+  "commonEmpty": "Nothing here yet",
+  "commonOptional": "Optional",
+  "commonAll": "All",
+
+  "onboarding1Title": "Find professionals\nnear you instantly",
+  "onboarding1Body": "Discover trusted mechanics, electricians, and skilled experts right in your area using GPS.",
+  "onboarding2Title": "Request service\nin one tap",
+  "onboarding2Body": "Describe what you need, send the request, and get matched with the right professional fast.",
+  "onboarding3Title": "Track your\nprofessional live",
+  "onboarding3Body": "Watch their location in real-time on the map and know exactly when they’ll arrive.",
+
+  "authGetStarted": "Get started",
+  "authSignIn": "Sign in",
+  "authSignUp": "Sign up",
+  "authLogout": "Log out",
+  "authWelcomeBack": "Welcome back",
+  "authSignInSubtitle": "Sign in to continue",
+  "authCreateAccount": "Create account",
+  "authRegisterSubtitle": "Fill in your details to get started",
+  "authTabPhone": "Phone",
+  "authTabEmail": "Email",
+  "authFieldFullName": "Full name",
+  "authHintFullName": "Ahmed Hassan",
+  "authFieldPhone": "Phone number",
+  "authHintPhone": "770 XXX XXXX",
+  "authFieldEmail": "Email address",
+  "authHintEmail": "you@example.com",
+  "authFieldPassword": "Password",
+  "authHintPassword": "Enter password",
+  "authFieldConfirmPassword": "Confirm password",
+  "authHintConfirmPassword": "Re-enter password",
+  "authFieldNewPassword": "New password",
+  "authFieldConfirmNewPassword": "Confirm new password",
+  "authRememberMe": "Remember me",
+  "authForgotPassword": "Forgot password?",
+  "authSendOtp": "Send OTP code",
+  "authOrContinueWith": "or continue with",
+  "authSocialGoogle": "Google",
+  "authSocialApple": "Apple",
+  "authNoAccount": "Don’t have an account?",
+  "authHaveAccount": "Already have an account?",
+  "authTerms": "By signing up you agree to our Terms and Privacy Policy",
+  "authAddPhoto": "Add photo",
+  "authAddPhotoHint": "Optional — tap to upload",
+
+  "authOtpTitle": "Verify your phone",
+  "authOtpSubtitle": "We’ve sent a 6-digit code to",
+  "authOtpEdit": "Edit",
+  "authVerify": "Verify",
+  "authTryAgain": "Try again",
+  "authResendCode": "Resend code",
+  "authResendIn": "Resend code in {time}",
+  "@authResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "authInvalidCode": "Invalid code. Please check and try again.",
+  "authIncorrectCode": "Incorrect code",
+  "authIncorrectCodeSubtitle": "The code you entered is invalid",
+  "authPhoneVerified": "Phone verified!",
+  "authPhoneVerifiedSubtitle": "Your account has been created successfully",
+
+  "authForgotTitle": "Reset password",
+  "authForgotSubtitle": "Enter your phone number and we’ll send you a verification code to reset your password.",
+  "authForgotHint": "We’ll send a 6-digit code via SMS",
+  "authSendVerificationCode": "Send verification code",
+
+  "authResetTitle": "Create new password",
+  "authResetSubtitle": "Your new password must be different from your previously used password.",
+  "authResetAction": "Reset password",
+  "authPasswordTopBar": "New password",
+  "authRuleMinChars": "At least 8 characters",
+  "authRuleNumber": "Contains a number",
+  "authRuleSpecial": "Contains a special character",
+  "authRuleMatch": "Passwords match",
+
+  "authErrorRequired": "This field is required",
+  "authErrorInvalidEmail": "Enter a valid email address",
+  "authErrorPhoneLength": "Enter a valid phone number",
+  "authErrorPasswordShort": "Password must be at least 8 characters",
+  "authErrorPasswordMismatch": "Passwords don’t match",
+
+  "navHome": "Home",
+  "navCategories": "Categories",
+  "navChat": "Chat",
+  "navMarketplace": "Market",
+  "navSettings": "Settings",
+
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "homeSearchHint": "Search services, professionals…",
+  "homeSectionLocation": "Location",
+  "homeSectionCategories": "Categories",
+  "homeSectionNearby": "Nearby professionals",
+  "homeSectionFeatured": "Featured skills",
+  "homeSeeAll": "See all",
+  "homeMyLocation": "My location",
+  "homeSpecialOffer": "Special offer",
+  "homeBannerTitle": "50% off your first service",
+  "homeBannerSubtitle": "Limited time — new users only",
+  "homeBannerBookNow": "Book now",
+  "homeBadgeVerified": "Verified",
+  "homeActionRequest": "Request",
+  "homeOrders": "{count} orders",
+  "@homeOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "homeDistanceKm": "{value} km",
+  "@homeDistanceKm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+
+  "categoryCars": "Cars",
+  "categoryHomes": "Homes",
+  "categoryHealth": "Health",
+  "categoryTech": "Tech",
+  "categoryBeauty": "Beauty",
+  "categoryDelivery": "Delivery",
+  "categoryEducation": "Education",
+  "categoryMore": "More",
+
+  "governorateBaghdad": "Baghdad",
+  "governorateErbil": "Erbil",
+  "governorateBasra": "Basra",
+  "governorateNajaf": "Najaf",
+  "governorateSulaymaniyah": "Sulaymaniyah",
+
+  "categoriesScreenTitle": "Categories",
+  "chatScreenTitle": "Messages",
+  "marketplaceScreenTitle": "Market",
+  "comingSoon": "Coming soon",
+
+  "categoriesSearchHint": "Search categories…",
+  "categoriesCount": "{count, plural, one{1 category} other{{count} categories}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categorySubcategoryCount": "{count, plural, one{1 subcategory} other{{count} subcategories}}",
+  "@categorySubcategoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "subcategorySearchHint": "Search in {category}…",
+  "@subcategorySearchHint": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "subcategorySectionTitle": "Subcategories",
+  "subcategoryProsCount": "{count, plural, one{1 professional} other{{count} professionals}}",
+  "@subcategoryProsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "subcategoryNearest": "Nearest: {value} km",
+  "@subcategoryNearest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "subcategoryTopRated": "Top rated near you",
+
+  "proListSearchHint": "Search professionals…",
+  "proListResultCountSuffix": "found near you",
+  "proListSortNearest": "Nearest",
+  "proListSortTopRated": "Top rated",
+  "proListActionRequest": "Request",
+  "proListActionProfile": "Profile",
+
+  "proTagAvailable": "Available",
+  "proTagBusy": "Busy",
+  "proTagMobile": "Mobile",
+  "proTagExpYears": "{years} yr exp",
+  "@proTagExpYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+
+  "proDetailAbout": "About",
+  "proDetailGallery": "Gallery",
+  "proDetailLocation": "Location",
+  "proDetailContact": "Contact",
+  "proDetailCall": "Call",
+  "proDetailWhatsApp": "WhatsApp",
+  "proDetailChat": "Chat",
+  "proDetailReviewsTitle": "Reviews ({count})",
+  "@proDetailReviewsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "proDetailRequestService": "Request service",
+  "proDetailStatRating": "Rating",
+  "proDetailStatOrders": "Orders",
+  "proDetailStatKmAway": "km away",
+  "proDetailStatMember": "Member",
+
+  "filterTitle": "Filters",
+  "filterResetAll": "Reset all",
+  "filterMaxDistance": "Maximum distance",
+  "filterMinRating": "Minimum rating",
+  "filterRatingAny": "Any",
+  "filterRatingThreePlus": "3+",
+  "filterRatingFourPlus": "4+",
+  "filterRatingFourFivePlus": "4.5+",
+  "filterAvailability": "Availability",
+  "filterAvailableNow": "Available now",
+  "filterAvailableNowSub": "Only show professionals accepting orders",
+  "filterMobileService": "Mobile service",
+  "filterMobileServiceSub": "Can travel to your location",
+  "filterExperience": "Experience",
+  "filterExp1to3": "1-3 years",
+  "filterExp3to5": "3-5 years",
+  "filterExp5plus": "5+ years",
+  "filterExp10plus": "10+ years",
+  "filterApply": "Apply filters",
+
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsLanguage": "Language",
+  "settingsTheme": "Theme",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsLanguageEnglish": "English",
+  "settingsLanguageArabic": "العربية",
+  "settingsAccount": "Account",
+  "settingsAbout": "About",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "chatListTitle": "Chats",
+  "chatListCount": "{count, plural, one{1 conversation} other{{count} conversations}}",
+  "@chatListCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatListSearchHint": "Search conversations…",
+  "chatFilterAll": "All",
+  "chatFilterActiveOrders": "Active orders",
+  "chatFilterUnread": "Unread",
+  "chatStatusTyping": "Typing",
+  "chatPreviewPhoto": "Photo",
+  "chatPreviewYouPrefix": "You: {text}",
+  "@chatPreviewYouPrefix": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRelativeMin": "{value} min",
+  "@chatRelativeMin": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "chatRelativeHour": "{value} h",
+  "@chatRelativeHour": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "chatRelativeYesterday": "Yesterday",
+  "chatActiveOrderTag": "Active order",
+  "chatNewConversation": "New conversation",
+  "chatEmptyTitle": "No conversations yet",
+  "chatEmptyBody": "Your chats with professionals will appear here.",
+  "chatDeleteAction": "Delete",
+  "chatDeleteConfirmTitle": "Delete conversation?",
+  "chatDeleteConfirmBody": "This can't be undone.",
+  "chatActionsSheetTitle": "Conversation options",
+  "chatBlockAction": "Block",
+  "chatBlockConfirmTitle": "Block {name}?",
+  "@chatBlockConfirmTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "chatBlockConfirmBody": "They won't be able to message you again and this conversation will be removed.",
+  "chatBlockSuccess": "{name} blocked",
+  "@chatBlockSuccess": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "chatBlockFailed": "Couldn't block user. Please try again.",
+  "chatBlockedBadge": "Blocked",
+  "chatRoomBlockedBanner": "You can't reply to this conversation",
+
+  "chatRoomOnline": "Online",
+  "chatRoomLastSeen": "Last seen {time}",
+  "@chatRoomLastSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomOrderTitle": "Order #{id} — {status}",
+  "@chatRoomOrderTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRoomOrderSubtitle": "Tap to track live location",
+  "chatRoomOrderStatusOnTheWay": "On the way",
+  "chatRoomDateToday": "Today",
+  "chatRoomDateYesterday": "Yesterday",
+  "chatRoomSharedLocation": "Shared location",
+  "chatRoomInputHint": "Type a message…",
+  "chatRoomCall": "Call",
+  "chatRoomWhatsApp": "WhatsApp",
+  "chatRoomInfo": "Chat info",
+
+  "chatInfoTitle": "Chat info",
+  "chatInfoOnline": "Online",
+  "chatInfoOffline": "Offline",
+  "chatInfoLinkedOrder": "Linked order",
+  "chatInfoOrderId": "Order #{id}",
+  "@chatInfoOrderId": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "chatInfoSafetyTitle": "Safety & privacy",
+  "chatInfoOrderActionsTitle": "Order actions",
+  "chatInfoReport": "Report",
+  "chatInfoReportSubtitle": "Tell us about unsafe or abusive behavior",
+  "chatInfoBlock": "Block",
+  "chatInfoBlockSubtitle": "{name} won't be able to message you",
+  "@chatInfoBlockSubtitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "chatInfoUnblock": "Unblock",
+  "chatInfoUnblockSubtitle": "Allow {name} to message you again",
+  "@chatInfoUnblockSubtitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "chatInfoCancelOrder": "Cancel order",
+  "chatInfoCancelOrderSubtitle": "Stop work on this order immediately",
+  "chatInfoQuickCall": "Call",
+  "chatInfoQuickWhatsApp": "WhatsApp",
+  "chatInfoQuickViewOrder": "Order",
+  "chatInfoOrderLabel": "Linked service",
+  "reportScreenTitle": "Report",
+  "reportIntro": "Why are you reporting {name}?",
+  "@reportIntro": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "reportSelectReason": "Select a reason",
+  "reportReasonSpam": "Spam",
+  "reportReasonSpamDesc": "Unwanted or repetitive messages",
+  "reportReasonInappropriate": "Inappropriate content",
+  "reportReasonInappropriateDesc": "Offensive language or imagery",
+  "reportReasonFraud": "Fraud or scam",
+  "reportReasonFraudDesc": "Suspicious or deceptive behavior",
+  "reportReasonHarassment": "Harassment",
+  "reportReasonHarassmentDesc": "Bullying, threats or abuse",
+  "reportReasonOther": "Something else",
+  "reportReasonOtherDesc": "Tell us more below",
+  "reportDetailsLabel": "Additional details",
+  "reportDetailsHint": "Share more context (optional)",
+  "reportSubmitButton": "Submit report",
+  "reportSubmitSuccess": "Report submitted. Thank you.",
+  "reportSubmitFailed": "Couldn't submit report. Please try again.",
+  "reportReasonRequired": "Please pick a reason to continue.",
+  "reportOtherDescriptionRequired": "Please describe the issue.",
+  "reportUserBadge": "User",
+  "chatInfoCancelOrderTitle": "Cancel order?",
+  "chatInfoCancelOrderHint": "Reason for cancellation…",
+  "chatInfoCancelOrderSubmit": "Confirm cancellation",
+  "chatInfoCancelOrderSuccess": "Order cancelled",
+  "chatInfoCancelOrderFailed": "Couldn't cancel the order. Please try again.",
+  "chatInfoCancelReasonRequired": "A reason is required to cancel.",
+  "chatInfoUnblockSuccess": "{name} unblocked",
+  "@chatInfoUnblockSuccess": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "chatInfoUnblockFailed": "Couldn't unblock. Please try again.",
+
+  "chatAttachTitle": "Share",
+  "chatAttachCamera": "Camera",
+  "chatAttachGallery": "Gallery",
+  "chatAttachLocation": "Location",
+  "chatAttachDocument": "Document",
+  "chatAttachDocumentComingSoon": "Documents coming soon",
+  "chatAttachQuickReplies": "Quick replies",
+  "chatQuickReplyOnMyWay": "On my way!",
+  "chatQuickReplyLate": "I'll be 10 min late",
+  "chatQuickReplyShareLocation": "Can you share your location?",
+  "chatQuickReplyCost": "How much will it cost?",
+  "chatQuickReplyThanks": "Thank you!",
+
+  "settingsDarkMode": "Dark Mode",
+  "settingsDarkModeOff": "Off",
+  "settingsDarkModeOn": "On",
+  "settingsLangCodeEn": "EN",
+  "settingsLangCodeAr": "عر",
+  "settingsChangePassword": "Change Password",
+  "settingsStoreList": "Store List",
+  "settingsSkillShowcase": "Skill Showcase",
+  "settingsMyFavorites": "My Favorites",
+  "settingsMyOrders": "My Orders",
+  "settingsSupport": "Support",
+  "settingsBlockedUsers": "Blocked Users",
+  "settingsApplyProfessional": "Apply as Professional",
+  "settingsProProfile": "Professional Profile",
+  "settingsApplicationPending": "Your professional application is under review. This usually takes 1–3 business days. We'll notify you once it's approved.",
+  "settingsLogout": "Log Out",
+  "settingsAppNameVersion": "Hirfli v{version}",
+  "@settingsAppNameVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+
+  "profileTitle": "Profile Details",
+  "profileChangePhoto": "Change Photo",
+  "profileCamera": "Camera",
+  "profileGallery": "Gallery",
+  "profileFullName": "Full Name",
+  "profileFullNameHint": "Enter your full name",
+  "profileEmail": "Email",
+  "profileEmailHint": "Enter your email",
+  "profilePhone": "Phone Number",
+  "profileGovernorate": "Governorate",
+  "profileGovernorateHint": "Select your governorate",
+  "profileSave": "Save Changes",
+  "profileUpdateSuccess": "Profile updated successfully",
+  "profileUpdateFailed": "Failed to update profile",
+  "profileAvatarUpdated": "Photo updated successfully",
+  "profileNameRequired": "Name is required",
+
+  "changePasswordTitle": "Change Password",
+  "changePasswordSecurityTip": "Choose a strong password with at least 8 characters, including a number and a symbol.",
+  "changePasswordCurrent": "Current Password",
+  "changePasswordCurrentHint": "Enter current password",
+  "changePasswordNew": "New Password",
+  "changePasswordNewHint": "Enter new password",
+  "changePasswordConfirm": "Confirm New Password",
+  "changePasswordConfirmHint": "Confirm new password",
+  "passwordStrengthWeak": "Weak strength",
+  "passwordStrengthMedium": "Medium strength",
+  "passwordStrengthStrong": "Strong strength",
+  "changePasswordCta": "UPDATE PASSWORD",
+  "changePasswordAllFieldsRequired": "Please fill in all fields.",
+  "changePasswordMinLength": "Password must be at least 8 characters.",
+  "changePasswordMismatch": "New password and confirmation do not match.",
+  "changePasswordSuccess": "Password changed successfully.",
+  "changePasswordFailed": "Failed to change password. Please try again.",
+
+  "favoritesTitle": "My Favorites",
+  "favoritesFilterAll": "All",
+  "favoritesFilterProfessionals": "Professionals",
+  "favoritesFilterStores": "Stores",
+  "favoritesFilterSkills": "Skills",
+  "favoritesProductsCount": "{count} products",
+  "@favoritesProductsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "favoritesReviewsCount": "({count})",
+  "@favoritesReviewsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "favoritesEmptyTitle": "No favorites yet",
+  "favoritesEmptyBody": "Tap the heart icon to save professionals, stores, and skills here.",
+
+  "myOrdersTitle": "My Orders",
+  "ordersFilterAll": "All",
+  "ordersFilterActive": "Active",
+  "ordersFilterCompleted": "Completed",
+  "ordersFilterCancelled": "Cancelled",
+  "orderStatusCompleted": "Completed",
+  "orderStatusInProgress": "In Progress",
+  "orderStatusOnTheWay": "On the Way",
+  "orderStatusCancelled": "Cancelled",
+  "orderRateNow": "Rate Now",
+  "orderPriceIqd": "{amount} IQD",
+  "@orderPriceIqd": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderStatusPending": "Pending",
+  "orderStatusAccepted": "Accepted",
+  "orderStatusArrived": "Arrived",
+  "orderStatusRejected": "Rejected",
+  "orderTimeJustNow": "Just now",
+  "orderTimeMinutesAgo": "{n}m ago",
+  "@orderTimeMinutesAgo": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "orderTimeHoursAgo": "{n}h ago",
+  "@orderTimeHoursAgo": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "orderTimeDaysAgo": "{n}d ago",
+  "@orderTimeDaysAgo": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "orderPhotosMore": "+{n}",
+  "@orderPhotosMore": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+
+  "orderDetailTitle": "Order Details",
+  "orderDetailCustomer": "Customer",
+  "orderDetailProfessional": "Professional",
+  "orderDetailDescription": "Description",
+  "orderDetailLocation": "Location",
+  "orderDetailTimeline": "Timeline",
+  "orderDetailPhotos": "Photos",
+  "orderDetailNotes": "Notes",
+  "orderDetailCategory": "Category",
+  "orderDetailEstPrice": "Estimated Price",
+  "orderDetailFinalPrice": "Final Price",
+  "orderDetailRejectionReason": "Rejection Reason",
+  "orderDetailCancellationReason": "Cancellation Reason",
+  "orderDetailCreatedAt": "Created",
+  "orderDetailAcceptedAt": "Accepted",
+  "orderDetailStartedAt": "Started",
+  "orderDetailCompletedAt": "Completed",
+  "orderDetailAcceptBtn": "Accept",
+  "orderDetailRejectBtn": "Reject",
+  "orderDetailChatBtn": "Chat",
+  "orderDetailAcceptSuccess": "Order accepted",
+  "orderDetailRejectSuccess": "Order rejected",
+  "orderDetailTrackLive": "Track Live",
+  "orderRejectDialogTitle": "Reject Request",
+  "orderRejectDialogHint": "Reason for rejection",
+  "orderRejectDialogSubmit": "Submit",
+  "orderRejectReasonRequired": "Please provide a reason",
+  "orderChatErrorGeneric": "Could not open chat",
+  "orderDetailAdvanceToOnTheWay": "Start Trip",
+  "orderDetailAdvanceToArrived": "Mark as Arrived",
+  "orderDetailAdvanceToInProgress": "Start Work",
+  "orderDetailAdvanceToCompleted": "Complete Order",
+  "orderDetailAdvanceSuccess": "Status updated",
+  "orderDetailCancelBtn": "Cancel Order",
+  "orderDetailCancelSuccess": "Order cancelled",
+  "orderCancelDialogTitle": "Cancel Order",
+  "orderCancelDialogHint": "Reason for cancellation",
+  "orderCancelDialogSubmit": "Confirm",
+  "orderCancelReasonRequired": "Please provide a reason",
+  "orderCompleteDialogTitle": "Complete Order",
+  "orderCompleteDialogHint": "Final price (IQD)",
+  "orderCompleteDialogSubmit": "Complete",
+  "orderCompletePriceRequired": "Please enter the final price",
+  "orderCompletePriceInvalid": "Enter a valid amount",
+
+  "supportTitle": "Support",
+  "supportHeroTitle": "Need Help?",
+  "supportHeroBody": "Create a support ticket and our team will get back to you within 24 hours.",
+  "supportNewTicket": "New Ticket",
+  "supportRecentTickets": "Recent Tickets",
+  "ticketPriorityHigh": "High",
+  "ticketPriorityMedium": "Medium",
+  "ticketPriorityLow": "Low",
+  "ticketPriorityUrgent": "Urgent",
+  "ticketStatusOpen": "Open",
+  "ticketStatusInProgress": "In Progress",
+  "ticketStatusResolved": "Resolved",
+  "ticketSummaryAwaitingAdmin": "Awaiting admin response",
+  "ticketSummaryReviewing": "We're reviewing your case",
+  "ticketSummaryFixed": "Fixed in latest update",
+
+  "createTicketTitle": "New Ticket",
+  "createTicketSubject": "Subject",
+  "createTicketSubjectHint": "Brief description of your issue",
+  "createTicketRelatedOrder": "Related Order (Optional)",
+  "createTicketRelatedOrderHint": "Select order…",
+  "createTicketPriority": "Priority",
+  "createTicketDescription": "Description",
+  "createTicketDescriptionHint": "Describe your issue in detail…",
+  "createTicketAttach": "Attach file (optional)",
+  "createTicketSubmit": "SUBMIT TICKET",
+
+  "ticketDetailTitle": "Ticket Detail",
+  "ticketHighPriorityLabel": "High Priority",
+  "ticketOrderRef": "Order: {id}",
+  "@ticketOrderRef": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "ticketSupportTeam": "Support Team",
+  "ticketReplyHint": "Type your reply…",
+
+  "blockedUsersTitle": "Blocked Users",
+  "blockedUnblock": "Unblock",
+  "blockedReasonInappropriate": "Inappropriate messages",
+  "blockedReasonSpam": "Spam",
+  "blockedOnDate": "Blocked on {date}",
+  "@blockedOnDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "blockedEmptyHint": "Unblocking a user will allow them to contact you again.",
+  "blockedConfirmTitle": "Unblock {name}?",
+  "@blockedConfirmTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "blockedConfirmBody": "They'll be able to contact you again.",
+
+  "aboutTitle": "About",
+  "aboutTagline": "Your Trusted Services Marketplace",
+  "aboutTerms": "Terms of Service",
+  "aboutPrivacy": "Privacy Policy",
+  "aboutLicenses": "Licenses",
+  "aboutCredits": "Built with care for service professionals and customers across Iraq.",
+  "aboutCopyright": "© 2025 Hirfli. All rights reserved.",
+
+  "logoutSheetTitle": "Log Out?",
+  "logoutSheetBody": "Are you sure you want to log out of your account?",
+  "logoutSheetConfirm": "Log Out",
+
+  "proDetailAvailableNow": "Available Now",
+  "proDetailStatReviewsCount": "{count} reviews",
+  "@proDetailStatReviewsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "proDetailStatOrdersDone": "Orders done",
+  "proDetailStatYearsExp": "yrs exp.",
+  "proDetailSpecialization": "Specialization",
+  "proDetailGallerySection": "Gallery",
+  "proDetailViewAll": "View All",
+  "proDetailReviewsSection": "Reviews",
+  "proDetailReviewsSeeAll": "See All ({count})",
+  "@proDetailReviewsSeeAll": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "proDetailLocationSection": "Location",
+  "proDetailOpenMaps": "Open in Maps",
+  "proDetailDistanceFromYou": "{address} — {km} km from you",
+  "@proDetailDistanceFromYou": {
+    "placeholders": {
+      "address": { "type": "String" },
+      "km": { "type": "String" }
+    }
+  },
+  "proDetailRequestCta": "REQUEST SERVICE",
+  "proDetailGalleryMore": "+{count}",
+  "@proDetailGalleryMore": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "proDetailSpecTagEngine": "Engine Repair",
+  "proDetailSpecTagTransmission": "Transmission",
+  "proDetailSpecTagAmericanCars": "American Cars",
+  "proDetailSpecTagAc": "AC Systems",
+  "proDetailSpecTagDiagnostics": "Diagnostics",
+  "proDetailNoBio": "This professional hasn't added a bio yet.",
+  "proDetailNoGallery": "No gallery photos yet.",
+  "proDetailNoReviews": "No reviews yet — be the first to leave one.",
+  "proDetailTagAvailable": "Available",
+  "proDetailTagMobile": "Mobile Service",
+  "proDetailTagExperience": "{years}+ years",
+  "@proDetailTagExperience": {
+    "placeholders": {
+      "years": { "type": "int" }
+    }
+  },
+
+  "requestServiceTitle": "Request Service",
+  "requestServiceCategory": "Service Category",
+  "requestServiceTitleLabel": "Request Title",
+  "requestServiceTitleHint": "e.g. Ford F-150 engine check",
+  "requestServiceDescription": "Description",
+  "requestServiceDescriptionHint": "Describe the issue in detail — what happened, when, any symptoms...",
+  "requestServiceCharCounter": "{current} / {max}",
+  "@requestServiceCharCounter": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "requestServicePhotos": "Photos (Optional)",
+  "requestServicePhotoThumbnail": "Thumbnail",
+  "requestServicePhotoAdd": "Add Photo",
+  "requestServicePhotoCount": "{current} / {max}",
+  "@requestServicePhotoCount": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "requestServiceLocation": "Your Location",
+  "requestServiceLocationChange": "Change",
+  "requestServiceWhenLabel": "When do you need this?",
+  "requestServiceWhenNow": "Now",
+  "requestServiceWhenToday": "Today Later",
+  "requestServiceWhenSchedule": "Schedule",
+  "requestServiceEstimatedPrice": "Estimated Price (IQD)",
+  "requestServiceEstimatedPriceHint": "e.g. 25000",
+  "requestServiceNotes": "Notes (Optional)",
+  "requestServiceNotesHint": "Any additional details for the professional...",
+  "requestServiceNotice": "The professional will review your request and may provide a price estimate before accepting.",
+  "requestServiceSubmit": "SUBMIT REQUEST",
+  "requestServiceSubmitting": "Submitting...",
+  "requestServiceSuccess": "Service request submitted successfully!",
+  "requestServiceErrorGeneric": "Failed to submit request. Please try again.",
+  "requestServiceDefaultAddressTitle": "Al-Karadah District",
+  "requestServiceDefaultAddressSubtitle": "Baghdad, Iraq",
+
+  "notificationsTitle": "Notifications",
+  "notificationsReadAll": "Read All",
+  "notificationsEmpty": "No notifications yet",
+  "notificationsGroupToday": "Today",
+  "notificationsGroupYesterday": "Yesterday",
+  "notificationsGroupEarlierWeek": "Earlier This Week",
+  "notifAcceptedTitle": "Request Accepted",
+  "notifAcceptedBody": "Hassan Mechanic accepted your service request for Ford F-150 engine repair.",
+  "notifOnTheWayTitle": "On The Way",
+  "notifOnTheWayBody": "Hassan is heading to you — ETA 12 minutes.",
+  "notifNewMessageTitle": "New Message",
+  "notifNewMessageBody": "Hassan: I'm bringing the diagnostic tool, should be there soon.",
+  "notifCompletedTitle": "Service Completed",
+  "notifCompletedBody": "Your AC repair with Omar HVAC has been completed. Rate your experience!",
+  "notifArrivedTitle": "They're Here",
+  "notifArrivedBody": "Omar HVAC has arrived at your location.",
+  "notifRatePromptTitle": "Rate Your Experience",
+  "notifRatePromptBody": "How was your service with Omar HVAC? Tap to leave a review.",
+  "notifStoreApprovedTitle": "Store Approved",
+  "notifStoreApprovedBody": "Your store \"Noor Handicrafts\" is now live and visible to customers.",
+  "notifProApprovedTitle": "Welcome",
+  "notifProApprovedBody": "Your professional account has been approved. You can now receive service requests.",
+  "notifTimeMinutesAgo": "{count} minutes ago",
+  "@notifTimeMinutesAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "notifTimeYesterdayAt": "Yesterday, {time}",
+  "@notifTimeYesterdayAt": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "notifTimeWeekday": "{weekday}, {time}",
+  "@notifTimeWeekday": {
+    "placeholders": {
+      "weekday": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+
+  "trackingTitle": "Order Tracking",
+  "trackingStepPending": "Pending",
+  "trackingStepAccepted": "Accepted",
+  "trackingStepOnTheWay": "On the Way",
+  "trackingStepArrived": "Arrived",
+  "trackingStepWorking": "Working",
+  "trackingStepDone": "Done",
+  "trackingMarkerYou": "You",
+  "trackingEtaLabel": "ETA",
+  "trackingEtaUnit": "minutes",
+  "trackingDistanceLabel": "Distance",
+  "trackingDistanceUnit": "kilometers",
+  "trackingChat": "Chat",
+  "trackingCall": "Call",
+  "trackingOrderDetails": "Order Details",
+  "trackingService": "Service",
+  "trackingCategory": "Category",
+  "trackingEstimatedPrice": "Estimated Price",
+  "trackingRequested": "Requested",
+  "trackingRequestedAt": "Today, {time}",
+  "@trackingRequestedAt": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "trackingCancelOrder": "Cancel Order",
+
+  "reviewTitle": "Leave a Review",
+  "reviewCompleted": "Service Completed!",
+  "reviewHowWas": "How was the service?",
+  "reviewLabelPoor": "Poor",
+  "reviewLabelFair": "Fair",
+  "reviewLabelGood": "Good",
+  "reviewLabelGreat": "Great!",
+  "reviewLabelExcellent": "Excellent!",
+  "reviewWhatWentWell": "What went well?",
+  "reviewTagOnTime": "On Time",
+  "reviewTagProfessional": "Professional",
+  "reviewTagFairPrice": "Fair Price",
+  "reviewTagGoodQuality": "Good Quality",
+  "reviewTagFriendly": "Friendly",
+  "reviewTagCleanWork": "Clean Work",
+  "reviewCommentLabel": "Write a review (optional)",
+  "reviewCommentHint": "Share your experience with others...",
+  "reviewSubmit": "SUBMIT REVIEW",
+  "reviewSubmitSuccess": "Review submitted successfully!",
+
+  "proRegTitle": "Become a Professional",
+  "proRegStepCount": "{current}/{total}",
+  "@proRegStepCount": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "proRegCategory": "Category",
+  "proRegSubcategory": "Subcategory",
+  "proRegCustomCategory": "Category not listed? Write your own",
+  "proRegFullName": "Full Name",
+  "proRegFullNameHint": "Your display name",
+  "proRegPhone": "Phone Number",
+  "proRegPhoneHint": "770 123 4567",
+  "proRegExperience": "Years of Experience",
+  "proRegExp0to2": "0-2",
+  "proRegExp3to5": "3-5",
+  "proRegExp6to10": "6-10",
+  "proRegExp10plus": "10+",
+  "proRegSpecialization": "Specialization",
+  "proRegSpecializationHint": "e.g. Ford & Chevrolet engines",
+  "proRegWorkLocation": "Work Location",
+  "proRegDragToSet": "Drag to set location",
+  "proRegEditAddress": "Edit",
+  "proRegBio": "Bio / About You",
+  "proRegBioHint": "Tell customers about your skills, experience, and what makes you different...",
+  "proRegNotice": "Your application will be reviewed by our team. You'll be notified once approved (usually within 24 hours).",
+  "proRegSubmit": "SUBMIT APPLICATION",
+  "proRegCategoryRequired": "Please select a category and subcategory.",
+  "proRegSuccess": "Your application has been submitted for review.",
+  "proRegFailed": "Failed to submit application. Please try again.",
+
+  "skillShowcaseTitle": "Skill Showcase",
+  "skillShowcaseSearchHint": "Search skills...",
+  "skillFilterAll": "All",
+  "skillFilterArt": "Art & Design",
+  "skillFilterCrafts": "Crafts",
+  "skillFilterTech": "Tech",
+  "skillFilterFood": "Food",
+  "skillOrdersCount": "{count} orders",
+  "@skillOrdersCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "skillReviewsCount": "({count} reviews)",
+  "@skillReviewsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "skillOrdersCompleted": "{count} orders completed",
+  "@skillOrdersCompleted": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "skillAboutSection": "About This Skill",
+  "skillWhatsIncluded": "What's Included",
+  "skillCreatedBy": "Created by",
+  "skillReviewsSection": "Reviews",
+  "skillSeeAll": "See All",
+  "skillRequestCta": "REQUEST THIS SKILL",
+  "skillCreateTitle": "Showcase Your Skill",
+  "skillCreatePhotos": "Photos",
+  "skillCreateAddPhotos": "Add Photos",
+  "skillCreatePhotoLimits": "Min 1, Max 8",
+  "skillCreateSkillTitle": "Skill Title",
+  "skillCreateSkillTitleHint": "e.g. Modern Arabic Calligraphy",
+  "skillCreateCategory": "Category",
+  "skillCreateCategoryHint": "Select category...",
+  "skillCreateDescription": "Description",
+  "skillCreateDescriptionHint": "Describe what you offer, your experience, and what makes your skill special...",
+  "skillCreateIncluded": "What's Included (Optional)",
+  "skillCreateIncludedHint": "List what customers get — materials, delivery, revisions, etc.",
+  "skillCreateNotice": "Your skill showcase will be reviewed before it appears publicly. You'll be notified once approved.",
+  "skillCreateSubmit": "SUBMIT FOR REVIEW",
+  "skillEditTitle": "Edit Skill Showcase",
+  "skillEditSubmit": "SAVE CHANGES",
+  "skillEditNotice": "Changes will be re-reviewed before they appear publicly. Photos can't be edited once a showcase is submitted.",
+  "skillEditPhotosReadOnly": "Photos can't be changed after submission.",
+  "skillEditPhotosNone": "No photos on file",
+
+  "mySkillsTitle": "My Skill Showcase",
+  "mySkillsTotal": "TOTAL",
+  "mySkillsActive": "ACTIVE",
+  "mySkillsPending": "PENDING",
+  "mySkillsRejected": "REJECTED",
+  "mySkillsStatusApproved": "Active",
+  "mySkillsStatusPending": "Under Review",
+  "mySkillsStatusRejected": "Rejected",
+  "mySkillsFilterButton": "Filter by category",
+  "mySkillsFilterTitle": "Filter Skills",
+  "mySkillsFilterCategorySection": "Category",
+  "mySkillsAddNew": "Add a new skill",
+  "mySkillsAddNewSub": "Share another talent with customers",
+  "mySkillsEmptyTitle": "No skill showcases yet",
+  "mySkillsEmptySubtitle": "Share a skill you're proud of. Customers can request it directly.",
+  "mySkillsCreateFirst": "Showcase Your First Skill",
+  "mySkillsNoMatch": "No skills match this filter",
+
+  "deleteSkillTitle": "Delete this showcase?",
+  "deleteSkillBody": "\"{title}\" will be permanently removed. This can't be undone.",
+  "@deleteSkillBody": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+
+  "commonView": "View",
+
+  "proDashGreeting": "Good morning",
+  "proDashAvailable": "Available",
+  "proDashUnavailable": "Unavailable",
+  "proDashStatThisMonth": "This Month",
+  "proDashStatIqdEarned": "IQD Earned",
+  "proDashStatRating": "Rating",
+  "proDashActionHistory": "History",
+  "proDashActionEarnings": "Earnings",
+  "proDashActionProfile": "Profile",
+  "proDashActionGallery": "Gallery",
+  "proDashIncomingRequests": "Incoming Requests",
+  "proDashSeeAll": "See All",
+  "proDashRequestNew": "New",
+  "proDashTimeMinAgo": "{count} min ago",
+  "@proDashTimeMinAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "proDashDecline": "Decline",
+  "proDashAccept": "Accept Request",
+
+  "proActiveTitle": "Active Order",
+  "proActiveStatusOnTheWay": "On the Way",
+  "proActiveDistance": "Distance",
+  "proActiveEta": "ETA",
+  "proActiveEstPrice": "Est. Price",
+  "proActiveCategory": "Category",
+  "proActiveLiveBroadcast": "Live Location Broadcasting",
+  "proActiveBroadcastActive": "Active — updating every 5s",
+  "proActiveOpenMaps": "Open in Google Maps",
+  "proActiveUpdateStatus": "Update Status",
+  "proActiveBtnArrived": "I've Arrived",
+  "proActiveBtnStartWorking": "Start Working",
+  "proActiveBtnMarkComplete": "Mark as Completed",
+
+  "proHistoryTitle": "Order History",
+  "proHistoryTabAll": "All ({count})",
+  "@proHistoryTabAll": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "proHistoryTabCompleted": "Completed",
+  "proHistoryTabCancelled": "Cancelled",
+  "proHistoryMonthApril": "April 2025",
+  "proHistoryMonthMarch": "March 2025",
+  "proHistoryCancelledLabel": "Cancelled",
+
+  "earningsTitle": "Earnings",
+  "earningsTotalLabel": "Total Earnings (April)",
+  "earningsIqd": "IQD",
+  "earningsStatOrders": "Orders",
+  "earningsStatCommission": "Commission",
+  "earningsStatRate": "Rate",
+  "earningsPeriodWeek": "Week",
+  "earningsPeriodMonth": "Month",
+  "earningsPeriodYear": "Year",
+  "earningsWeeklyBreakdown": "Weekly Breakdown",
+  "earningsRecentTransactions": "Recent Transactions",
+  "earningsCommissionLabel": "{date} · Commission: {amount} IQD",
+  "@earningsCommissionLabel": {
+    "placeholders": {
+      "date": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+
+  "proProfileTitle": "My Profile",
+  "proProfileApproved": "Approved",
+  "proProfileDisplayName": "Display Name",
+  "proProfileSpecialization": "Specialization",
+  "proProfileExperience": "Experience",
+  "proProfileWorkLocation": "Work Location",
+  "proProfileBio": "Bio",
+  "proProfileExpYearsValue": "{years} years",
+  "@proProfileExpYearsValue": {
+    "placeholders": { "years": { "type": "int" } }
+  },
+  "proProfileGallerySection": "Gallery ({count})",
+  "@proProfileGallerySection": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "proProfileCategory": "Category",
+  "proProfileSubcategory": "Subcategory",
+  "proProfileAddPhotos": "Add Photos",
+  "proProfileManage": "Manage",
+  "proProfileMobileService": "Mobile Service",
+  "proProfileMobileDesc": "I can travel to customers",
+
+  "ordersEmpty": "You have no orders here yet",
+  "ordersErrorTitle": "Couldn't load orders",
+  "incomingRequestsEmpty": "No incoming requests right now",
+  "noActiveOrder": "No active order at the moment",
+  "cancelOrderTitle": "Cancel order",
+  "cancelOrderHint": "Tell us why you're cancelling",
+  "cancelOrderConfirm": "Cancel order",
+  "cancelOrderKeep": "Keep order",
+  "rejectRequestTitle": "Reject request",
+  "rejectRequestHint": "Why are you rejecting this request?",
+  "rejectRequestConfirm": "Reject",
+
+  "marketplaceTitle": "Marketplace",
+  "marketplaceSubtitle": "Discover handmade and unique work",
+  "marketplaceSearchHint": "Search stores and products…",
+  "marketplaceMyStore": "My store",
+  "marketplaceFilterAll": "All stores",
+  "marketplaceFilterHandmade": "Handmade",
+  "marketplaceFilterProducts": "Products",
+  "marketplaceFilterTopRated": "Top rated",
+  "marketplaceTypeHandmade": "Handmade",
+  "marketplaceTypeNonHandmade": "Non-handmade",
+  "marketplaceTypeMixed": "Mixed",
+  "marketplaceProductCount": "{count} products",
+  "@marketplaceProductCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "marketplacePendingApproval": "Pending approval",
+  "marketplaceHandmadeCrafts": "Handmade crafts",
+  "marketplaceNonHandmadeStore": "Product store",
+  "marketplaceMixedStore": "Mixed items",
+  "marketplaceStatRating": "Rating",
+  "marketplaceStatProducts": "Products",
+  "marketplaceStatSales": "Sales",
+  "marketplaceStatActive": "Active",
+  "marketplaceYearsActiveShort": "{years}y",
+  "@marketplaceYearsActiveShort": {
+    "placeholders": { "years": { "type": "int" } }
+  },
+  "marketplaceActionCall": "Call",
+  "marketplaceActionWhatsApp": "WhatsApp",
+  "marketplaceActionChat": "Chat",
+  "marketplaceProductsSection": "Products",
+  "marketplaceProductSearchHint": "Search in this store…",
+  "marketplaceContactForPrice": "Contact for price",
+  "marketplaceViewsCount": "{count} views",
+  "@marketplaceViewsCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "marketplacePostedAgo": "{days} days ago",
+  "@marketplacePostedAgo": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "marketplaceDescriptionHeader": "Description",
+  "marketplaceSellerHeader": "Seller",
+  "marketplaceSellerSummary": "{rating} rating · {count} products",
+  "@marketplaceSellerSummary": {
+    "placeholders": {
+      "rating": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "marketplaceContactSeller": "Contact seller",
+  "marketplaceCreateStoreTitle": "Create your store",
+  "marketplaceUploadCoverTitle": "Upload cover photo",
+  "marketplaceUploadCoverSub": "Recommended: 1080 × 400px",
+  "marketplaceStoreLogo": "Store logo",
+  "marketplaceStoreLogoSub": "Square, min 200×200px",
+  "marketplaceFieldStoreName": "Store name",
+  "marketplaceFieldStoreNameHint": "Enter your store name",
+  "marketplaceFieldDescription": "Description",
+  "marketplaceFieldDescriptionHint": "Describe what you sell…",
+  "marketplaceFieldStoreType": "Store type",
+  "marketplaceFieldGovernorate": "Governorate",
+  "marketplaceFieldPhone": "Phone number",
+  "marketplaceFieldWhatsApp": "WhatsApp number",
+  "marketplacePhoneHintIq": "+964 XXX XXX XXXX",
+  "marketplaceReviewNotice": "Your store will be reviewed by our team before it goes live. This usually takes 24-48 hours.",
+  "marketplaceEditStoreTitle": "Edit Store",
+  "marketplaceUpdateStoreSubmit": "Update Store",
+  "marketplaceCreateStoreSubmit": "Submit for review",
+  "marketplaceAddProductTitle": "Add product",
+  "marketplaceProductPhotosLabel": "Product photos",
+  "marketplaceProductPhotosHint": "First photo is the thumbnail. Max 6 photos, 10MB each.",
+  "marketplaceFieldProductName": "Product name",
+  "marketplaceFieldProductNameHint": "e.g. Crochet tote bag",
+  "marketplaceFieldPrice": "Price",
+  "marketplacePriceHintOptional": "Leave empty for \"Contact for price\"",
+  "marketplaceFieldCategory": "Category",
+  "marketplaceProductReviewNotice": "Products are reviewed before appearing in your store. Keep photos clear and descriptions accurate.",
+  "marketplaceAddProductSubmit": "Add product",
+  "marketplaceValidationNameRequired": "Product name is required",
+  "marketplaceValidationDescRequired": "Description is required",
+  "marketplaceValidationPhotosRequired": "Add at least one photo",
+  "marketplaceSelectGovernorate": "Select governorate",
+  "marketplaceSelectCategory": "Select category",
+  "marketplaceEmptyStores": "No stores found yet",
+  "marketplaceEmptyProducts": "No products yet",
+
+  "searchTypeProducts": "Products",
+  "searchPromptTitle": "Search for anything",
+  "searchPromptSubtitle": "Find professionals, stores, products, and skills",
+  "searchNoResults": "No results found",
+  "searchNoResultsSubtitle": "Try different keywords or filters",
+
+  "connectivityOffline": "No internet connection",
+  "connectivityBack": "Back online",
+  "sessionExpired": "Session expired. Please sign in again.",
+  "connectionLost": "Connection lost. Reconnecting…",
+  "connectionReconnected": "Connection restored",
+  "connectionFailed": "Unable to connect. Please check your network.",
+  "imageLoadError": "Failed to load image",
+
+  "myStoresTitle": "My Stores",
+  "myStoresTotal": "TOTAL",
+  "myStoresActive": "ACTIVE",
+  "myStoresPending": "PENDING",
+  "myStoresRejected": "REJECTED",
+  "myStoresFilterAll": "All ({count})",
+  "@myStoresFilterAll": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "myStoresFilterActive": "Active",
+  "myStoresFilterPending": "Pending",
+  "myStoresFilterRejected": "Rejected",
+  "myStoresStatusActive": "Active",
+  "myStoresStatusUnderReview": "Under Review",
+  "myStoresStatusRejected": "Rejected",
+  "myStoresAwaitingReview": "Awaiting Admin Review",
+  "myStoresSubmittedAgo": "Usually approved within 24 hours",
+  "myStoresRejectionReason": "Rejection Reason",
+  "myStoresEditSubmission": "Edit Submission",
+  "myStoresFixResubmit": "Fix & Resubmit",
+  "myStoresShowStore": "Show Store",
+  "myStoresAddProduct": "Add Product",
+  "myStoresManage": "Manage",
+  "myStoresCreateNew": "Create New Store",
+  "myStoresCreateNewSub": "Start selling on Hirfli marketplace",
+  "myStoresQuickTip": "Quick Tip",
+  "myStoresTip1": "Stores with high-quality cover images and logos get approved 3× faster.",
+  "myStoresTip2": "Add at least 5 products to increase your store visibility.",
+  "myStoresTip3": "Respond to customer messages quickly to boost your rating.",
+  "myStoresEmptyTitle": "No Stores Yet",
+  "myStoresEmptySubtitle": "Start your journey as a seller",
+  "myStoresCreateFirst": "Create Your First Store"
+}

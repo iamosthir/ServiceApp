@@ -1,0 +1,119 @@
+
+<h2 class="sr-only">Filter bottom sheet with rating, distance, availability, and experience filters</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:rgba(0,0,0,0.45);position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15);display:flex;flex-direction:column;justify-content:flex-end}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.sheet{background:#fff;border-radius:24px 24px 0 0;padding:0 0 40px;font-family:'Poppins',sans-serif;max-height:75%;display:flex;flex-direction:column}
+.handle-area{display:flex;justify-content:center;padding:10px 0 6px}
+.handle{width:40px;height:4px;border-radius:2px;background:#E5E7EB}
+.sheet-header{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 16px}
+.sheet-title{font-size:20px;font-weight:700;color:#1A1D21}
+.reset-btn{font-size:13px;font-weight:500;color:#14A76C;cursor:pointer}
+.sheet-body{flex:1;overflow-y:auto;padding:0 20px;scrollbar-width:none}
+.sheet-body::-webkit-scrollbar{display:none}
+.filter-section{margin-bottom:24px}
+.filter-label{font-size:13px;font-weight:600;color:#1A1D21;margin-bottom:10px}
+.slider-row{display:flex;align-items:center;gap:12px}
+.slider-track{flex:1;height:6px;border-radius:3px;background:#E5E7EB;position:relative}
+.slider-fill{height:100%;border-radius:3px;background:#14A76C;width:40%}
+.slider-thumb{width:22px;height:22px;border-radius:11px;background:#fff;border:3px solid #14A76C;position:absolute;right:-2px;top:-8px;cursor:pointer}
+.slider-val{font-size:14px;font-weight:600;color:#1A1D21;min-width:50px;text-align:center}
+.slider-range{display:flex;justify-content:space-between;margin-top:6px}
+.slider-range span{font-size:11px;color:#9CA3AF}
+.star-row{display:flex;gap:8px}
+.star-btn{height:40px;padding:0 14px;border-radius:12px;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;cursor:pointer}
+.star-btn.on{background:#FFF7ED;border-color:#FBBF24;color:#92400E}
+.star-btn svg{width:14px;height:14px;color:#FBBF24}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff;border-radius:14px;border:1px solid #E5E7EB;margin-bottom:8px}
+.toggle-label{font-size:14px;font-weight:500;color:#1A1D21}
+.toggle-sub{font-size:11px;color:#6B7280}
+.toggle{width:48px;height:28px;border-radius:14px;background:#E5E7EB;position:relative;cursor:pointer;flex-shrink:0;transition:background 0.2s}
+.toggle.on{background:#14A76C}
+.toggle-knob{width:22px;height:22px;border-radius:11px;background:#fff;position:absolute;top:3px;left:3px;transition:transform 0.2s}
+.toggle.on .toggle-knob{transform:translateX(20px)}
+.exp-chips{display:flex;gap:8px;flex-wrap:wrap}
+.exp-chip{height:36px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:13px;font-weight:500;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;cursor:pointer}
+.exp-chip.on{background:#E8F8F0;border-color:#14A76C;color:#0B3D2E}
+.sheet-footer{padding:16px 20px 0;display:flex;gap:10px;flex-shrink:0;border-top:1px solid #E5E7EB}
+.btn-apply{flex:1;height:52px;border-radius:26px;background:#FF8C42;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;border:none;cursor:pointer}
+.btn-close{width:52px;height:52px;border-radius:26px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.btn-close svg{width:20px;height:20px;color:#6B7280}
+.active-count{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:10px;background:rgba(255,255,255,0.3);font-size:10px;font-weight:700;color:#fff;margin-left:6px}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap">
+<div class="phone"><div class="notch"></div>
+<div class="sheet">
+<div class="handle-area"><div class="handle"></div></div>
+<div class="sheet-header"><div class="sheet-title">Filters</div><div class="reset-btn">Reset all</div></div>
+<div class="sheet-body">
+
+<div class="filter-section">
+<div class="filter-label">Maximum distance</div>
+<div class="slider-row">
+<div style="flex:1">
+<div class="slider-track"><div class="slider-fill" style="width:40%"></div><div class="slider-thumb" style="left:38%"></div></div>
+<div class="slider-range"><span>1 km</span><span>50 km</span></div>
+</div>
+<div class="slider-val">20 km</div>
+</div>
+</div>
+
+<div class="filter-section">
+<div class="filter-label">Minimum rating</div>
+<div class="star-row">
+<div class="star-btn"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> Any</div>
+<div class="star-btn"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 3+</div>
+<div class="star-btn on"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4+</div>
+<div class="star-btn"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.5+</div>
+</div>
+</div>
+
+<div class="filter-section">
+<div class="filter-label">Availability</div>
+<div class="toggle-row">
+<div><div class="toggle-label">Available now</div><div class="toggle-sub">Only show professionals accepting orders</div></div>
+<div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+</div>
+<div class="toggle-row">
+<div><div class="toggle-label">Mobile service</div><div class="toggle-sub">Can travel to your location</div></div>
+<div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+</div>
+</div>
+
+<div class="filter-section">
+<div class="filter-label">Experience</div>
+<div class="exp-chips">
+<div class="exp-chip on">Any</div>
+<div class="exp-chip">1-3 years</div>
+<div class="exp-chip">3-5 years</div>
+<div class="exp-chip">5+ years</div>
+<div class="exp-chip">10+ years</div>
+</div>
+</div>
+
+</div>
+<div class="sheet-footer">
+<div class="btn-close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></div>
+<div class="btn-apply">Apply filters <span class="active-count">3</span></div>
+</div>
+</div>
+</div></div>
+<div class="spec-notes">
+<div class="screen-label">Filter bottom sheet — specifications</div>
+<div class="note"><span class="note-dot"></span>Opens from ProfessionalsListScreen filter button. Slides up 350ms easeOutCubic. Dark overlay on background</div>
+<div class="note"><span class="note-dot"></span>Handle bar: 40x4px centered, divider color. Drag to dismiss supported</div>
+<div class="note"><span class="note-dot"></span>Header: "Filters" (700 20px) + "Reset all" (primary green, clears all filters)</div>
+<div class="note"><span class="note-dot"></span>Distance slider: range 1–50 km, default 20 km. Track 6px tall, filled portion = primary green, thumb = 22px white circle with 3px green border. Value label right side</div>
+<div class="note"><span class="note-dot"></span>Rating: 4 pill buttons — "Any", "3+", "4+", "4.5+". Single select. Active = amber tinted bg + amber border</div>
+<div class="note"><span class="note-dot"></span>Availability toggles: iOS-style switches, 48x28px. Green when on. "Available now" + "Mobile service" each with subtitle</div>
+<div class="note"><span class="note-dot"></span>Experience chips: single select — "Any" (default), "1-3 years", "3-5 years", "5+ years", "10+ years". Active = primaryLight bg + green border</div>
+<div class="note"><span class="note-dot"></span>Footer: close button (52px outlined circle, X icon) + "Apply filters" (accent bg, pill, shows count badge of active filters)</div>
+<div class="note"><span class="note-dot"></span>On apply: closes sheet, re-fetches professionals with filter params. API: &min_rating=4&max_distance=20&is_available=true&min_experience=0</div>
+</div>

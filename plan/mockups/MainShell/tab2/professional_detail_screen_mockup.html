@@ -1,0 +1,175 @@
+
+<h2 class="sr-only">Full professional detail screen with profile header, stats, gallery, map, reviews, and request button</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.status-bar{height:50px;flex-shrink:0}
+.top-row{padding:0 20px 8px;display:flex;align-items:center;justify-content:space-between}
+.back-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center}
+.back-btn svg{width:20px;height:20px;color:#1A1D21}
+.top-actions{display:flex;gap:8px}
+.act-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center}
+.act-btn svg{width:20px;height:20px;color:#6B7280}
+.act-btn.liked svg{color:#EF4444;fill:#EF4444}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.profile-header{display:flex;flex-direction:column;align-items:center;padding:8px 20px 20px}
+.big-av{width:88px;height:88px;border-radius:28px;background:#14A76C;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff;position:relative;margin-bottom:12px}
+.online-badge{position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;border-radius:10px;background:#10B981;border:3px solid #F9FAFB;display:flex;align-items:center;justify-content:center}
+.online-badge svg{width:10px;height:10px;color:#fff}
+.pro-name{font-size:22px;font-weight:700;color:#1A1D21;margin-bottom:2px}
+.pro-spec{font-size:13px;color:#6B7280;margin-bottom:10px;text-align:center}
+.tag-row{display:flex;gap:6px;margin-bottom:14px}
+.tag{height:26px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:4px}
+.tag-green{background:#E8F8F0;color:#0B3D2E}
+.tag-blue{background:#E6F1FB;color:#0C447C}
+.tag-amber{background:#FFF3E8;color:#7C3A10}
+.tag svg{width:12px;height:12px}
+.stats-row{display:flex;width:100%;gap:1px;background:#E5E7EB;border-radius:16px;overflow:hidden}
+.stat{flex:1;background:#fff;padding:12px 8px;display:flex;flex-direction:column;align-items:center}
+.stat:first-child{border-radius:16px 0 0 16px}
+.stat:last-child{border-radius:0 16px 16px 0}
+.stat-val{font-size:18px;font-weight:700;color:#1A1D21;display:flex;align-items:center;gap:3px}
+.stat-val svg{width:16px;height:16px;color:#FBBF24}
+.stat-label{font-size:10px;color:#6B7280;margin-top:2px}
+.section{padding:0 20px;margin-bottom:20px}
+.sec-title{font-size:15px;font-weight:600;color:#1A1D21;margin-bottom:10px}
+.bio{font-size:13px;color:#6B7280;line-height:1.6}
+.gallery{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.gal-img{width:100px;height:100px;border-radius:14px;background:#E5E7EB;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.gal-img svg{width:28px;height:28px;color:#9CA3AF}
+.gal-img.more{background:rgba(0,0,0,0.04);font-size:13px;font-weight:600;color:#6B7280}
+.map-box{width:100%;height:120px;border-radius:16px;background:#E8F8F0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.map-box svg{width:32px;height:32px;color:#14A76C}
+.map-label{position:absolute;bottom:8px;left:8px;background:#fff;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:500;color:#1A1D21;display:flex;align-items:center;gap:4px}
+.map-label svg{width:12px;height:12px;color:#14A76C}
+.contact-row{display:flex;gap:8px}
+.contact-btn{flex:1;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;border:1.5px solid #E5E7EB;background:#fff;color:#1A1D21;cursor:pointer}
+.contact-btn svg{width:16px;height:16px}
+.contact-btn.wa{border-color:#25D366;color:#25D366}
+.review-card{display:flex;gap:10px;padding:12px;background:#fff;border-radius:14px;border:1px solid #E5E7EB;margin-bottom:8px}
+.rev-av{width:36px;height:36px;border-radius:12px;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#3B82F6;flex-shrink:0}
+.rev-body{flex:1}
+.rev-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.rev-name{font-size:13px;font-weight:600;color:#1A1D21}
+.rev-date{font-size:10px;color:#9CA3AF}
+.rev-stars{display:flex;gap:1px;margin-bottom:4px}
+.rev-stars svg{width:12px;height:12px;color:#FBBF24}
+.rev-text{font-size:12px;color:#6B7280;line-height:1.5}
+.bottom-bar{padding:12px 20px 36px;background:#fff;border-top:1px solid #E5E7EB;display:flex;gap:10px;flex-shrink:0}
+.cta-main{flex:1;height:52px;border-radius:26px;background:#FF8C42;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;border:none;cursor:pointer}
+.cta-main svg{width:18px;height:18px}
+.chat-btn{width:52px;height:52px;border-radius:26px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.chat-btn svg{width:20px;height:20px;color:#14A76C}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap">
+<div class="phone"><div class="notch"></div>
+<div class="screen">
+<div class="status-bar"></div>
+<div class="top-row">
+<div class="back-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg></div>
+<div class="top-actions">
+<div class="act-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v4h4l8-8-4-4-8 8zM12 4l4 4"/></svg></div>
+<div class="act-btn liked"><svg viewBox="0 0 20 20" fill="currentColor" stroke="currentColor" stroke-width="0.5"><path d="M10 17s-7-4.5-7-9A4 4 0 0110 5.5 4 4 0 0117 8c0 4.5-7 9-7 9z"/></svg></div>
+</div>
+</div>
+<div class="scroll">
+<div class="profile-header">
+<div class="big-av">MK<div class="online-badge"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5l2 2 4-4"/></svg></div></div>
+<div class="pro-name">Mohammed K.</div>
+<div class="pro-spec">Japanese car mechanic - Toyota, Honda specialist</div>
+<div class="tag-row">
+<div class="tag tag-green"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4"/><path d="M4 6l1.5 1.5L8 5"/></svg> Available</div>
+<div class="tag tag-blue"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1v10M1 6h10"/></svg> Mobile</div>
+<div class="tag tag-amber"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4"/><path d="M6 4v2l1.5 1"/></svg> 5 yr exp</div>
+</div>
+<div class="stats-row">
+<div class="stat"><div class="stat-val"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4.1L15 5.8l-3.5 3.4.8 4.8L8 11.7l-4.3 2.3.8-4.8L1 5.8l5-.7z"/></svg> 4.8</div><div class="stat-label">Rating</div></div>
+<div class="stat"><div class="stat-val">128</div><div class="stat-label">Orders</div></div>
+<div class="stat"><div class="stat-val">0.8</div><div class="stat-label">km away</div></div>
+<div class="stat"><div class="stat-val">2yr</div><div class="stat-label">Member</div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">About</div>
+<div class="bio">Expert mechanic specializing in Japanese vehicles with over 5 years of experience. Certified Toyota and Honda technician. I offer diagnostics, engine repair, transmission work, and regular maintenance. Available for mobile service — I come to you.</div>
+</div>
+
+<div class="section">
+<div class="sec-title">Gallery</div>
+<div class="gallery">
+<div class="gal-img"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="22" height="18" rx="3"/><circle cx="10" cy="12" r="3"/><path d="M3 20l5-5 4 4 4-6 9 7"/></svg></div>
+<div class="gal-img"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="22" height="18" rx="3"/><circle cx="10" cy="12" r="3"/><path d="M3 20l5-5 4 4 4-6 9 7"/></svg></div>
+<div class="gal-img"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="22" height="18" rx="3"/><circle cx="10" cy="12" r="3"/><path d="M3 20l5-5 4 4 4-6 9 7"/></svg></div>
+<div class="gal-img more">+5</div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">Location</div>
+<div class="map-box">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4c-5 0-9 3.6-9 9 0 7 9 15 9 15s9-8 9-15c0-5.4-4-9-9-9z"/><circle cx="16" cy="13" r="3"/></svg>
+<div class="map-label"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1c-2 0-3.5 1.5-3.5 3.5C2.5 7 6 10 6 10s3.5-3 3.5-5.5C9.5 2.5 8 1 6 1z"/><circle cx="6" cy="4.5" r="1"/></svg> Al-Mansour, Baghdad - 0.8 km</div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">Contact</div>
+<div class="contact-row">
+<div class="contact-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.4 11.2l-2.8-.8-1.6 1.6a10.8 10.8 0 01-5-5l1.6-1.6-.8-2.8H2.4A1.2 1.2 0 001.2 3.8 12 12 0 0012.2 14.8a1.2 1.2 0 001.2-1.2v-2.4z"/></svg> Call</div>
+<div class="contact-btn wa"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.6A6.4 6.4 0 001.6 8c0 1.13.3 2.18.8 3.1L1.6 14.4l3.4-.9A6.36 6.36 0 008 14.4 6.4 6.4 0 008 1.6zm3.2 8.8c-.13.38-.78.72-1.08.76-.28.04-.64.06-1.03-.06a9.42 9.42 0 01-1.87-.72 6.68 6.68 0 01-2.74-2.54c-.2-.26-.48-.7-.48-1.32s.38-.94.52-1.08c.13-.14.28-.18.38-.18h.28c.1 0 .22-.02.34.28.13.3.42 1.08.46 1.16.04.08.06.16.02.26-.08.18-.12.28-.24.42l-.36.38c-.12.12-.24.24-.1.48.14.24.62.96 1.32 1.56.9.76 1.66 1 1.9 1.1.24.12.38.1.52-.06.14-.16.6-.68.76-.92.16-.24.32-.2.54-.12.22.08 1.38.66 1.62.78.24.12.4.18.46.28.06.1.06.56-.08.94z"/></svg> WhatsApp</div>
+<div class="contact-btn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 10.5a8.38 8.38 0 01-.6 2.5 5.5 5.5 0 01-5 3 8.38 8.38 0 01-2.5-.6L2 17l1.3-3.9A8.38 8.38 0 012.7 10.5a5.5 5.5 0 013-5 8.38 8.38 0 012.5-.6h.3a5.5 5.5 0 015.2 5.2v.4z"/></svg> Chat</div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">Reviews (47)</div>
+<div class="review-card">
+<div class="rev-av">AH</div>
+<div class="rev-body">
+<div class="rev-top"><div class="rev-name">Ahmed H.</div><div class="rev-date">2 days ago</div></div>
+<div class="rev-stars"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg></div>
+<div class="rev-text">Excellent work on my Toyota Camry engine. Fixed the issue quickly and charged fairly. Highly recommend.</div>
+</div></div>
+<div class="review-card">
+<div class="rev-av" style="background:#FFF3E8;color:#FF8C42">SK</div>
+<div class="rev-body">
+<div class="rev-top"><div class="rev-name">Sara K.</div><div class="rev-date">1 week ago</div></div>
+<div class="rev-stars"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg></div>
+<div class="rev-text">Very professional. Came to my home for the service. A bit slow but quality work.</div>
+</div></div>
+</div>
+
+<div style="height:16px"></div>
+</div>
+
+<div class="bottom-bar">
+<div class="chat-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 9.5a7.38 7.38 0 01-.8 3.3 7.5 7.5 0 01-6.7 4.1 7.38 7.38 0 01-3.3-.8L2 18l1.7-5a7.38 7.38 0 01-.8-3.3 7.5 7.5 0 014.1-6.7A7.38 7.38 0 0110.3 2h.4a7.48 7.48 0 017 7v.5z"/></svg></div>
+<div class="cta-main"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 2v14M2 9h14"/></svg> Request service</div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Professional detail screen — specifications</div>
+<div class="note"><span class="note-dot"></span>Top row: back button + share icon + heart/favorite (liked state shown). All 44px bordered squares</div>
+<div class="note"><span class="note-dot"></span>Avatar: 88x88px, radius 28px, with 20px online badge (green + white check). Photo from CachedNetworkImage if available</div>
+<div class="note"><span class="note-dot"></span>Name: Poppins 700 22px. Specialization: 13px gray, centered. Tags: same as list card</div>
+<div class="note"><span class="note-dot"></span>Stats row: 4 equal columns with 1px gap divider — Rating (star icon), Orders (count), Distance (km), Member (duration). Each: value 18px 700 + label 10px gray</div>
+<div class="note"><span class="note-dot"></span>About section: bio text from API, 13px gray, line-height 1.6. "Read more" if > 3 lines with expand toggle</div>
+<div class="note"><span class="note-dot"></span>Gallery: horizontal scroll of 100x100 images (radius 14). Last item "+N" shows remaining count. Tap opens full-screen gallery viewer</div>
+<div class="note"><span class="note-dot"></span>Map: 120px height placeholder. In production: static Google Map with pin at work_latitude/work_longitude. Address label overlay bottom-left. Tap opens Google Maps app</div>
+<div class="note"><span class="note-dot"></span>Contact row: 3 equal buttons — Call (launches phone dialer), WhatsApp (opens wa.me/phone), Chat (opens in-app conversation)</div>
+<div class="note"><span class="note-dot"></span>Reviews: card layout [36px avatar, name + date + stars + text]. Stars: 12px filled gold / outlined gray. "See all 47 reviews" link at bottom</div>
+<div class="note"><span class="note-dot"></span>Fixed bottom bar: chat button (52px circle, outlined, green icon) + "Request service" CTA (accent orange, pill, flex:1). Tapping CTA → RequestServiceScreen</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/professionals/{id} + GET /api/v1/professionals/{id}/reviews?page=1</div>
+<div class="note"><span class="note-dot"></span>AnimatedEntrance stagger: top actions 0ms, avatar+name 80ms, tags 160ms, stats 240ms, about 320ms, gallery 400ms, map 480ms, contact 560ms, reviews 640ms</div>
+</div>

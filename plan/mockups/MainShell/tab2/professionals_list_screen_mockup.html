@@ -1,0 +1,155 @@
+
+<h2 class="sr-only">Professionals list screen with sort toggle and vertical professional cards</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{display:flex;justify-content:center;padding:1rem 0}
+.phone{width:375px;height:812px;border-radius:44px;background:#F9FAFB;position:relative;overflow:hidden;border:8px solid #1a1a1a;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:28px;background:#1a1a1a;border-radius:0 0 20px 20px;z-index:10}
+.screen{width:100%;height:100%;display:flex;flex-direction:column;font-family:'Poppins',sans-serif}
+.status-bar{height:50px;flex-shrink:0}
+.app-bar{padding:0 20px 10px;display:flex;align-items:center;gap:12px}
+.back-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid #E5E7EB;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.back-btn svg{width:20px;height:20px;color:#1A1D21}
+.ab-title{font-size:18px;font-weight:600;color:#1A1D21;flex:1}
+.ab-count{font-size:12px;color:#6B7280;font-weight:400;margin-top:1px}
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.search-row{margin:0 20px 12px;display:flex;gap:10px}
+.search-input{flex:1;height:46px;border-radius:14px;background:#fff;border:1.5px solid #E5E7EB;display:flex;align-items:center;padding:0 14px;gap:10px}
+.search-input svg{width:18px;height:18px;color:#9CA3AF;flex-shrink:0}
+.search-input span{font-size:13px;color:#9CA3AF}
+.filter-btn{width:46px;height:46px;border-radius:14px;background:#0B3D2E;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.filter-btn svg{width:18px;height:18px;color:#fff}
+.filter-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:4px;background:#FF8C42;border:1.5px solid #0B3D2E}
+.sort-row{display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:12px}
+.result-count{font-size:13px;color:#6B7280}
+.result-count b{color:#1A1D21;font-weight:600}
+.sort-pills{display:flex;gap:6px}
+.sort-pill{height:30px;padding:0 12px;border-radius:15px;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:500;border:1px solid #E5E7EB;background:#fff;color:#6B7280;cursor:pointer}
+.sort-pill.on{background:#14A76C;color:#fff;border-color:#14A76C}
+.sort-pill svg{width:12px;height:12px}
+.pro-list{padding:0 20px 90px}
+.pcard{display:flex;gap:14px;padding:14px;background:#fff;border-radius:18px;border:1px solid #E5E7EB;margin-bottom:10px;position:relative}
+.pcard-av{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#fff;flex-shrink:0}
+.pcard-av.a1{background:#14A76C}
+.pcard-av.a2{background:#3B82F6}
+.pcard-av.a3{background:#FF8C42}
+.pcard-av.a4{background:#8B5CF6}
+.pcard-body{flex:1;min-width:0}
+.pcard-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px}
+.pcard-name{font-size:15px;font-weight:600;color:#1A1D21}
+.pcard-heart{width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pcard-heart svg{width:18px;height:18px;color:#D1D5DB}
+.pcard-heart.liked svg{color:#EF4444;fill:#EF4444}
+.pcard-spec{font-size:12px;color:#6B7280;margin-bottom:6px}
+.pcard-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.pcard-star{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#1A1D21}
+.pcard-star svg{width:14px;height:14px;color:#FBBF24}
+.pcard-dist{display:flex;align-items:center;gap:3px;font-size:11px;color:#6B7280}
+.pcard-dist svg{width:12px;height:12px;color:#14A76C}
+.pcard-orders{font-size:11px;color:#9CA3AF}
+.pcard-tags{display:flex;gap:6px;margin-bottom:8px}
+.ptag{height:24px;padding:0 8px;border-radius:6px;font-size:10px;font-weight:500;display:flex;align-items:center}
+.ptag-green{background:#E8F8F0;color:#0B3D2E}
+.ptag-blue{background:#E6F1FB;color:#0C447C}
+.ptag-amber{background:#FFF3E8;color:#7C3A10}
+.pcard-bottom{display:flex;gap:8px}
+.pbtn{flex:1;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Poppins',sans-serif}
+.pbtn-primary{background:#E8F8F0;color:#14A76C}
+.pbtn-outline{background:#fff;color:#6B7280;border:1px solid #E5E7EB}
+.pbtn svg{width:14px;height:14px}
+.online-dot{width:10px;height:10px;border-radius:5px;background:#10B981;border:2px solid #fff;position:absolute;top:12px;left:68px}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+<div class="wrap">
+<div class="phone"><div class="notch"></div>
+<div class="screen">
+<div class="status-bar"></div>
+<div class="app-bar">
+<div class="back-btn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4l-6 6 6 6"/></svg></div>
+<div style="flex:1"><div class="ab-title">Japanese car mechanic</div><div class="ab-count">31 professionals</div></div>
+</div>
+<div class="scroll">
+<div class="search-row">
+<div class="search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Search professionals...</span></div>
+<div class="filter-btn"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h14M4.5 9h9M7 13.5h4"/></svg><div class="filter-dot"></div></div>
+</div>
+<div class="sort-row">
+<div class="result-count"><b>31</b> found near you</div>
+<div class="sort-pills">
+<div class="sort-pill on"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1c-2 0-3.5 1.5-3.5 3.5C2.5 7 6 10 6 10s3.5-3 3.5-5.5C9.5 2.5 8 1 6 1z"/><circle cx="6" cy="4.5" r="1"/></svg> Nearest</div>
+<div class="sort-pill"><svg viewBox="0 0 12 12" fill="currentColor" color="#FBBF24"><path d="M6 0.5l1.4 2.8 3.1.5-2.2 2.2.5 3.1L6 7.8 3.2 9.1l.5-3.1L1.5 3.8l3.1-.5z"/></svg> Top rated</div>
+</div>
+</div>
+<div class="pro-list">
+<div class="pcard">
+<div class="pcard-av a1">MK</div>
+<div class="online-dot"></div>
+<div class="pcard-body">
+<div class="pcard-top"><div class="pcard-name">Mohammed K.</div><div class="pcard-heart liked"><svg viewBox="0 0 18 18" fill="currentColor" stroke="currentColor" stroke-width="1"><path d="M9 15.5s-6.5-4-6.5-8A3.5 3.5 0 019 4.84 3.5 3.5 0 0115.5 7.5c0 4-6.5 8-6.5 8z"/></svg></div></div>
+<div class="pcard-spec">Japanese cars specialist - Toyota, Honda</div>
+<div class="pcard-meta">
+<div class="pcard-star"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.8</div>
+<div class="pcard-dist"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1c-2 0-3.5 1.5-3.5 3.5C2.5 7 6 10 6 10s3.5-3 3.5-5.5C9.5 2.5 8 1 6 1z"/><circle cx="6" cy="4.5" r="1"/></svg> 0.8 km</div>
+<div class="pcard-orders">128 orders</div>
+</div>
+<div class="pcard-tags"><div class="ptag ptag-green">Available</div><div class="ptag ptag-blue">Mobile</div><div class="ptag ptag-amber">5 yr exp</div></div>
+<div class="pcard-bottom">
+<div class="pbtn pbtn-primary"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v12M1 7h12"/></svg> Request</div>
+<div class="pbtn pbtn-outline"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h10v10H2z"/><path d="M5 5h4M5 7.5h4M5 10h2"/></svg> Profile</div>
+</div>
+</div>
+</div>
+<div class="pcard">
+<div class="pcard-av a2">TH</div>
+<div class="pcard-body">
+<div class="pcard-top"><div class="pcard-name">Tariq H.</div><div class="pcard-heart"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 15.5s-6.5-4-6.5-8A3.5 3.5 0 019 4.84 3.5 3.5 0 0115.5 7.5c0 4-6.5 8-6.5 8z"/></svg></div></div>
+<div class="pcard-spec">Honda, Nissan, Mitsubishi engines</div>
+<div class="pcard-meta">
+<div class="pcard-star"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.6</div>
+<div class="pcard-dist"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1c-2 0-3.5 1.5-3.5 3.5C2.5 7 6 10 6 10s3.5-3 3.5-5.5C9.5 2.5 8 1 6 1z"/><circle cx="6" cy="4.5" r="1"/></svg> 1.5 km</div>
+<div class="pcard-orders">95 orders</div>
+</div>
+<div class="pcard-tags"><div class="ptag ptag-green">Available</div><div class="ptag ptag-amber">8 yr exp</div></div>
+<div class="pcard-bottom">
+<div class="pbtn pbtn-primary"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v12M1 7h12"/></svg> Request</div>
+<div class="pbtn pbtn-outline"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h10v10H2z"/><path d="M5 5h4M5 7.5h4M5 10h2"/></svg> Profile</div>
+</div>
+</div>
+</div>
+<div class="pcard">
+<div class="pcard-av a3">WA</div>
+<div class="pcard-body">
+<div class="pcard-top"><div class="pcard-name">Waseem A.</div><div class="pcard-heart"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 15.5s-6.5-4-6.5-8A3.5 3.5 0 019 4.84 3.5 3.5 0 0115.5 7.5c0 4-6.5 8-6.5 8z"/></svg></div></div>
+<div class="pcard-spec">Suzuki, Daihatsu specialist</div>
+<div class="pcard-meta">
+<div class="pcard-star"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7z"/></svg> 4.3</div>
+<div class="pcard-dist"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 1c-2 0-3.5 1.5-3.5 3.5C2.5 7 6 10 6 10s3.5-3 3.5-5.5C9.5 2.5 8 1 6 1z"/><circle cx="6" cy="4.5" r="1"/></svg> 3.2 km</div>
+<div class="pcard-orders">42 orders</div>
+</div>
+<div class="pcard-tags"><div class="ptag" style="background:#FEF2F2;color:#7F1D1D">Busy</div><div class="ptag ptag-amber">3 yr exp</div></div>
+<div class="pcard-bottom">
+<div class="pbtn pbtn-primary"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v12M1 7h12"/></svg> Request</div>
+<div class="pbtn pbtn-outline"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h10v10H2z"/><path d="M5 5h4M5 7.5h4M5 10h2"/></svg> Profile</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div></div>
+<div class="spec-notes">
+<div class="screen-label">Professionals list screen — specifications</div>
+<div class="note"><span class="note-dot"></span>App bar: back button + subcategory name (18px 600) + count subtitle</div>
+<div class="note"><span class="note-dot"></span>Search + filter: search input (flex:1) + filter button (46px square, primaryDark bg). Orange dot on filter button when any filter is active</div>
+<div class="note"><span class="note-dot"></span>Sort row: result count left + sort pills right. "Nearest" and "Top rated" — single-select, active = primary green bg</div>
+<div class="note"><span class="note-dot"></span>Professional card: [64px avatar (radius 20) | body]. Online dot: 10px green circle with 2px white border, positioned over avatar bottom-right</div>
+<div class="note"><span class="note-dot"></span>Heart/favorite: top-right of card body, 32px tap target. Tapped = red filled. Toggle via POST /api/v1/favorites with bounce animation</div>
+<div class="note"><span class="note-dot"></span>Tags row: small pills — "Available" (green), "Mobile" (blue), "5 yr exp" (amber), "Busy" (red). Max 3 shown</div>
+<div class="note"><span class="note-dot"></span>Two action buttons: "Request" (primaryLight bg + green text) and "Profile" (outlined). Request → ProfessionalDetailScreen, Profile → same</div>
+<div class="note"><span class="note-dot"></span>Pagination: infinite scroll — loads 20 per page, shows shimmer cards while loading next page</div>
+<div class="note"><span class="note-dot"></span>Data: GET /api/v1/professionals?subcategory_id=X&lat=Y&lng=Z&sort=nearest&page=1</div>
+</div>

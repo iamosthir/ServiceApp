@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter pub:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter test:*)",
+      "Bash(flutter gen-l10n:*)",
+      "Bash(flutter build:*)",
+      "Bash(wc:*)",
+      "mcp__postman__searchPostmanElementsInPrivateNetwork",
+      "mcp__postman__getAuthenticatedUser",
+      "mcp__postman__getWorkspaces",
+      "mcp__postman__getWorkspace",
+      "mcp__postman__getCollection",
+      "mcp__postman__getCollectionRequest"
+    ]
+  }
+}

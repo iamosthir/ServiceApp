@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — Professional Dashboard Screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark:#0B3D2E;--primary:#14A76C;--primary-light:#E8F8F0;
+    --accent:#FF8C42;--accent-light:#FFF3E8;
+    --text-primary:#1A1D21;--text-secondary:#6B7280;--text-tertiary:#9CA3AF;
+    --divider:#E5E7EB;--background:#F9FAFB;--surface:#FFFFFF;
+    --success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--star:#FBBF24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#1a1a2e;min-height:100vh;display:flex;justify-content:center;padding:20px 0;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .phone-wrapper{display:flex;flex-direction:column;align-items:center;}
+  .screen-label{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Poppins',sans-serif;}
+  .phone-frame{width:390px;height:844px;border-radius:44px;background:var(--background);overflow:hidden;position:relative;box-shadow:0 25px 80px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.06);flex-shrink:0;display:flex;flex-direction:column;}
+  .status-bar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:15px;font-weight:600;color:var(--text-primary);flex-shrink:0;}
+  .sb-icons{display:flex;gap:6px;align-items:center;}
+  .screen-header{height:56px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0;}
+  .back-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;border:none;background:transparent;}
+  .screen-title{flex:1;font-size:20px;font-weight:600;color:var(--text-primary);}
+  .screen-body{flex:1;overflow-y:auto;overflow-x:hidden;}
+  .screen-body::-webkit-scrollbar{display:none;}
+  .card{background:var(--surface);border-radius:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .card-20{background:var(--surface);border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .stagger{opacity:0;transform:translateY(12px);animation:si 500ms cubic-bezier(0.33,1,0.68,1) forwards;}
+  @keyframes si{to{opacity:1;transform:translateY(0);}}
+  .d0{animation-delay:0ms;}.d1{animation-delay:80ms;}.d2{animation-delay:160ms;}.d3{animation-delay:240ms;}.d4{animation-delay:320ms;}.d5{animation-delay:400ms;}.d6{animation-delay:480ms;}.d7{animation-delay:560ms;}.d8{animation-delay:640ms;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+  @keyframes glow{0%,100%{box-shadow:0 0 8px var(--success);}50%{box-shadow:0 0 20px var(--success);}}
+  .fixed-bottom{flex-shrink:0;padding:12px 20px 28px;background:var(--surface);border-top:1px solid var(--divider);}
+  .chip{padding:8px 16px;border-radius:16px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--divider);background:transparent;color:var(--text-secondary);white-space:nowrap;font-family:'Poppins',sans-serif;}
+  .chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .badge{padding:5px 12px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;}
+  .design-notes{background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:12px 0 0;max-width:390px;}
+  .design-notes .note{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;margin-bottom:6px;font-family:'Poppins',sans-serif;}
+  .design-notes .note:last-child{margin-bottom:0;}
+  .note-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 1: PROFESSIONAL DASHBOARD (HOME)                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Pro Dashboard — Home</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-body" style="padding-bottom:16px;">
+      <!-- Greeting + Availability -->
+      <div class="stagger d0" style="padding:4px 20px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div style="font-size:14px;color:var(--text-tertiary);font-weight:500;">Good morning</div>
+            <div style="font-size:24px;font-weight:700;color:var(--text-primary);letter-spacing:-0.5px;">Hassan 👋</div>
+          </div>
+          <!-- Availability toggle -->
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:20px;background:var(--primary-light);">
+            <div style="width:10px;height:10px;border-radius:5px;background:var(--success);animation:glow 2s infinite;"></div>
+            <span style="font-size:13px;font-weight:600;color:var(--primary);">Available</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="stagger d1" style="padding:16px 20px 0;">
+        <div style="display:flex;gap:10px;">
+          <div style="flex:1;padding:16px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));text-align:center;">
+            <div style="font-size:28px;font-weight:700;color:#fff;line-height:1;">12</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:4px;">This Month</div>
+          </div>
+          <div style="flex:1;padding:16px;border-radius:20px;background:var(--accent-light);text-align:center;">
+            <div style="font-size:28px;font-weight:700;color:#9A5A20;line-height:1;">845K</div>
+            <div style="font-size:11px;color:var(--accent);margin-top:4px;">IQD Earned</div>
+          </div>
+          <div style="flex:1;padding:16px;border-radius:20px;background:var(--surface);box-shadow:0 2px 12px rgba(0,0,0,0.06);text-align:center;">
+            <div style="font-size:28px;font-weight:700;color:var(--text-primary);line-height:1;">4.8</div>
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:4px;">Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="stagger d2" style="padding:16px 20px 0;">
+        <div style="display:flex;gap:10px;">
+          <div style="flex:1;padding:14px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;">
+            <div style="width:40px;height:40px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:var(--text-primary);">History</span>
+          </div>
+          <div style="flex:1;padding:14px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;">
+            <div style="width:40px;height:40px;border-radius:12px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:var(--text-primary);">Earnings</span>
+          </div>
+          <div style="flex:1;padding:14px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(59,130,246,0.1);display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:var(--text-primary);">Profile</span>
+          </div>
+          <div style="flex:1;padding:14px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;">
+            <div style="width:40px;height:40px;border-radius:12px;background:#F3E8FF;display:flex;align-items:center;justify-content:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </div>
+            <span style="font-size:11px;font-weight:600;color:var(--text-primary);">Gallery</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incoming Requests -->
+      <div class="stagger d3" style="padding:20px 20px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:16px;font-weight:600;color:var(--text-primary);">Incoming Requests</span>
+            <div style="min-width:22px;height:22px;border-radius:11px;background:var(--error);display:flex;align-items:center;justify-content:center;padding:0 6px;">
+              <span style="font-size:11px;font-weight:700;color:#fff;">3</span>
+            </div>
+          </div>
+          <span style="font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;">See All</span>
+        </div>
+
+        <!-- Request 1 (NEW — highlighted) -->
+        <div class="card-20" style="padding:18px;margin-bottom:12px;border-left:4px solid var(--accent);">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:14px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;font-weight:700;color:var(--accent);">O</div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:15px;font-weight:600;color:var(--text-primary);">Omar Fadhil</span>
+                <span class="badge" style="background:var(--accent-light);color:var(--accent);animation:pulse 2s infinite;">New</span>
+              </div>
+              <div style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;">Ford F-150 engine knocking noise</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span style="font-size:12px;color:var(--text-tertiary);">2.3 km</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span style="font-size:12px;color:var(--text-tertiary);">3 min ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Action buttons -->
+          <div style="display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--divider);">
+            <button style="flex:1;height:42px;border-radius:14px;border:1.5px solid var(--error);background:transparent;color:var(--error);font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;">Decline</button>
+            <button style="flex:2;height:42px;border-radius:14px;border:none;background:var(--primary);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 2px 8px rgba(20,167,108,0.3);">Accept Request</button>
+          </div>
+        </div>
+
+        <!-- Request 2 -->
+        <div class="card-20" style="padding:18px;margin-bottom:12px;">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;font-weight:700;color:var(--primary);">K</div>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:15px;font-weight:600;color:var(--text-primary);">Karim Saleh</span>
+                <span style="font-size:11px;color:var(--text-tertiary);">8 min ago</span>
+              </div>
+              <div style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;">Chevrolet Tahoe AC not cooling</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span style="font-size:12px;color:var(--text-tertiary);">5.1 km</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span style="font-size:12px;color:var(--text-tertiary);">8 min ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--divider);">
+            <button style="flex:1;height:42px;border-radius:14px;border:1.5px solid var(--error);background:transparent;color:var(--error);font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;">Decline</button>
+            <button style="flex:2;height:42px;border-radius:14px;border:none;background:var(--primary);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 2px 8px rgba(20,167,108,0.3);">Accept Request</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Greeting: "Good morning" + name + wave emoji. Availability toggle: primaryLight pill, green dot with glow animation. Tapping opens toggle sheet</div>
+    <div class="note"><span class="note-dot"></span>Stats: 3 cards — orders (primary gradient), earnings (accentLight), rating (surface). 28px bold numbers</div>
+    <div class="note"><span class="note-dot"></span>Quick actions: 4 equal icon buttons (History, Earnings, Profile, Gallery) with colored icon boxes</div>
+    <div class="note"><span class="note-dot"></span>Incoming: red badge counter. New requests have accent left border + "New" pulse badge. Decline=error outline, Accept=primary fill flex:2</div>
+    <div class="note"><span class="note-dot"></span>Requests arrive via Reverb WebSocket (NewServiceRequest event). Push notification triggers app foreground</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: greeting 0ms, stats 80ms, actions 160ms, requests header 240ms, cards stagger 320ms+</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 2: ACTIVE ORDER (Professional view)                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Active Order — Professional View</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Active Order</div>
+      <div style="padding:5px 12px;border-radius:12px;background:var(--info);margin-right:14px;">
+        <span style="font-size:11px;font-weight:600;color:#fff;">On the Way</span>
+      </div>
+    </div>
+
+    <div class="screen-body" style="padding:4px 20px 20px;">
+      <!-- Customer card -->
+      <div class="stagger d0 card" style="padding:18px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+          <div style="width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,var(--accent-light),rgba(255,140,66,0.25));display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;font-weight:700;color:var(--accent);">O</div>
+          <div style="flex:1;">
+            <div style="font-size:16px;font-weight:600;color:var(--text-primary);">Omar Fadhil</div>
+            <div style="font-size:13px;color:var(--text-tertiary);margin-top:2px;">Ford F-150 engine knocking noise</div>
+          </div>
+        </div>
+        <!-- Details grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px;border-top:1px solid var(--divider);">
+          <div style="padding:10px;border-radius:12px;background:var(--background);">
+            <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:2px;">Distance</div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">2.3 km</div>
+          </div>
+          <div style="padding:10px;border-radius:12px;background:var(--background);">
+            <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:2px;">ETA</div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">8 min</div>
+          </div>
+          <div style="padding:10px;border-radius:12px;background:var(--background);">
+            <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:2px;">Est. Price</div>
+            <div style="font-size:15px;font-weight:600;color:var(--primary-dark);">75,000 IQD</div>
+          </div>
+          <div style="padding:10px;border-radius:12px;background:var(--background);">
+            <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:2px;">Category</div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Auto Repair</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Broadcast Toggle -->
+      <div class="stagger d1" style="margin-bottom:16px;">
+        <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;">
+          <div style="width:44px;height:44px;border-radius:14px;background:var(--success);display:flex;align-items:center;justify-content:center;animation:glow 2s infinite;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Live Location Broadcasting</div>
+            <div style="font-size:12px;color:var(--success);font-weight:500;">Active — updating every 5s</div>
+          </div>
+          <div style="width:52px;height:30px;border-radius:15px;padding:3px;background:var(--success);display:flex;align-items:center;justify-content:flex-end;">
+            <div style="width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.15);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="stagger d2" style="margin-bottom:16px;">
+        <button style="width:100%;height:52px;border-radius:16px;border:none;background:var(--info);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 16px rgba(59,130,246,0.3);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Open in Google Maps
+        </button>
+      </div>
+
+      <!-- Contact -->
+      <div class="stagger d3" style="display:flex;gap:10px;margin-bottom:16px;">
+        <div style="flex:1;height:48px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <span style="font-size:13px;font-weight:600;color:var(--primary);">Chat</span>
+        </div>
+        <div style="flex:1;height:48px;border-radius:14px;background:var(--primary);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span style="font-size:13px;font-weight:600;color:#fff;">Call</span>
+        </div>
+      </div>
+
+      <!-- Update Status Buttons -->
+      <div class="stagger d4" style="margin-bottom:12px;">
+        <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:10px;">Update Status</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button style="width:100%;height:52px;border-radius:16px;border:none;background:var(--warning);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 12px rgba(245,158,11,0.3);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            I've Arrived
+          </button>
+          <button style="width:100%;height:52px;border-radius:16px;border:1.5px solid var(--divider);background:transparent;color:var(--text-tertiary);font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Start Working
+          </button>
+          <button style="width:100%;height:52px;border-radius:16px;border:1.5px solid var(--divider);background:transparent;color:var(--text-tertiary);font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Mark as Completed
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Customer card: 52px avatar with initial, name+request title, 2×2 detail grid (distance/ETA/price/category) in background-colored boxes</div>
+    <div class="note"><span class="note-dot"></span>Live broadcast: success-colored icon with glow animation, toggle ON (green). When OFF, GPS stops sending. Updates every 5-10s via POST /tracking/{uuid}/update</div>
+    <div class="note"><span class="note-dot"></span>Navigation: info-colored button opens Google Maps with destination. Uses url_launcher in Flutter</div>
+    <div class="note"><span class="note-dot"></span>Status buttons: sequential unlock. Current step = colored+shadow, future = divider border+tertiary+disabled. Arrived→Working→Completed</div>
+    <div class="note"><span class="note-dot"></span>Each status update triggers ServiceRequestStatusChanged event via Reverb, push notification to customer</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 3: ORDER HISTORY (Professional)                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Order History — Professional</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Order History</div>
+    </div>
+
+    <!-- Tabs + Stats summary -->
+    <div class="stagger d0" style="padding:0 20px 4px;">
+      <div style="display:flex;gap:6px;padding:4px;border-radius:18px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+        <div style="flex:1;padding:10px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;background:var(--primary);color:#fff;">All (47)</div>
+        <div style="flex:1;padding:10px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;color:var(--text-tertiary);">Completed</div>
+        <div style="flex:1;padding:10px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;color:var(--text-tertiary);">Cancelled</div>
+      </div>
+    </div>
+
+    <div class="screen-body" style="padding:12px 20px 20px;">
+      <!-- Month header -->
+      <div class="stagger d1" style="font-size:13px;font-weight:600;color:var(--text-tertiary);margin-bottom:10px;">April 2025</div>
+
+      <!-- Order row 1 -->
+      <div class="stagger d2 card-20" style="padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Car Engine Repair</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Omar Fadhil · Apr 13</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px;font-weight:600;color:var(--primary-dark);">75,000</div>
+          <div style="font-size:10px;color:var(--text-tertiary);">IQD</div>
+        </div>
+      </div>
+
+      <!-- Order row 2 -->
+      <div class="stagger d3 card-20" style="padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary);">AC System Repair</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Karim Saleh · Apr 10</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px;font-weight:600;color:var(--primary-dark);">95,000</div>
+          <div style="font-size:10px;color:var(--text-tertiary);">IQD</div>
+        </div>
+      </div>
+
+      <!-- Order row 3 (cancelled) -->
+      <div class="stagger d4 card-20" style="padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;opacity:0.65;">
+        <div style="width:44px;height:44px;border-radius:14px;background:rgba(239,68,68,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Transmission Check</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Ali Hassan · Apr 8</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px;font-weight:600;color:var(--error);text-decoration:line-through;">50,000</div>
+          <div style="font-size:10px;color:var(--error);">Cancelled</div>
+        </div>
+      </div>
+
+      <!-- Month header -->
+      <div class="stagger d5" style="font-size:13px;font-weight:600;color:var(--text-tertiary);margin:6px 0 10px;">March 2025</div>
+
+      <!-- Order row 4 -->
+      <div class="stagger d6 card-20" style="padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Full Engine Overhaul</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Mohammed R. · Mar 25</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:14px;font-weight:600;color:var(--primary-dark);">200,000</div>
+          <div style="font-size:10px;color:var(--text-tertiary);">IQD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Segmented tabs: surface bg with shadow, active=primary fill pill. Count shown in tab label</div>
+    <div class="note"><span class="note-dot"></span>Month headers: 13px tertiary weight 600, group orders chronologically</div>
+    <div class="note"><span class="note-dot"></span>Completed: primaryLight check icon, price in primaryDark. Cancelled: error X icon, 65% opacity, strikethrough price, "Cancelled" label</div>
+    <div class="note"><span class="note-dot"></span>Tapping a row opens full order detail. Paginated infinite scroll with loading shimmer at bottom</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 4: EARNINGS                                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Earnings — Commissions</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Earnings</div>
+    </div>
+
+    <div class="screen-body" style="padding:4px 20px 20px;">
+      <!-- Total earnings hero -->
+      <div class="stagger d0" style="margin-bottom:16px;">
+        <div style="padding:24px;border-radius:24px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));text-align:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.06);"></div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:4px;">Total Earnings (April)</div>
+          <div style="font-size:36px;font-weight:700;color:#fff;letter-spacing:-1px;">845,000</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.6);margin-top:2px;">IQD</div>
+          <div style="display:flex;justify-content:center;gap:20px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.15);">
+            <div>
+              <div style="font-size:18px;font-weight:700;color:#fff;">12</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.6);">Orders</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.15);"></div>
+            <div>
+              <div style="font-size:18px;font-weight:700;color:#fff;">84,500</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.6);">Commission</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.15);"></div>
+            <div>
+              <div style="font-size:18px;font-weight:700;color:#fff;">10%</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.6);">Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Period selector -->
+      <div class="stagger d1" style="display:flex;gap:6px;margin-bottom:16px;padding:4px;border-radius:16px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+        <div style="flex:1;padding:8px 0;border-radius:12px;text-align:center;font-size:12px;font-weight:600;color:var(--text-tertiary);">Week</div>
+        <div style="flex:1;padding:8px 0;border-radius:12px;text-align:center;font-size:12px;font-weight:600;background:var(--primary);color:#fff;">Month</div>
+        <div style="flex:1;padding:8px 0;border-radius:12px;text-align:center;font-size:12px;font-weight:600;color:var(--text-tertiary);">Year</div>
+      </div>
+
+      <!-- Earnings Chart (simplified bar chart) -->
+      <div class="stagger d2 card" style="padding:18px;margin-bottom:16px;">
+        <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:16px;">Weekly Breakdown</div>
+        <div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding-bottom:24px;position:relative;">
+          <!-- Y-axis labels -->
+          <div style="position:absolute;top:0;left:0;font-size:9px;color:var(--text-tertiary);">200K</div>
+          <div style="position:absolute;top:50%;left:0;font-size:9px;color:var(--text-tertiary);transform:translateY(-50%);">100K</div>
+          <!-- Bars -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;margin-left:28px;">
+            <div style="width:100%;height:60%;border-radius:8px 8px 4px 4px;background:var(--primary);opacity:0.6;"></div>
+            <span style="font-size:9px;color:var(--text-tertiary);">W1</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;height:85%;border-radius:8px 8px 4px 4px;background:var(--primary);opacity:0.8;"></div>
+            <span style="font-size:9px;color:var(--text-tertiary);">W2</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;height:45%;border-radius:8px 8px 4px 4px;background:var(--primary);opacity:0.5;"></div>
+            <span style="font-size:9px;color:var(--text-tertiary);">W3</span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:100%;height:100%;border-radius:8px 8px 4px 4px;background:var(--accent);position:relative;">
+              <div style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:6px;background:var(--accent);white-space:nowrap;">
+                <span style="font-size:9px;font-weight:600;color:#fff;">280K</span>
+              </div>
+            </div>
+            <span style="font-size:9px;font-weight:600;color:var(--accent);">W4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent transactions -->
+      <div class="stagger d3" style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:10px;">Recent Transactions</div>
+
+      <div class="stagger d4 card-20" style="padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">Engine Repair — Omar</div>
+          <div style="font-size:11px;color:var(--text-tertiary);">Apr 13 · Commission: 7,500 IQD</div>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--primary);">+67,500</div>
+      </div>
+
+      <div class="stagger d5 card-20" style="padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">AC Repair — Karim</div>
+          <div style="font-size:11px;color:var(--text-tertiary);">Apr 10 · Commission: 9,500 IQD</div>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:var(--primary);">+85,500</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Earnings hero: gradient primary→primaryDark, large 36px total, 3-column footer (orders/commission/rate) with white dividers</div>
+    <div class="note"><span class="note-dot"></span>Period selector: segmented control, active=primary fill. Changes chart and totals</div>
+    <div class="note"><span class="note-dot"></span>Bar chart: 4 bars for weeks, current week=accent color with tooltip label, others=primary with varying opacity. Border radius 8px top</div>
+    <div class="note"><span class="note-dot"></span>Transactions: net amount (order_amount - commission) in primary green. Commission shown in subtitle. From commission_transactions table</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 5: PROFILE MANAGEMENT                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Profile Management</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">My Profile</div>
+    </div>
+
+    <div class="screen-body" style="padding:4px 20px 20px;">
+      <!-- Avatar + basic info -->
+      <div class="stagger d0" style="text-align:center;margin-bottom:20px;">
+        <div style="position:relative;display:inline-block;">
+          <div style="width:96px;height:96px;border-radius:30px;background:linear-gradient(135deg,#E0F2FE,#BAE6FD);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 4px 16px rgba(0,0,0,0.08);">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div style="position:absolute;bottom:-2px;right:-2px;width:30px;height:30px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;border:3px solid var(--background);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+        </div>
+        <div style="font-size:18px;font-weight:600;color:var(--text-primary);margin-top:12px;">Hassan Al-Jabouri</div>
+        <div style="font-size:13px;color:var(--primary);font-weight:500;margin-top:2px;">Auto Mechanic — American Cars</div>
+        <div style="display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 12px;border-radius:10px;background:var(--primary-light);">
+          <div style="width:8px;height:8px;border-radius:4px;background:var(--success);"></div>
+          <span style="font-size:12px;font-weight:600;color:var(--primary);">Approved</span>
+        </div>
+      </div>
+
+      <!-- Editable fields -->
+      <div class="stagger d1 card" style="overflow:hidden;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;padding:16px 20px;gap:14px;border-bottom:1px solid var(--divider);cursor:pointer;">
+          <span style="flex:1;font-size:13px;color:var(--text-tertiary);">Display Name</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text-primary);">Hassan Al-Jabouri</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;padding:16px 20px;gap:14px;border-bottom:1px solid var(--divider);cursor:pointer;">
+          <span style="flex:1;font-size:13px;color:var(--text-tertiary);">Specialization</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text-primary);">American car engines</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;padding:16px 20px;gap:14px;border-bottom:1px solid var(--divider);cursor:pointer;">
+          <span style="flex:1;font-size:13px;color:var(--text-tertiary);">Experience</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text-primary);">8 years</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;padding:16px 20px;gap:14px;border-bottom:1px solid var(--divider);cursor:pointer;">
+          <span style="flex:1;font-size:13px;color:var(--text-tertiary);">Work Location</span>
+          <span style="font-size:14px;font-weight:500;color:var(--text-primary);">Al-Mansour, Baghdad</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:flex-start;padding:16px 20px;gap:14px;cursor:pointer;">
+          <span style="flex-shrink:0;font-size:13px;color:var(--text-tertiary);padding-top:2px;">Bio</span>
+          <span style="flex:1;font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.5;">Specialized in American car engines — Ford, Chevrolet, GMC...</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px;"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+
+      <!-- Gallery preview -->
+      <div class="stagger d2" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:14px;font-weight:600;color:var(--text-primary);">Gallery (12)</span>
+          <span style="font-size:13px;font-weight:600;color:var(--primary);cursor:pointer;">Manage</span>
+        </div>
+        <div style="display:flex;gap:8px;overflow-x:auto;">
+          <div style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#D1FAE5,#A7F3D0);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#DBEAFE,#BFDBFE);flex-shrink:0;"></div>
+          <div style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);flex-shrink:0;"></div>
+          <div style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#FCE7F3,#FBCFE8);flex-shrink:0;"></div>
+          <div style="width:72px;height:72px;border-radius:14px;border:2px dashed var(--divider);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toggle mobile service -->
+      <div class="stagger d3 card" style="padding:16px 20px;display:flex;align-items:center;gap:14px;">
+        <div style="width:40px;height:40px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14px;font-weight:500;color:var(--text-primary);">Mobile Service</div>
+          <div style="font-size:12px;color:var(--text-tertiary);">I can travel to customers</div>
+        </div>
+        <div style="width:52px;height:30px;border-radius:15px;padding:3px;background:var(--primary);display:flex;align-items:center;justify-content:flex-end;">
+          <div style="width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.15);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Avatar: 96px radius 30, camera badge 30px accent. Approved status = primaryLight pill with green dot</div>
+    <div class="note"><span class="note-dot"></span>Fields: read-only rows with label left, value right, chevron. Tapping opens edit bottom sheet for that field</div>
+    <div class="note"><span class="note-dot"></span>Gallery: horizontal scroll 72px thumbs, last = dashed plus to add. "Manage" opens full gallery editor</div>
+    <div class="note"><span class="note-dot"></span>Mobile toggle: is_mobile field. When on, professional appears in results for customers looking for mobile service</div>
+    <div class="note"><span class="note-dot"></span>PUT /api/v1/professional/profile for all updates. Gallery uses POST/DELETE /api/v1/professional/gallery</div>
+  </div>
+</div>
+
+</body>
+</html>

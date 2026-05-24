@@ -1,0 +1,89 @@
+name: service_app
+description: "HIRFLI — a services marketplace Flutter app connecting customers with professionals via GPS."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_riverpod: ^2.5.1
+
+  # Routing
+  go_router: ^14.2.7
+
+  # Theming / fonts
+  google_fonts: ^6.2.1
+
+  # Persistence
+  shared_preferences: ^2.3.2
+
+  # Localization
+  intl: any
+
+  # Icons
+  lucide_icons: ^0.257.0
+
+  # Networking
+  dio: ^5.7.0
+
+  # Secure storage (auth token)
+  flutter_secure_storage: ^9.2.2
+
+  # Real-time WebSocket (Pusher Channels)
+  pusher_channels_flutter: ^2.4.0
+
+  # Device GPS (live location stream for professional tracking)
+  geolocator: ^13.0.1
+
+  # Google Maps (live order tracking)
+  google_maps_flutter: ^2.9.0
+
+  # Image picking (chat attachments)
+  image_picker: ^1.1.2
+
+  # External URL launching (tel:, whatsapp:, maps:)
+  url_launcher: ^6.3.0
+
+  # Network connectivity monitoring
+  connectivity_plus: ^6.1.4
+
+  # Image caching (S3 / API images)
+  cached_network_image: ^3.4.1
+
+  # Push notifications (FCM)
+  firebase_core: ^3.6.0
+  firebase_messaging: ^15.1.3
+
+  # Renders a system notification when a push arrives while the app is
+  # foregrounded — firebase_messaging alone only exposes `onMessage`
+  # without drawing anything on Android.
+  flutter_local_notifications: ^17.2.3
+
+  # Stable per-install device identity (persisted in secure_storage)
+  uuid: ^4.5.1
+
+  # Human-readable device label for `device_name` on login
+  device_info_plus: ^10.1.2
+
+  # App version for `app_version` field on device registration
+  package_info_plus: ^8.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true

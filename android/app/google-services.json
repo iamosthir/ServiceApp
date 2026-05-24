@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "883889044402",
+    "project_id": "hirfli-app",
+    "storage_bucket": "hirfli-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:883889044402:android:28b85742966d755ae582ab",
+        "android_client_info": {
+          "package_name": "com.hirfli.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbm5dcwKRX50BjT5Lh1Vi924qSZcbdvZ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

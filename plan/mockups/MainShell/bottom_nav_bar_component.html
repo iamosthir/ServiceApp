@@ -1,0 +1,129 @@
+
+<h2 class="sr-only">Bottom navigation bar component with 5 tabs showing all states</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+.container{padding:1rem 0}
+.demo-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.nav-demo{width:375px;border-radius:0 0 20px 20px;overflow:hidden;border:1px solid #E5E7EB;font-family:'Poppins',sans-serif}
+.nav-label{font-size:11px;font-weight:600;text-align:center;padding:8px 0 6px;color:var(--color-text-secondary);letter-spacing:1px;background:var(--color-background-secondary);border-bottom:1px solid var(--color-border-tertiary)}
+.bnav{height:72px;background:#fff;display:flex;align-items:flex-start;padding-top:8px;position:relative}
+.bnav.dark{background:#1A1D24}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative}
+.bnav-icon{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px;transition:all 0.25s}
+.bnav-icon svg{width:22px;height:22px}
+.bnav-icon.active{background:#E8F8F0}
+.dark .bnav-icon.active{background:#0F2922}
+.bnav-label{font-size:11px;font-weight:400;color:#9CA3AF;transition:all 0.2s}
+.bnav-label.active{color:#14A76C;font-weight:600}
+.badge{position:absolute;top:-2px;right:8px;min-width:18px;height:18px;border-radius:9px;background:#EF4444;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff}
+.dark .badge{border-color:#1A1D24}
+.ico-inactive{color:#9CA3AF}
+.ico-active{color:#14A76C}
+.dark .ico-inactive{color:#6B7280}
+.dark .ico-active{color:#2DD4A0}
+.dark .bnav-label{color:#6B7280}
+.dark .bnav-label.active{color:#2DD4A0}
+.top-shadow{height:1px;background:#E5E7EB}
+.dark .top-shadow{background:#2D3139}
+.spec-notes{margin-top:1.5rem;padding:0 1rem;max-width:600px;margin-left:auto;margin-right:auto}
+.note{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-family:'Poppins',sans-serif;font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.note-dot{width:6px;height:6px;border-radius:50%;background:#14A76C;margin-top:5px;flex-shrink:0}
+.screen-label{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--color-text-primary);text-align:center;margin-bottom:10px;letter-spacing:0.5px}
+</style>
+
+<div class="container">
+<div class="demo-row">
+
+<div class="nav-demo">
+<div class="nav-label">LIGHT THEME</div>
+<div class="top-shadow"></div>
+<div class="bnav">
+  <div class="bnav-item">
+    <div class="bnav-icon active">
+      <svg class="ico-active" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 12.5l9-9 9 9V21a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4h-4v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-8.5z"/></svg>
+    </div>
+    <div class="bnav-label active">Home</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </div>
+    <div class="bnav-label">Categories</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+    </div>
+    <div class="bnav-label">Chat</div>
+    <div class="badge">3</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    </div>
+    <div class="bnav-label">Market</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    </div>
+    <div class="bnav-label">Settings</div>
+  </div>
+</div>
+</div>
+
+<div class="nav-demo">
+<div class="nav-label">DARK THEME</div>
+<div class="top-shadow" style="background:#2D3139"></div>
+<div class="bnav dark">
+  <div class="bnav-item">
+    <div class="bnav-icon active">
+      <svg class="ico-active" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 12.5l9-9 9 9V21a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4h-4v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-8.5z"/></svg>
+    </div>
+    <div class="bnav-label active">Home</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </div>
+    <div class="bnav-label">Categories</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+    </div>
+    <div class="bnav-label">Chat</div>
+    <div class="badge">3</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    </div>
+    <div class="bnav-label">Market</div>
+  </div>
+  <div class="bnav-item">
+    <div class="bnav-icon">
+      <svg class="ico-inactive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    </div>
+    <div class="bnav-label">Settings</div>
+  </div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="spec-notes">
+  <div class="screen-label">Bottom navigation bar — component specs</div>
+  <div class="note"><span class="note-dot"></span>Height: 72px + SafeArea bottom inset (on iPhone this adds ~34px)</div>
+  <div class="note"><span class="note-dot"></span>Background: surface (#FFFFFF light / #1A1D24 dark), top border: 1px divider color</div>
+  <div class="note"><span class="note-dot"></span>5 tabs: Home, Categories, Chat, Market, Settings — equal width flex</div>
+  <div class="note"><span class="note-dot"></span>Active state: icon switches to filled variant, label turns primary green, pill indicator behind icon (44x36px, radius 18px, primaryLight fill)</div>
+  <div class="note"><span class="note-dot"></span>Inactive state: outlined icon + gray label (#9CA3AF light / #6B7280 dark)</div>
+  <div class="note"><span class="note-dot"></span>Icon size: 22x22px. Label: Poppins 11px, weight 400 inactive / 600 active</div>
+  <div class="note"><span class="note-dot"></span>Badge (Chat tab): red (#EF4444) circle, min 18px wide, 9px white text, 2px white border, positioned top-right of icon area</div>
+  <div class="note"><span class="note-dot"></span>Tap animation: icon scales 0.9 then bounces to 1.0 (Curves.elasticOut, 300ms)</div>
+  <div class="note"><span class="note-dot"></span>Flutter: use NavigationBar widget with custom theme, wrapped in Scaffold.bottomNavigationBar</div>
+  <div class="note"><span class="note-dot"></span>Shell: use ShellRoute in GoRouter — each tab preserves its own navigation stack (StatefulShellRoute)</div>
+</div>

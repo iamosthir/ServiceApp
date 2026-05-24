@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — Order Tracking Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark:#0B3D2E;--primary:#14A76C;--primary-light:#E8F8F0;
+    --accent:#FF8C42;--accent-light:#FFF3E8;
+    --text-primary:#1A1D21;--text-secondary:#6B7280;--text-tertiary:#9CA3AF;
+    --divider:#E5E7EB;--background:#F9FAFB;--surface:#FFFFFF;
+    --success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--star:#FBBF24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#1a1a2e;min-height:100vh;display:flex;justify-content:center;padding:20px 0;gap:24px;flex-wrap:wrap;align-items:flex-start;}
+  .phone-wrapper{display:flex;flex-direction:column;align-items:center;}
+  .screen-label{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Poppins',sans-serif;}
+  .phone-frame{width:390px;height:844px;border-radius:44px;background:var(--background);overflow:hidden;position:relative;box-shadow:0 25px 80px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.06);flex-shrink:0;display:flex;flex-direction:column;}
+  .status-bar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:15px;font-weight:600;flex-shrink:0;}
+  .screen-header{height:56px;display:flex;align-items:center;padding:0 6px;gap:4px;flex-shrink:0;}
+  .back-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;border:none;background:transparent;}
+  .screen-title{flex:1;font-size:20px;font-weight:600;color:var(--text-primary);}
+  .screen-body{flex:1;overflow-y:auto;overflow-x:hidden;}
+  .screen-body::-webkit-scrollbar{display:none;}
+  .card{background:var(--surface);border-radius:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .card-20{background:var(--surface);border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .stagger{opacity:0;transform:translateY(12px);animation:staggerIn 500ms cubic-bezier(0.33,1,0.68,1) forwards;}
+  @keyframes staggerIn{to{opacity:1;transform:translateY(0);}}
+  .d0{animation-delay:0ms;}.d1{animation-delay:80ms;}.d2{animation-delay:160ms;}.d3{animation-delay:240ms;}.d4{animation-delay:320ms;}.d5{animation-delay:400ms;}.d6{animation-delay:480ms;}.d7{animation-delay:560ms;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(1);opacity:0.4;}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0;}}
+  .design-notes{background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin:12px 0 0;max-width:390px;}
+  .design-notes .note{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;margin-bottom:6px;font-family:'Poppins',sans-serif;}
+  .design-notes .note:last-child{margin-bottom:0;}
+  .note-dot{width:5px;height:5px;border-radius:50%;background:var(--primary);margin-top:5px;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- ORDER TRACKING SCREEN — "On the Way" state                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">Order Tracking — On the Way</div>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="status-bar" style="color:var(--text-primary);">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg>
+        <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg>
+      </div>
+    </div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Order Tracking</div>
+      <div style="padding:5px 12px;border-radius:12px;background:var(--warning);margin-right:14px;">
+        <span style="font-size:11px;font-weight:600;color:#fff;">ORD-2831</span>
+      </div>
+    </div>
+
+    <div class="screen-body" style="padding-bottom:12px;">
+
+      <!-- ── STATUS STEPPER ── -->
+      <div class="stagger d0" style="padding:0 20px 16px;">
+        <div style="display:flex;align-items:flex-start;position:relative;">
+          <!-- Step 1: Pending ✓ -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;z-index:2;">
+            <div style="width:28px;height:28px;border-radius:14px;background:var(--primary);display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:9px;font-weight:600;color:var(--primary);margin-top:6px;text-align:center;">Pending</span>
+          </div>
+          <!-- Step 2: Accepted ✓ -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;z-index:2;">
+            <div style="width:28px;height:28px;border-radius:14px;background:var(--primary);display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size:9px;font-weight:600;color:var(--primary);margin-top:6px;text-align:center;">Accepted</span>
+          </div>
+          <!-- Step 3: On the Way (ACTIVE) -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;z-index:2;">
+            <div style="width:32px;height:32px;border-radius:16px;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,140,66,0.2);animation:pulse 2s infinite;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            </div>
+            <span style="font-size:9px;font-weight:700;color:var(--accent);margin-top:6px;text-align:center;">On the Way</span>
+          </div>
+          <!-- Step 4: Arrived -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;z-index:2;">
+            <div style="width:28px;height:28px;border-radius:14px;background:var(--divider);display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span style="font-size:9px;font-weight:500;color:var(--text-tertiary);margin-top:6px;text-align:center;">Arrived</span>
+          </div>
+          <!-- Step 5: In Progress -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;z-index:2;">
+            <div style="width:28px;height:28px;border-radius:14px;background:var(--divider);display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span style="font-size:9px;font-weight:500;color:var(--text-tertiary);margin-top:6px;text-align:center;">Working</span>
+          </div>
+          <!-- Step 6: Completed -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;z-index:2;">
+            <div style="width:28px;height:28px;border-radius:14px;background:var(--divider);display:flex;align-items:center;justify-content:center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <span style="font-size:9px;font-weight:500;color:var(--text-tertiary);margin-top:6px;text-align:center;">Done</span>
+          </div>
+          <!-- Connector lines -->
+          <div style="position:absolute;top:14px;left:8%;right:8%;height:3px;background:var(--divider);z-index:1;border-radius:2px;">
+            <div style="width:42%;height:100%;background:var(--primary);border-radius:2px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LIVE MAP VIEW ── -->
+      <div class="stagger d1" style="padding:0 20px;">
+        <div style="border-radius:24px;overflow:hidden;height:260px;background:linear-gradient(155deg,#E0F2FE 0%,#BAE6FD 30%,#7DD3FC 70%,#38BDF8 100%);position:relative;">
+          <!-- Grid lines -->
+          <div style="position:absolute;inset:0;opacity:0.1;">
+            <svg width="100%" height="100%">
+              <line x1="0" y1="52" x2="100%" y2="52" stroke="#0284C7" stroke-width="0.5"/>
+              <line x1="0" y1="104" x2="100%" y2="104" stroke="#0284C7" stroke-width="0.5"/>
+              <line x1="0" y1="156" x2="100%" y2="156" stroke="#0284C7" stroke-width="0.5"/>
+              <line x1="0" y1="208" x2="100%" y2="208" stroke="#0284C7" stroke-width="0.5"/>
+              <line x1="70" y1="0" x2="70" y2="100%" stroke="#0284C7" stroke-width="0.5"/>
+              <line x1="140" y1="0" x2="140" y2="100%" stroke="#0284C7" stroke-width="0.5"/>
+              <line x1="210" y1="0" x2="210" y2="100%" stroke="#0284C7" stroke-width="0.5"/>
+              <line x1="280" y1="0" x2="280" y2="100%" stroke="#0284C7" stroke-width="0.5"/>
+            </svg>
+          </div>
+          <!-- Roads -->
+          <div style="position:absolute;top:80px;left:0;right:0;height:18px;background:rgba(255,255,255,0.35);transform:rotate(-6deg);"></div>
+          <div style="position:absolute;top:160px;left:20px;width:200px;height:14px;background:rgba(255,255,255,0.25);transform:rotate(12deg);"></div>
+          <div style="position:absolute;top:40px;left:100px;width:180px;height:14px;background:rgba(255,255,255,0.2);transform:rotate(70deg);"></div>
+
+          <!-- Route polyline (dashed) -->
+          <svg style="position:absolute;inset:0;z-index:3;" width="100%" height="100%">
+            <path d="M 120 190 C 140 160, 180 140, 200 120 S 240 80, 260 70" stroke="var(--primary)" stroke-width="3" fill="none" stroke-dasharray="8 6" opacity="0.6"/>
+            <path d="M 120 190 C 140 160, 180 140, 200 120" stroke="var(--primary)" stroke-width="3.5" fill="none"/>
+          </svg>
+
+          <!-- Customer pin (blue) -->
+          <div style="position:absolute;bottom:40px;left:100px;z-index:5;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div style="width:36px;height:36px;border-radius:18px 18px 18px 4px;background:var(--info);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(59,130,246,0.4);transform:rotate(-45deg);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" style="transform:rotate(45deg);"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div style="padding:3px 8px;border-radius:8px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.12);margin-top:4px;">
+                <span style="font-size:10px;font-weight:600;color:var(--text-primary);">You</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Professional pin (green, animated) -->
+          <div style="position:absolute;top:50px;right:80px;z-index:5;">
+            <!-- Ripple effect -->
+            <div style="position:absolute;top:50%;left:50%;width:40px;height:40px;border-radius:50%;background:var(--primary);animation:ripple 2s infinite;z-index:0;"></div>
+            <div style="position:relative;display:flex;flex-direction:column;align-items:center;z-index:1;">
+              <div style="width:40px;height:40px;border-radius:20px;background:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(20,167,108,0.45);border:3px solid #fff;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div style="padding:3px 8px;border-radius:8px;background:var(--primary);box-shadow:0 2px 8px rgba(20,167,108,0.3);margin-top:4px;">
+                <span style="font-size:10px;font-weight:600;color:#fff;">Hassan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recenter button -->
+          <div style="position:absolute;bottom:12px;right:12px;width:36px;height:36px;border-radius:12px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ETA + DISTANCE DISPLAY ── -->
+      <div class="stagger d2" style="padding:16px 20px 0;">
+        <div style="display:flex;gap:10px;">
+          <!-- ETA -->
+          <div style="flex:1;padding:16px;border-radius:20px;background:var(--primary-light);text-align:center;">
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span style="font-size:12px;font-weight:600;color:var(--primary);">ETA</span>
+            </div>
+            <div style="font-size:28px;font-weight:700;color:var(--primary-dark);line-height:1;">12</div>
+            <div style="font-size:12px;color:var(--primary);font-weight:500;margin-top:2px;">minutes</div>
+          </div>
+          <!-- Distance -->
+          <div style="flex:1;padding:16px;border-radius:20px;background:var(--accent-light);text-align:center;">
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span style="font-size:12px;font-weight:600;color:var(--accent);">Distance</span>
+            </div>
+            <div style="font-size:28px;font-weight:700;color:#9A5A20;line-height:1;">3.4</div>
+            <div style="font-size:12px;color:var(--accent);font-weight:500;margin-top:2px;">kilometers</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFESSIONAL INFO CARD ── -->
+      <div class="stagger d3" style="padding:16px 20px 0;">
+        <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;">
+          <div style="width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#E0F2FE,#BAE6FD);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:16px;font-weight:600;color:var(--text-primary);">Hassan Al-Jabouri</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:3px;">
+              <div style="display:flex;align-items:center;gap:3px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span style="font-size:13px;font-weight:600;color:var(--text-primary);">4.8</span>
+              </div>
+              <span style="font-size:12px;color:var(--text-tertiary);">Auto Mechanic</span>
+            </div>
+          </div>
+          <!-- Online indicator -->
+          <div style="width:10px;height:10px;border-radius:5px;background:var(--success);box-shadow:0 0 8px var(--success);"></div>
+        </div>
+      </div>
+
+      <!-- ── CONTACT BUTTONS ROW ── -->
+      <div class="stagger d4" style="padding:16px 20px 0;">
+        <div style="display:flex;gap:10px;">
+          <!-- Chat -->
+          <div style="flex:1;height:52px;border-radius:16px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span style="font-size:14px;font-weight:600;color:var(--primary);">Chat</span>
+          </div>
+          <!-- Call -->
+          <div style="flex:1;height:52px;border-radius:16px;background:var(--primary);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span style="font-size:14px;font-weight:600;color:#fff;">Call</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ORDER DETAILS ── -->
+      <div class="stagger d5" style="padding:16px 20px 0;">
+        <div class="card" style="padding:18px;">
+          <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:12px;">Order Details</div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:13px;color:var(--text-tertiary);">Service</span>
+            <span style="font-size:13px;font-weight:500;color:var(--text-primary);">Ford F-150 engine problem</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:13px;color:var(--text-tertiary);">Category</span>
+            <span style="font-size:13px;font-weight:500;color:var(--text-primary);">Auto Repair</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:13px;color:var(--text-tertiary);">Estimated Price</span>
+            <span style="font-size:13px;font-weight:600;color:var(--primary-dark);">75,000 IQD</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:13px;color:var(--text-tertiary);">Requested</span>
+            <span style="font-size:13px;font-weight:500;color:var(--text-primary);">Today, 10:30 AM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CANCEL BUTTON ── -->
+      <div class="stagger d6" style="padding:16px 20px 20px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:20px;background:rgba(239,68,68,0.06);cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+          <span style="font-size:14px;font-weight:600;color:var(--error);">Cancel Order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Stepper: 6 steps horizontal. Done=primary circle+check, Active=accent 32px+pulse animation+glow ring, Pending=divider circle. Connector line: primary portion for completed, divider for rest</div>
+    <div class="note"><span class="note-dot"></span>Map: 260px radius 24. Professional pin: green 40px circle+white border+ripple animation (infinite). Customer: blue rotated square pin. Route: dashed SVG polyline (primary stroke). Solid line for completed portion</div>
+    <div class="note"><span class="note-dot"></span>ETA/Distance: two equal cards — ETA=primaryLight, Distance=accentLight. Large 28px number + unit below</div>
+    <div class="note"><span class="note-dot"></span>Pro card: 56px avatar radius 18, name+rating+category, green online dot with glow shadow</div>
+    <div class="note"><span class="note-dot"></span>Buttons: Chat=primaryLight bg+primary text, Call=primary bg+white. Both 52px radius 16</div>
+    <div class="note"><span class="note-dot"></span>Cancel: error 6% bg, error icon+text, radius 20. Shows confirmation bottom sheet on tap. Hidden after status is "in_progress"</div>
+    <div class="note"><span class="note-dot"></span>Real-time: professional pin moves via Reverb WebSocket broadcast. ETA + distance update every 5-10 seconds. Map auto-recenters to show both pins</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: stepper 0ms, map 80ms, ETA/dist 160ms, pro card 240ms, buttons 320ms, details 400ms, cancel 480ms</div>
+  </div>
+</div>
+
+</body>
+</html>

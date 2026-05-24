@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hirfli — Tab 5: Settings Screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-dark: #0B3D2E;
+    --primary: #14A76C;
+    --primary-light: #E8F8F0;
+    --accent: #FF8C42;
+    --accent-light: #FFF3E8;
+    --text-primary: #1A1D21;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --divider: #E5E7EB;
+    --background: #F9FAFB;
+    --surface: #FFFFFF;
+    --surface-elevated: #FFFFFF;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --error: #EF4444;
+    --info: #3B82F6;
+    --star: #FBBF24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .phone-frame {
+    width: 390px;
+    height: 844px;
+    border-radius: 44px;
+    background: var(--background);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen-label {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .phone-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ─── STATUS BAR ─── */
+  .status-bar {
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 28px 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+
+  /* ─── BOTTOM NAV ─── */
+  .bottom-nav {
+    height: 72px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+    flex-shrink: 0;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+  }
+  .nav-item .nav-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+  }
+  .nav-item.active .nav-label {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .nav-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--text-tertiary);
+  }
+  .nav-item.active .nav-icon-wrap {
+    background: var(--primary-light);
+    border-radius: 14px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-item.active .nav-icon { color: var(--primary); }
+
+  /* ─── SCROLLABLE BODY ─── */
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .screen-body::-webkit-scrollbar { display: none; }
+
+  /* ─── SCREEN HEADER (sub-screens) ─── */
+  .screen-header {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .back-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 14px;
+    border: none;
+    background: transparent;
+  }
+  .screen-title {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .header-action {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--primary-light);
+    margin-right: 10px;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* ─── STAGGER ANIMATION ─── */
+  .stagger { opacity: 0; transform: translateY(12px); animation: staggerIn 500ms cubic-bezier(0.33,1,0.68,1) forwards; }
+  .stagger-h { opacity: 0; transform: translateX(15%); animation: staggerInH 400ms cubic-bezier(0.33,1,0.68,1) forwards; }
+  @keyframes staggerIn { to { opacity: 1; transform: translateY(0); } }
+  @keyframes staggerInH { to { opacity: 1; transform: translateX(0); } }
+  .d0 { animation-delay: 0ms; }
+  .d1 { animation-delay: 80ms; }
+  .d2 { animation-delay: 160ms; }
+  .d3 { animation-delay: 240ms; }
+  .d4 { animation-delay: 320ms; }
+  .d5 { animation-delay: 400ms; }
+  .d6 { animation-delay: 480ms; }
+  .d7 { animation-delay: 560ms; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--surface);
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .card-20 {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  /* ─── INPUTS ─── */
+  .input-group { margin-bottom: 16px; }
+  .input-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .input-field {
+    height: 56px;
+    border-radius: 16px;
+    border: 1.5px solid var(--divider);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 10px;
+    width: 100%;
+  }
+  .input-field input, .input-field textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+  }
+  .input-field input::placeholder, .input-field textarea::placeholder { color: var(--text-tertiary); }
+
+  .textarea-field {
+    border-radius: 16px;
+    border: 1.5px solid var(--divider);
+    background: var(--surface);
+    padding: 16px;
+    width: 100%;
+  }
+  .textarea-field textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    resize: none;
+    line-height: 1.6;
+  }
+
+  /* ─── CTA BUTTON ─── */
+  .btn-primary {
+    width: 100%;
+    height: 56px;
+    border-radius: 28px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 4px 16px rgba(255,140,66,0.3);
+    transition: transform 100ms ease;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-secondary {
+    width: 100%;
+    height: 56px;
+    border-radius: 28px;
+    border: 1.5px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: transform 100ms ease;
+  }
+
+  /* ─── CHIPS ─── */
+  .chip {
+    padding: 8px 16px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--divider);
+    background: transparent;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all 200ms ease;
+    font-family: 'Poppins', sans-serif;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* ─── MENU ROW ─── */
+  .menu-row {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    gap: 14px;
+    cursor: pointer;
+    transition: background 150ms ease;
+  }
+  .menu-row:hover { background: rgba(232,248,240,0.4); }
+  .menu-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .menu-label {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* ─── STATUS BADGE ─── */
+  .status-badge {
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ─── TOGGLE SWITCH ─── */
+  .toggle {
+    width: 52px;
+    height: 30px;
+    border-radius: 15px;
+    padding: 3px;
+    background: var(--divider);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 300ms ease;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--primary); justify-content: flex-end; }
+  .toggle-knob {
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    transition: all 300ms ease;
+  }
+
+  /* ─── AVATAR ─── */
+  .avatar {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .avatar-64 { width: 64px; height: 64px; font-size: 22px; }
+  .avatar-48 { width: 48px; height: 48px; font-size: 16px; }
+
+  /* ─── CHAT BUBBLES ─── */
+  .bubble {
+    max-width: 80%;
+    padding: 14px 16px;
+    border-radius: 20px;
+    line-height: 1.5;
+  }
+  .bubble-user {
+    background: var(--primary);
+    color: #fff;
+    border-bottom-right-radius: 6px;
+    margin-left: auto;
+  }
+  .bubble-admin {
+    background: var(--surface);
+    color: var(--text-primary);
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .bubble-time {
+    font-size: 10px;
+    margin-top: 6px;
+    text-align: right;
+  }
+  .bubble-user .bubble-time { color: rgba(255,255,255,0.6); }
+  .bubble-admin .bubble-time { color: var(--text-tertiary); }
+
+  /* ─── REPLY BAR ─── */
+  .reply-bar {
+    padding: 12px 20px 16px;
+    background: var(--surface);
+    border-top: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .reply-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: var(--background);
+    border-radius: 24px;
+    padding: 4px 6px 4px 18px;
+  }
+  .reply-input-wrap input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    height: 44px;
+  }
+  .send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* ─── INFO BOX ─── */
+  .info-box {
+    padding: 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* ─── NOTES (design reference) ─── */
+  .design-notes {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0 0;
+    max-width: 390px;
+  }
+  .design-notes .note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+    margin-bottom: 6px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .design-notes .note:last-child { margin-bottom: 0; }
+  .note-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 1: SETTINGS MAIN                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.1 — Settings Main</div>
+  <div class="phone-frame">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg>
+        <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="screen-body" style="padding-bottom:12px;">
+      <!-- Title -->
+      <div class="stagger d0" style="padding:4px 20px 0;">
+        <h1 style="font-size:28px;font-weight:700;color:var(--text-primary);letter-spacing:-0.5px;">Settings</h1>
+      </div>
+
+      <!-- Profile Card -->
+      <div class="stagger d1" style="padding:16px 20px;">
+        <div class="card" style="padding:20px;display:flex;align-items:center;gap:16px;">
+          <!-- Avatar -->
+          <div style="position:relative;">
+            <div class="avatar avatar-64" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));">AR</div>
+            <div style="position:absolute;bottom:-2px;right:-2px;width:24px;height:24px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;border:2.5px solid var(--surface);">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+            </div>
+          </div>
+          <!-- Info -->
+          <div style="flex:1;">
+            <div style="font-size:17px;font-weight:600;color:var(--text-primary);">Ahmed Al-Rashidi</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:2px;">+964 770 123 4567</div>
+            <div style="font-size:12px;color:var(--text-tertiary);margin-top:1px;">ahmed@email.com</div>
+          </div>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+
+      <!-- Theme & Language Section -->
+      <div class="stagger d2" style="padding:0 20px;">
+        <div class="card" style="overflow:hidden;">
+          <!-- Dark Mode -->
+          <div style="display:flex;align-items:center;padding:16px 20px;gap:14px;border-bottom:1px solid var(--divider);">
+            <div class="menu-icon-box" style="background:#FEF3C7;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:15px;font-weight:500;color:var(--text-primary);">Dark Mode</div>
+              <div style="font-size:12px;color:var(--text-tertiary);">Off</div>
+            </div>
+            <div class="toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+          <!-- Language -->
+          <div style="display:flex;align-items:center;padding:16px 20px;gap:14px;">
+            <div class="menu-icon-box" style="background:var(--primary-light);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:15px;font-weight:500;color:var(--text-primary);">Language</div>
+              <div style="font-size:12px;color:var(--text-tertiary);">English</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <div style="padding:6px 14px;border-radius:16px;font-size:13px;font-weight:600;background:var(--primary);color:#fff;">EN</div>
+              <div style="padding:6px 14px;border-radius:16px;font-size:13px;font-weight:600;border:1.5px solid var(--divider);color:var(--text-secondary);">عر</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Items -->
+      <div class="stagger d3" style="padding:16px 20px 0;">
+        <div class="card" style="overflow:hidden;">
+          <!-- Change Password -->
+          <div class="menu-row" style="border-bottom:1px solid var(--divider);">
+            <div class="menu-icon-box" style="background:var(--primary-light);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="menu-label">Change Password</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <!-- My Favorites -->
+          <div class="menu-row" style="border-bottom:1px solid var(--divider);">
+            <div class="menu-icon-box" style="background:var(--primary-light);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <div class="menu-label">My Favorites</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <!-- My Orders -->
+          <div class="menu-row" style="border-bottom:1px solid var(--divider);">
+            <div class="menu-icon-box" style="background:var(--primary-light);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+            </div>
+            <div class="menu-label">My Orders</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <!-- Support -->
+          <div class="menu-row" style="border-bottom:1px solid var(--divider);">
+            <div class="menu-icon-box" style="background:var(--primary-light);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+            </div>
+            <div class="menu-label">Support</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <!-- Blocked Users -->
+          <div class="menu-row" style="border-bottom:1px solid var(--divider);">
+            <div class="menu-icon-box" style="background:#FEE2E2;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+            </div>
+            <div class="menu-label">Blocked Users</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <!-- About -->
+          <div class="menu-row">
+            <div class="menu-icon-box" style="background:var(--primary-light);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </div>
+            <div class="menu-label">About</div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logout -->
+      <div class="stagger d4" style="padding:16px 20px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;border-radius:24px;background:rgba(239,68,68,0.06);cursor:pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span style="font-size:15px;font-weight:600;color:var(--error);">Log Out</span>
+        </div>
+      </div>
+
+      <div class="stagger d5" style="text-align:center;padding:4px 0 12px;color:var(--text-tertiary);font-size:12px;">Hirfli v1.0.0</div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+      <div class="nav-item">
+        <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="nav-label">Home</span>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></svg>
+        <span class="nav-label">Categories</span>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span class="nav-label">Chat</span>
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="nav-label">Market</span>
+      </div>
+      <div class="nav-item active">
+        <div class="nav-icon-wrap">
+          <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <span class="nav-label">Settings</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Profile card: avatar 64×64 with gradient primary→primaryDark, camera badge accent 24×24, border 2.5px surface</div>
+    <div class="note"><span class="note-dot"></span>Toggle: 52×30px, knob 24×24, off=divider bg, on=primary bg. Language: pill chips 6px 14px padding, active=primary fill</div>
+    <div class="note"><span class="note-dot"></span>Menu icon boxes: 40×40 radius 12, primary-light bg (except Blocked = #FEE2E2 with error stroke)</div>
+    <div class="note"><span class="note-dot"></span>Logout: full-width rounded container, error color 6% opacity bg, error text+icon</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance stagger: title 0ms, profile 80ms, toggles 160ms, menu 240ms, logout 320ms, version 400ms</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 2: CHANGE PASSWORD                                  -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.2 — Change Password</div>
+  <div class="phone-frame">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg>
+        <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg>
+      </div>
+    </div>
+
+    <div class="screen-header">
+      <button class="back-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="screen-title">Change Password</div>
+    </div>
+
+    <div class="screen-body" style="padding:8px 20px 20px;">
+      <!-- Security tip -->
+      <div class="stagger d0 info-box" style="background:var(--primary-light);margin-bottom:24px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+        <span style="font-size:13px;color:var(--primary-dark);line-height:1.5;">Choose a strong password with at least 8 characters, including a number and a symbol.</span>
+      </div>
+
+      <!-- Current Password -->
+      <div class="stagger d1 input-group">
+        <label class="input-label">Current Password</label>
+        <div class="input-field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" placeholder="Enter current password" value="••••••••">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round" style="cursor:pointer;flex-shrink:0;"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+        </div>
+      </div>
+
+      <!-- New Password -->
+      <div class="stagger d2 input-group">
+        <label class="input-label">New Password</label>
+        <div class="input-field" style="border-color:var(--primary);border-width:2px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" placeholder="Enter new password" value="••••••">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round" style="cursor:pointer;flex-shrink:0;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="stagger d3 input-group">
+        <label class="input-label">Confirm New Password</label>
+        <div class="input-field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" placeholder="Confirm new password">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round" style="cursor:pointer;flex-shrink:0;"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+        </div>
+      </div>
+
+      <!-- Password strength -->
+      <div class="stagger d4" style="margin-bottom:24px;">
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--success);"></div>
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--success);"></div>
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--warning);"></div>
+          <div style="flex:1;height:4px;border-radius:2px;background:var(--divider);"></div>
+        </div>
+        <div style="font-size:12px;color:var(--warning);font-weight:500;">Medium strength</div>
+      </div>
+
+      <!-- CTA -->
+      <div class="stagger d5">
+        <button class="btn-primary">UPDATE PASSWORD</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Shield info box: primaryLight bg, primary stroke icon, primaryDark text, 16px padding, radius 16</div>
+    <div class="note"><span class="note-dot"></span>Input: 56px height, radius 16, 1.5px divider border. Focused: 2px primary border + primary icon</div>
+    <div class="note"><span class="note-dot"></span>Eye icon toggles password visibility (eyeOff = hidden, eye = visible)</div>
+    <div class="note"><span class="note-dot"></span>Password strength: 4 bars, 4px height, radius 2, colored by strength level</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance stagger: info 0ms, field 1 → 80ms, field 2 → 160ms, field 3 → 240ms, strength 320ms, CTA 400ms</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 3: MY FAVORITES                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.3 — My Favorites</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">My Favorites</div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="stagger d0" style="padding:0 20px 12px;display:flex;gap:8px;">
+      <div class="chip active">All</div>
+      <div class="chip">Professionals</div>
+      <div class="chip">Stores</div>
+      <div class="chip">Skills</div>
+    </div>
+
+    <div class="screen-body" style="padding:0 20px 20px;">
+      <!-- Fav 1: Professional -->
+      <div class="stagger d1 card-20" style="padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center;">
+        <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--primary-light),rgba(20,167,108,0.2));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Hassan Mechanic</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Auto Repair</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <div style="display:flex;align-items:center;gap:3px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">4.8</span>
+              <span style="font-size:11px;color:var(--text-tertiary);">(127)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:3px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span style="font-size:11px;color:var(--text-tertiary);">2.3 km</span>
+            </div>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--error)" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+
+      <!-- Fav 2: Store -->
+      <div class="stagger d2 card-20" style="padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center;">
+        <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--accent-light),rgba(255,140,66,0.2));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Noor Handicrafts</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Handmade</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <div style="display:flex;align-items:center;gap:3px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">4.6</span>
+              <span style="font-size:11px;color:var(--text-tertiary);">(84)</span>
+            </div>
+            <span style="font-size:11px;color:var(--text-tertiary);">23 products</span>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--error)" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+
+      <!-- Fav 3: Professional -->
+      <div class="stagger d3 card-20" style="padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center;">
+        <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--primary-light),rgba(20,167,108,0.2));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Ali Electrician</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Electrical</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <div style="display:flex;align-items:center;gap:3px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">4.9</span>
+              <span style="font-size:11px;color:var(--text-tertiary);">(203)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:3px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span style="font-size:11px;color:var(--text-tertiary);">1.1 km</span>
+            </div>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--error)" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+
+      <!-- Fav 4: Skill -->
+      <div class="stagger d4 card-20" style="padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:center;">
+        <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#F3E8FF,rgba(139,92,246,0.2));display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#8B5CF6" stroke="#8B5CF6" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Modern Calligraphy</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Art & Design</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <div style="display:flex;align-items:center;gap:3px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:13px;font-weight:600;color:var(--text-primary);">4.7</span>
+              <span style="font-size:11px;color:var(--text-tertiary);">(56)</span>
+            </div>
+          </div>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--error)" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Filter chips: 8px 16px padding, radius 16, active=primary fill white text, inactive=divider border</div>
+    <div class="note"><span class="note-dot"></span>Card: radius 20, shadow 0 2px 12px rgba(0,0,0,0.06). Thumbnail 56×56 radius 16 with gradient bg</div>
+    <div class="note"><span class="note-dot"></span>Professional icon box = primary gradient, Store = accent gradient, Skill = purple gradient</div>
+    <div class="note"><span class="note-dot"></span>Heart icon: filled error color. Favorite toggle animates scale 0.8→1.2→1.0 (elasticOut 430ms)</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: chips 0ms, item stagger N×50ms vertical list pattern</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 4: MY ORDERS                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.4 — My Orders</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">My Orders</div>
+    </div>
+
+    <div class="stagger d0" style="padding:0 20px 12px;display:flex;gap:8px;overflow-x:auto;">
+      <div class="chip active">All</div>
+      <div class="chip">Active</div>
+      <div class="chip">Completed</div>
+      <div class="chip">Cancelled</div>
+    </div>
+
+    <div class="screen-body" style="padding:0 20px 20px;">
+      <!-- Order 1: Completed -->
+      <div class="stagger d1 card-20" style="padding:18px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Car Engine Repair</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">Hassan Mechanic</div>
+          </div>
+          <div class="status-badge" style="background:rgba(16,185,129,0.1);color:var(--success);">Completed</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--divider);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span style="font-size:12px;color:var(--text-tertiary);">2025-04-10</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--primary-dark);">75,000 IQD</span>
+          </div>
+          <div style="display:flex;gap:2px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--star)" stroke="var(--star)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order 2: In Progress -->
+      <div class="stagger d2 card-20" style="padding:18px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Home Electrical Wiring</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">Ali Electrician</div>
+          </div>
+          <div class="status-badge" style="background:rgba(59,130,246,0.1);color:var(--info);">In Progress</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--divider);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span style="font-size:12px;color:var(--text-tertiary);">2025-04-12</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--primary-dark);">120,000 IQD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order 3: On the Way -->
+      <div class="stagger d3 card-20" style="padding:18px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">AC Unit Installation</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">Omar HVAC</div>
+          </div>
+          <div class="status-badge" style="background:rgba(245,158,11,0.1);color:var(--warning);">On the Way</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--divider);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span style="font-size:12px;color:var(--text-tertiary);">2025-04-13</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--primary-dark);">95,000 IQD</span>
+          </div>
+          <div class="status-badge" style="background:var(--accent-light);color:var(--accent);cursor:pointer;">Rate Now</div>
+        </div>
+      </div>
+
+      <!-- Order 4: Cancelled -->
+      <div class="stagger d4 card-20" style="padding:18px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          <div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">House Painting</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">Saad Painter</div>
+          </div>
+          <div class="status-badge" style="background:rgba(239,68,68,0.1);color:var(--error);">Cancelled</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--divider);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:4px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span style="font-size:12px;color:var(--text-tertiary);">2025-03-28</span>
+            </div>
+            <span style="font-size:13px;font-weight:600;color:var(--primary-dark);text-decoration:line-through;opacity:0.5;">200,000 IQD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Status badges: radius 12, 5px 12px padding, 11px font-weight 600. Completed=success, In Progress=info, On the Way=warning, Cancelled=error</div>
+    <div class="note"><span class="note-dot"></span>Star rating: 14px filled gold stars. "Rate Now" chip: accentLight bg, accent color, appears for completed unrated orders</div>
+    <div class="note"><span class="note-dot"></span>Cancelled price gets line-through + 50% opacity. Tapping order card navigates to OrderTrackingScreen</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: chips 0ms, orders stagger N×50ms vertical list</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 5: SUPPORT (Ticket List)                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.5 — Support (Tickets)</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Support</div>
+      <button class="header-action">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+      </button>
+    </div>
+
+    <div class="screen-body" style="padding:0 20px 20px;">
+      <!-- Help Hero -->
+      <div class="stagger d0" style="padding:20px;border-radius:20px;margin-bottom:20px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));">
+        <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px;">Need Help?</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.5;margin-bottom:16px;">Create a support ticket and our team will get back to you within 24 hours.</div>
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:10px 24px;border-radius:20px;background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600;cursor:pointer;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+          New Ticket
+        </div>
+      </div>
+
+      <div class="stagger d1" style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:12px;">Recent Tickets</div>
+
+      <!-- Ticket 1: Open / High -->
+      <div class="stagger d2 card-20" style="padding:18px;margin-bottom:12px;cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);">TKT-0041</span>
+              <div style="width:6px;height:6px;border-radius:3px;background:var(--error);"></div>
+              <span style="font-size:11px;color:var(--error);font-weight:600;">High</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Late arrival by professional</div>
+          </div>
+          <div class="status-badge" style="background:rgba(245,158,11,0.1);color:var(--warning);margin-left:10px;">Open</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-tertiary);margin-bottom:4px;">Awaiting admin response</div>
+        <div style="font-size:11px;color:var(--text-tertiary);">2025-04-11</div>
+      </div>
+
+      <!-- Ticket 2: In Progress / Medium -->
+      <div class="stagger d3 card-20" style="padding:18px;margin-bottom:12px;cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);">TKT-0038</span>
+              <div style="width:6px;height:6px;border-radius:3px;background:var(--warning);"></div>
+              <span style="font-size:11px;color:var(--warning);font-weight:600;">Medium</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Incorrect charge on order</div>
+          </div>
+          <div class="status-badge" style="background:rgba(59,130,246,0.1);color:var(--info);margin-left:10px;">In Progress</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-tertiary);margin-bottom:4px;">We're reviewing your case</div>
+        <div style="font-size:11px;color:var(--text-tertiary);">2025-04-08</div>
+      </div>
+
+      <!-- Ticket 3: Resolved / Low -->
+      <div class="stagger d4 card-20" style="padding:18px;margin-bottom:12px;cursor:pointer;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="font-size:11px;font-weight:600;color:var(--text-tertiary);">TKT-0029</span>
+              <div style="width:6px;height:6px;border-radius:3px;background:var(--success);"></div>
+              <span style="font-size:11px;color:var(--success);font-weight:600;">Low</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;color:var(--text-primary);">App crashes on location screen</div>
+          </div>
+          <div class="status-badge" style="background:rgba(16,185,129,0.1);color:var(--success);margin-left:10px;">Resolved</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-tertiary);margin-bottom:4px;">Fixed in latest update</div>
+        <div style="font-size:11px;color:var(--text-tertiary);">2025-03-20</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Hero banner: gradient primary→primaryDark, radius 20, "New Ticket" btn = rgba white 20% bg + backdrop blur</div>
+    <div class="note"><span class="note-dot"></span>Priority dots: 6px circles — High=error, Medium=warning, Low=success. Status: Open=warning, In Progress=info, Resolved=success</div>
+    <div class="note"><span class="note-dot"></span>Header plus button: 44×44 radius 14, primaryLight bg, primary stroke. Routes to CreateTicketScreen</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: hero 0ms, section title 80ms, tickets stagger 160/240/320ms</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 6: CREATE TICKET                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.6 — Create Ticket</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">New Ticket</div>
+    </div>
+
+    <div class="screen-body" style="padding:8px 20px 20px;">
+      <!-- Subject -->
+      <div class="stagger d0 input-group">
+        <label class="input-label">Subject</label>
+        <div class="input-field">
+          <input placeholder="Brief description of your issue">
+        </div>
+      </div>
+
+      <!-- Related Order -->
+      <div class="stagger d1 input-group">
+        <label class="input-label">Related Order (Optional)</label>
+        <div class="input-field" style="justify-content:space-between;cursor:pointer;">
+          <span style="font-size:14px;color:var(--text-tertiary);">Select order...</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+
+      <!-- Priority -->
+      <div class="stagger d2 input-group">
+        <label class="input-label">Priority</label>
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;padding:10px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;border:1.5px solid var(--divider);color:var(--text-tertiary);">Low</div>
+          <div style="flex:1;padding:10px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;background:rgba(245,158,11,0.1);color:var(--warning);border:1.5px solid rgba(245,158,11,0.3);">Medium</div>
+          <div style="flex:1;padding:10px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;border:1.5px solid var(--divider);color:var(--text-tertiary);">High</div>
+          <div style="flex:1;padding:10px 0;border-radius:14px;text-align:center;font-size:13px;font-weight:600;border:1.5px solid var(--divider);color:var(--text-tertiary);">Urgent</div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="stagger d3 input-group">
+        <label class="input-label">Description</label>
+        <div class="textarea-field">
+          <textarea rows="5" placeholder="Describe your issue in detail..."></textarea>
+        </div>
+      </div>
+
+      <!-- Attachment -->
+      <div class="stagger d4" style="margin-bottom:24px;">
+        <div style="height:80px;border-radius:16px;border:2px dashed var(--divider);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          <span style="font-size:13px;color:var(--text-tertiary);">Attach file (optional)</span>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="stagger d5">
+        <button class="btn-primary">SUBMIT TICKET</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Priority chips: flex 1, radius 14, 10px vertical padding. Active: colored bg 10% + colored border 30% + colored text. Inactive: divider border + tertiary text</div>
+    <div class="note"><span class="note-dot"></span>Related order: dropdown-style field with chevron-right, opens a bottom sheet with order list</div>
+    <div class="note"><span class="note-dot"></span>Attachment zone: 80px height, radius 16, 2px dashed divider border, paperclip icon + label</div>
+    <div class="note"><span class="note-dot"></span>Textarea: radius 16, 1.5px divider border, 16px padding, resize none, rows 5</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance stagger: subject 0ms, order 80ms, priority 160ms, desc 240ms, attach 320ms, CTA 400ms</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 7: TICKET DETAIL                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.7 — Ticket Detail</div>
+  <div class="phone-frame" style="display:flex;flex-direction:column;">
+    <div class="status-bar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Ticket Detail</div>
+    </div>
+
+    <!-- Ticket Info Card -->
+    <div class="stagger d0" style="padding:0 20px 12px;">
+      <div class="card-20" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:12px;font-weight:600;color:var(--text-tertiary);">TKT-0041</span>
+          <div class="status-badge" style="background:rgba(245,158,11,0.1);color:var(--warning);">Open</div>
+        </div>
+        <div style="font-size:17px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">Late arrival by professional</div>
+        <div style="display:flex;gap:16px;">
+          <div style="display:flex;align-items:center;gap:4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            <span style="font-size:12px;color:var(--error);font-weight:600;">High Priority</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span style="font-size:12px;color:var(--text-tertiary);">2025-04-11</span>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:8px 12px;border-radius:10px;background:var(--primary-light);display:inline-flex;align-items:center;gap:6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          <span style="font-size:12px;font-weight:600;color:var(--primary);">Order: ORD-2847</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div style="flex:1;overflow-y:auto;padding:0 20px;">
+      <!-- User message -->
+      <div class="stagger d1" style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+        <div class="bubble bubble-user" style="font-size:14px;">
+          The professional was supposed to arrive at 10 AM but came at 12:30 PM without any notification.
+          <div class="bubble-time">11 Apr, 10:15 AM</div>
+        </div>
+      </div>
+
+      <!-- Admin message -->
+      <div class="stagger d2" style="display:flex;justify-content:flex-start;margin-bottom:12px;">
+        <div class="bubble bubble-admin" style="font-size:14px;">
+          <div style="font-size:11px;font-weight:600;color:var(--primary);margin-bottom:4px;">Support Team</div>
+          We're sorry about this experience. We've noted the complaint and will follow up with the professional. Can you confirm the order ID?
+          <div class="bubble-time">11 Apr, 2:30 PM</div>
+        </div>
+      </div>
+
+      <!-- User reply -->
+      <div class="stagger d3" style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+        <div class="bubble bubble-user" style="font-size:14px;">
+          Yes, it's ORD-2847. Thank you for looking into this.
+          <div class="bubble-time">11 Apr, 3:00 PM</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reply Bar -->
+    <div class="reply-bar">
+      <div class="reply-input-wrap">
+        <input placeholder="Type your reply...">
+        <button class="send-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Ticket info: card-20, order link = primaryLight bg pill with clipboard icon. Priority = error icon + text</div>
+    <div class="note"><span class="note-dot"></span>Chat bubbles: user=primary bg white text, radius 20 with bottom-right 6px. Admin=surface bg, radius 20 with bottom-left 6px + shadow</div>
+    <div class="note"><span class="note-dot"></span>Reply bar: surface bg, divider top border. Input wrap: background color, radius 24. Send btn: 40×40 primary circle</div>
+    <div class="note"><span class="note-dot"></span>Messages use chat system pattern from ANIMATIONS.md. New messages animate in with fadeIn + slideUp</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 8: BLOCKED USERS                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.8 — Blocked Users</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">Blocked Users</div>
+    </div>
+
+    <div class="screen-body" style="padding:8px 20px 20px;">
+      <!-- Blocked User 1 -->
+      <div class="stagger d0 card-20" style="padding:18px;margin-bottom:12px;display:flex;align-items:center;gap:14px;">
+        <div class="avatar avatar-48" style="background:var(--divider);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Mohammed S.</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Inappropriate messages</div>
+          <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">Blocked on 2025-03-15</div>
+        </div>
+        <div style="padding:8px 14px;border-radius:12px;background:rgba(239,68,68,0.08);color:var(--error);font-size:12px;font-weight:600;cursor:pointer;">Unblock</div>
+      </div>
+
+      <!-- Blocked User 2 -->
+      <div class="stagger d1 card-20" style="padding:18px;margin-bottom:12px;display:flex;align-items:center;gap:14px;">
+        <div class="avatar avatar-48" style="background:var(--divider);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:15px;font-weight:600;color:var(--text-primary);">Ahmad K.</div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">Spam</div>
+          <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px;">Blocked on 2025-02-20</div>
+        </div>
+        <div style="padding:8px 14px;border-radius:12px;background:rgba(239,68,68,0.08);color:var(--error);font-size:12px;font-weight:600;cursor:pointer;">Unblock</div>
+      </div>
+
+      <!-- Empty state hint -->
+      <div class="stagger d2" style="text-align:center;padding:60px 20px 0;opacity:0.6;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--divider)" stroke-width="1.5" stroke-linecap="round" style="margin:0 auto 16px;display:block;"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+        <div style="font-size:14px;color:var(--text-tertiary);line-height:1.5;">Unblocking a user will allow them<br>to contact you again.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Avatar: 48×48, divider bg, user icon in tertiary color (no real photo for blocked users)</div>
+    <div class="note"><span class="note-dot"></span>Unblock button: 8px 14px padding, radius 12, error color 8% opacity bg, error text</div>
+    <div class="note"><span class="note-dot"></span>Tapping Unblock shows a confirmation bottom sheet: "Unblock [name]? They'll be able to contact you again."</div>
+    <div class="note"><span class="note-dot"></span>If no blocked users: show empty state with ban icon 48px divider color, title "No Blocked Users", subtitle</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 9: ABOUT                                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.9 — About</div>
+  <div class="phone-frame">
+    <div class="status-bar"><span>9:41</span><div style="display:flex;gap:6px;align-items:center;"><svg width="16" height="12" viewBox="0 0 16 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="var(--text-primary)" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="var(--text-primary)" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="1" fill="var(--text-primary)" opacity="0.8"/><rect x="13" y="0" width="3" height="12" rx="1" fill="var(--text-primary)"/></svg><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0.5" y="0.5" width="14.5" height="10" rx="2" stroke="var(--text-primary)" fill="none" stroke-width="1"/><rect x="2" y="2" width="10" height="7" rx="1" fill="var(--text-primary)"/><rect x="15.5" y="3" width="1.5" height="5" rx="0.75" fill="var(--text-primary)"/></svg></div></div>
+
+    <div class="screen-header">
+      <button class="back-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="screen-title">About</div>
+    </div>
+
+    <div class="screen-body" style="padding:8px 20px 20px;">
+      <!-- Logo & Name -->
+      <div class="stagger d0" style="text-align:center;padding:16px 0 32px;">
+        <div style="width:88px;height:88px;border-radius:28px;margin:0 auto 16px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(20,167,108,0.35);">
+          <span style="font-size:32px;font-weight:700;color:#fff;">H</span>
+        </div>
+        <div style="font-size:28px;font-weight:700;color:var(--text-primary);letter-spacing:-0.5px;">Hirfli</div>
+        <div style="font-size:14px;color:var(--text-secondary);margin-top:4px;">Your Trusted Services Marketplace</div>
+        <div style="display:inline-block;margin-top:10px;padding:5px 14px;border-radius:12px;background:var(--primary-light);font-size:13px;font-weight:600;color:var(--primary);">v1.0.0</div>
+      </div>
+
+      <!-- Legal links -->
+      <div class="stagger d1 card" style="overflow:hidden;margin-bottom:16px;">
+        <div class="menu-row" style="border-bottom:1px solid var(--divider);">
+          <div class="menu-icon-box" style="background:var(--primary-light);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          </div>
+          <span class="menu-label">Terms of Service</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+        <div class="menu-row" style="border-bottom:1px solid var(--divider);">
+          <div class="menu-icon-box" style="background:var(--primary-light);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+          </div>
+          <span class="menu-label">Privacy Policy</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+        <div class="menu-row">
+          <div class="menu-icon-box" style="background:var(--primary-light);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </div>
+          <span class="menu-label">Licenses</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
+      </div>
+
+      <!-- Credits -->
+      <div class="stagger d2 card" style="padding:20px;text-align:center;margin-bottom:16px;">
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.6;">Built with care for service professionals and customers across Iraq.</div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--divider);font-size:12px;color:var(--text-tertiary);">© 2025 Hirfli. All rights reserved.</div>
+      </div>
+
+      <!-- Social -->
+      <div class="stagger d3" style="display:flex;justify-content:center;gap:16px;">
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--text-tertiary)"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </div>
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </div>
+        <div style="width:44px;height:44px;border-radius:14px;background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--text-tertiary)"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Logo: 88×88 radius 28, gradient primary→primaryDark, shadow 0 8px 32px primary 35%. "H" text 32px white bold</div>
+    <div class="note"><span class="note-dot"></span>Version badge: primaryLight bg, primary text, radius 12, inline-block</div>
+    <div class="note"><span class="note-dot"></span>Legal links: standard menu-row pattern inside card-24. Each opens a WebView or in-app text screen</div>
+    <div class="note"><span class="note-dot"></span>Social icons: 44×44 radius 14, surface bg + shadow. Facebook filled, Instagram stroked, X filled</div>
+    <div class="note"><span class="note-dot"></span>AnimatedEntrance: logo block 0ms, legal card 80ms, credits 160ms, social 240ms</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SCREEN 10: LOGOUT MODAL (overlay state)                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="phone-wrapper">
+  <div class="screen-label">5.10 — Logout Confirmation</div>
+  <div class="phone-frame" style="position:relative;">
+    <!-- Dimmed background (settings screen behind) -->
+    <div style="position:absolute;inset:0;background:var(--background);opacity:0.5;"></div>
+
+    <!-- Overlay backdrop -->
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);z-index:10;display:flex;align-items:flex-end;">
+      <!-- Bottom sheet -->
+      <div style="width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:12px 20px 36px;text-align:center;">
+        <!-- Handle -->
+        <div style="width:40px;height:4px;border-radius:2px;background:var(--divider);margin:0 auto 20px;"></div>
+
+        <!-- Icon -->
+        <div style="width:64px;height:64px;border-radius:20px;background:rgba(239,68,68,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </div>
+
+        <div style="font-size:20px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Log Out?</div>
+        <div style="font-size:14px;color:var(--text-secondary);margin-bottom:28px;line-height:1.5;padding:0 20px;">Are you sure you want to log out of your account?</div>
+
+        <div style="display:flex;gap:12px;">
+          <button style="flex:1;height:52px;border-radius:26px;font-size:14px;font-weight:600;border:1.5px solid var(--divider);background:transparent;color:var(--text-primary);cursor:pointer;font-family:'Poppins',sans-serif;">Cancel</button>
+          <button style="flex:1;height:52px;border-radius:26px;font-size:14px;font-weight:600;border:none;background:var(--error);color:#fff;cursor:pointer;font-family:'Poppins',sans-serif;box-shadow:0 4px 16px rgba(239,68,68,0.3);">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="design-notes">
+    <div class="note"><span class="note-dot"></span>Overlay: rgba(0,0,0,0.45) + backdrop-filter blur(4px). Sheet slides up from bottom 350ms easeOutCubic</div>
+    <div class="note"><span class="note-dot"></span>Handle: 40×4px, divider color, centered, margin-bottom 20px</div>
+    <div class="note"><span class="note-dot"></span>Icon: 64×64 radius 20, error 8% bg, 28px logout icon error stroke</div>
+    <div class="note"><span class="note-dot"></span>Cancel: 52px height, radius 26, divider border, transparent bg. Logout: error bg, white text, error shadow 30%</div>
+    <div class="note"><span class="note-dot"></span>Tapping outside the sheet or Cancel dismisses. Log Out clears token, navigates to LoginScreen</div>
+  </div>
+</div>
+
+</body>
+</html>
